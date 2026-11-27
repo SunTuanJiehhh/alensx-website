@@ -64,7 +64,7 @@ export default function Home() {
       </section>
 
       <footer className="mt-auto border-t border-white/10 px-6 py-8 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} AlensX · AIFT
+        © 2026 AlensX · AIFT
       </footer>
     </main>
   );
