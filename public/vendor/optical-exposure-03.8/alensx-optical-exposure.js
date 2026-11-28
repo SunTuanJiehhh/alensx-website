@@ -2799,7 +2799,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
     return [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
   }
   const owner = document.currentScript;
-  const fallbackURL = owner.dataset.fallback || new URL('phase-01.webp', owner.src || document.baseURI).href;
+  const fallbackURL = owner.dataset.fallback || new URL('phase-01.png', owner.src || document.baseURI).href;
   const baselineDepth = {organic:0, backMotion:1, midMotion:1, frontMotion:1};
   const layeredMotion = {
     speed:1.29, onset:2.10, morph:1.52, flow:1.50, caustic:1.52, breathing:1.04, transmission:1.08,

@@ -31,7 +31,7 @@ const homeIntro = `
   artwork.rel = "preload";
   artwork.as = "image";
   artwork.fetchPriority = "high";
-  artwork.href = lightArtwork ? "/assets/hero-light.webp" : "/vendor/optical-exposure-03.8/phase-01.webp";
+  artwork.href = lightArtwork ? "/assets/hero-light.webp" : "/vendor/optical-exposure-03.8/phase-01.png";
   document.head.append(artwork);
 `;
 

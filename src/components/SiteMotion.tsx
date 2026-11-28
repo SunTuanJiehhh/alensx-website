@@ -4,6 +4,15 @@ import { useEffect } from "react";
 
 const scripts = new Map<string, Promise<void>>();
 
+function preload(src: string) {
+  if (document.querySelector(`link[rel="preload"][href="${src}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "script";
+  link.href = src;
+  document.head.append(link);
+}
+
 function loadScript(src: string) {
   const loaded = scripts.get(src);
   if (loaded) return loaded;
@@ -29,20 +38,26 @@ export default function SiteMotion({ home }: { home: boolean }) {
       document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: light)"]')?.setAttribute("media", "not all");
     }
     let mounted = true;
+
+    const base = ["/vendor/lenis-2.0.0-dev.5/lenis.min.js", "/vendor/specular-input.js"];
+    const motion = ["/motion/desktop-scroll.js", "/motion/trial.js"];
+    const homeOnly = [
+      "/motion/shopping-story.js",
+      "/vendor/optical-exposure-03.8/alensx-optical-exposure.js",
+      "/motion/home.js",
+    ];
+
+    // 先把所有脚本的下载并行发起，避免逐层串行下载（每条串行一次网络往返）。
+    for (const src of [...base, ...motion, ...(home ? homeOnly : [])]) preload(src);
+
     async function boot() {
-      await Promise.all([
-        loadScript("/vendor/lenis-2.0.0-dev.5/lenis.min.js"),
-        loadScript("/vendor/specular-input.js"),
-      ]);
+      await Promise.all(base.map(loadScript));
       if (!mounted) return;
-      await Promise.all([loadScript("/motion/desktop-scroll.js"), loadScript("/motion/trial.js")]);
+      await Promise.all(motion.map(loadScript));
       if (!mounted || !home) return;
-      await Promise.all([
-        loadScript("/motion/shopping-story.js"),
-        loadScript("/vendor/optical-exposure-03.8/alensx-optical-exposure.js"),
-      ]);
-      if (mounted) await loadScript("/motion/home.js");
+      await Promise.all(homeOnly.map(loadScript));
     }
+
     boot().catch(error => {
       document.documentElement.removeAttribute("data-intro-pending");
       console.error(error);
