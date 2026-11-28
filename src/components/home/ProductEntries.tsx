@@ -19,7 +19,7 @@ export default function ProductEntries() {
           </SiteLink>
           <SiteLink className="mx" href="/products/workspace">
             <div className="mx-top">
-              <h3 className="h-2">AI 助手</h3>
+              <h3 className="h-2">对话机器人</h3>
             </div>
             <p>问一句为什么缺席，它把提问原句、当时的回答、缺的那段描述一起摆出来，改哪句有据可依。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"

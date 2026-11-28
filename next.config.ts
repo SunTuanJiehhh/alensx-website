@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { source: "/platform/index.html", destination: "/platform", permanent: true },
       { source: "/guide", destination: "/guide/index.html", permanent: false },
       { source: "/resources/method", destination: "/products#method", permanent: true },
+      { source: "/products/mcp", destination: "/products/llm-plugin", permanent: true },
     ];
   },
   async headers() {
