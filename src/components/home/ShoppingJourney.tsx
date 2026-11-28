@@ -24,7 +24,7 @@ export default function ShoppingJourney() {
               <span className="hero-line" aria-hidden="true"><span className="hero-word">获得 </span><span className="hero-alexa" lang="en">Alexa</span><span className="hero-word"> 流量<span className="sr-only">，</span></span></span>
               <span className="hero-line" aria-hidden="true"><span className="hero-word">赢得 </span><span className="hero-alexa" lang="en">Alexa</span><span className="hero-word"> 转化<span className="sr-only">。</span></span></span>
             </h1>
-            <p className="hero-lead">5% 的 Alexa 流量，10% 的 GMV 增长潜力。<br />被推荐，才有流量；有流量，才有转化。</p>
+            <p className="hero-lead">让 Alexa 推荐你的商品，把推荐转化为流量与订单。<br />被推荐，才有流量；有流量，才有转化。</p>
             <div className="hero-actions">
               <a className="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">试用 AlensX</a>
               <SiteLink className="button secondary" href="/pricing">查看套餐</SiteLink>

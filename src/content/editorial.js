@@ -17,11 +17,11 @@ export const editorial = {
           action: "了解详情"
         },
         {
-          title: "MCP",
-          intro: "把分析接进你自己的对话客户端，写文案的时候边写边核对。",
-          route: "products/mcp",
+          title: "大模型插件",
+          intro: "以插件形式上架主流大模型的插件商城，在自己常用的 AI Agent 里直接调用，写文案时边写边核对。",
+          route: "products/llm-plugin",
           action: "了解详情",
-          status: "即将上线"
+          status: "即将上架"
         }
       ]
     },
@@ -383,7 +383,7 @@ export const editorial = {
         ["卖家转化报告", "单品报告。看商品页与评论里，哪一句话没说服买家。"],
         ["沙盒 Test Drive", "定制品类的整轮验证。锁定一个品类跑完一轮提问，给出可复现的结论区间。"],
         ["浏览器插件", "装在 Chrome 里的扩展。打开商品页就能在侧边跑一轮提问，不用先回工作台。"],
-        ["MCP", "Model Context Protocol。让 ChatGPT、Claude 等对话客户端直接调用 AlensX 分析结果的接口标准。"]
+        ["大模型插件", "AlensX 以插件形式上架主流大模型的插件商城，可在 ChatGPT、Claude Code、Kimi、DeepSeek 等常用的 AI Agent 内直接调用分析能力。"]
       ]
     },
     {
@@ -739,11 +739,11 @@ export const editorial = {
     {
       layout: "organisations",
       title: "我们怎么组织。",
-      intro: "Tolo Analytics Limited 是 AIFT 科研成果商业化平台，整合经营与商品信号，识别关键差距，形成有依据的行动优先级，并持续跟进修改后的表现。",
+      intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。",
       items: [
-        ["研究", "AIFT 实验室", "香港人工智能金融科技实验室。方法、模型与人才来自这里，长期研究是产品的源头。"],
-        ["商业化平台", "Tolo Analytics Limited", "AIFT 科研成果商业化平台，整合经营与商品信号，识别关键差距，形成有依据的行动优先级。"],
-        ["产品", "AlensX", "面向跨境卖家的 AEO 产品。工作台、插件、助手与沙盒，都建在上面两层之上。"]
+        ["研究", "AIFT 实验室", "香港人工智能金融科技实验室，集科研、培养人才和商业转化三大任务于一身，由香港城市大学和美国哥伦比亚大学联合创办，近期加入清华大学。方法、模型与人才来自这里，长期研究是产品的源头。"],
+        ["商业主体", "Tolo Analytics", "AIFT 孵化的初创公司，负责 AlensX 的商业化运营：获客、签约、收款与承担责任。"],
+        ["产品", "AlensX", "面向跨境卖家的 AEO 产品。工作台、浏览器插件、对话机器人与大模型插件，都建在上面两层之上。"]
       ],
       note: "主体之间的股权与合同关系以正式文件为准。"
     },

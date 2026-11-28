@@ -28,7 +28,7 @@ export default function SiteFooter() {
         </div>
       </nav>
       <div className="footer-bottom">
-        <p>Agentic Engine Optimization<br />让 AI 购物助手看见并推荐你的商品。</p>
+        <p>Agentic Engine Optimization<br />AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。</p>
         <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p><p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p></div>
       </div>
     </footer>
