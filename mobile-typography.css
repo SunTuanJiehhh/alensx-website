@@ -1,0 +1,109 @@
+:root {
+  --mobile-title-size: 1.5rem;
+  --mobile-title-leading: calc(28 / 24);
+  --mobile-body-size: .875rem;
+  --mobile-body-leading: 1.5;
+  --mobile-note-size: .75rem;
+  --mobile-note-leading: calc(16 / 12);
+}
+
+:is(#home-main, #platform-main) :where(p, li, dt, dd, th, td, summary, .button),
+#home-main :where(.link-arrow, .go, .rp-title, .rp-row, .report-steps strong, .report-steps li > span,
+  .tooltip .name, .status, .trial-head b, .case-num i),
+#platform-main :where(.ax-text-link, .ed-entry-action, .ax-filters button, .mcp-panel figcaption strong,
+  .ed-proof figcaption, .ws-dialogue figcaption, .ws-sheet-head),
+#main-nav :where(.ax-nav-parent, .ax-nav-link, .ax-nav-trigger, .mobile-login, .ax-entry-name, .ax-drawer-actions a),
+.site-header.ax-site-nav .header-actions .button,
+#page-footer :where(p, b, a) {
+  font-size: var(--mobile-body-size);
+  line-height: var(--mobile-body-leading);
+}
+
+:is(#home-main, #platform-main) :where(h1, h2, h3),
+#home-main :where(.stat .n, .rp-metrics b, .case-num, .metrics .num, .trial-card .v),
+#platform-main :where(.ws-metrics dd, .ed-metrics dd, .ax-price) {
+  font-size: var(--mobile-title-size);
+  line-height: var(--mobile-title-leading);
+}
+
+:is(#home-main, #platform-main) :where(small),
+#home-main :where(.eyebrow, .market-notes p, .stat .k, .loop-num, .research-mark span,
+  .querylabel, .node-label, .tooltip .tag, .matches span, .metrics .unit, .caption,
+  .rp-asin, .rp-metrics span, .rp-head, .soon, .case-meta, .case-label, .trial-head > span, .trial-card .l),
+#platform-main :where(.ax-eyebrow, .ax-status, .ed-footnote, .ed-footnote a, .ws-note, .ax-step-num,
+  .ed-step-number, .ws-shot figcaption, .plg-preview figcaption, .plg-preview figcaption a,
+  .ws-sheet-head code, .ws-metrics dt, .ed-metrics dt, .ws-scenes thead th, .ax-price span),
+#main-nav :where(.ax-menu-group p, .ax-entry-description),
+#page-footer :where(.foot-subhead, .footer-bottom, .foot-legal p) {
+  font-size: var(--mobile-note-size);
+  line-height: var(--mobile-note-leading);
+}
+
+#home-main .hero-lead {
+  inline-size: 100%;
+}
+
+#home-main .agent-field {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#home-main .agent-field input {
+  min-block-size: 1.5em;
+}
+
+#main-nav .ax-menu-group p {
+  block-size: auto;
+  min-block-size: 19px;
+}
+
+#home-main .case-kpi {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+
+#platform-main .ax-buttons .button {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+#platform-main .ax-plugin .ax-lead {
+  text-wrap: balance;
+}
+
+#platform-main .ax-intro-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+#platform-main :is(.ws-report, .ed-field, .mcp-field) {
+  aspect-ratio: auto;
+  min-block-size: calc((100vw - 2 * var(--gutter)) * 9 / 16);
+  grid-template-rows: auto;
+  padding-block: 12px;
+}
+
+#platform-main .ws-assistant li > div {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+}
+
+#home-main .rp,
+#platform-main .ws-sheet {
+  container: mobile-report / inline-size;
+}
+
+@container mobile-report (max-width: 19rem) {
+  #home-main .rp-metrics,
+  #platform-main .ws-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  }
+
+  #home-main .rp-metrics {
+    row-gap: .75rem;
+  }
+
+  #platform-main .ws-metrics > div {
+    border-inline-start: 0;
+  }
+}

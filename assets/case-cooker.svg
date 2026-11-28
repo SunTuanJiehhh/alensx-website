@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400" role="img" aria-label="电压力锅线稿">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="14%" r="78%">
+      <stop offset="0" stop-color="#c9f6ff" stop-opacity=".85"/>
+      <stop offset=".28" stop-color="#4bd6ff" stop-opacity=".55"/>
+      <stop offset=".58" stop-color="#13acff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0a1a2c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a86ff" stop-opacity=".0"/>
+      <stop offset=".35" stop-color="#13acff" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#c9f6ff" stop-opacity=".92"/>
+      <stop offset=".7" stop-color="#13acff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#3a86ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#dbe9f6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8fb6d6" stop-opacity=".45"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="4" fill="#ffffff" opacity=".045"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="line-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <style>#home-thumbnail:target { transform: translateY(-46px); }</style>
+
+  <rect width="520" height="400" fill="#07080a"/>
+  <rect width="520" height="400" fill="url(#glow)"/>
+  <g filter="url(#soft)" opacity=".9">
+    <rect x="-140" y="150" width="820" height="70" fill="url(#band)" transform="rotate(-24 260 190)"/>
+    <rect x="-140" y="230" width="820" height="26" fill="url(#band)" opacity=".55" transform="rotate(-24 260 250)"/>
+  </g>
+  <rect width="520" height="400" fill="url(#scan)"/>
+  <rect y="300" width="520" height="100" fill="url(#fade)"/>
+
+  <g id="home-thumbnail">
+    <g fill="none" stroke="url(#edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#line-glow)">
+      <ellipse cx="260" cy="318" rx="94" ry="20" stroke-opacity=".45"/>
+      <path d="M166 238v80c0 11 42 20 94 20s94-9 94-20v-80"/>
+      <ellipse cx="260" cy="238" rx="94" ry="20" stroke-opacity=".85"/>
+      <path d="M166 238c0-13 42-24 94-24s94 11 94 24" stroke-opacity=".55"/>
+      <path d="M170 232c0-26 40-44 90-44s90 18 90 44" stroke-opacity=".9"/>
+      <path d="M182 214c14-14 44-22 78-22s64 8 78 22" stroke-opacity=".35"/>
+      <path d="M238 190v-14m44 14v-14"/>
+      <rect x="228" y="150" width="64" height="14" rx="7"/>
+      <path d="M306 176c8 0 8 10 0 10"/>
+      <path d="M150 246c-9 0-12 6-12 12s3 12 12 12m0-24c-4 4-6 8-6 12s2 8 6 12" stroke-opacity=".55"/>
+      <path d="M370 246c9 0 12 6 12 12s-3 12-12 12m0-24c4 4 6 8 6 12s-2 8-6 12" stroke-opacity=".55"/>
+      <rect x="204" y="268" width="112" height="42" rx="10" stroke-opacity=".8"/>
+      <rect x="256" y="278" width="46" height="22" rx="5" stroke-opacity=".55"/>
+      <circle cx="222" cy="289" r="3" stroke-opacity=".6"/>
+      <circle cx="236" cy="289" r="3" stroke-opacity=".6"/>
+      <circle cx="250" cy="289" r="3" stroke-opacity=".6"/>
+      <path d="M190 336v6m140-6v6" stroke-opacity=".4"/>
+    </g>
+
+    <g transform="translate(0 660) scale(1 -1)" opacity=".1" filter="url(#soft)">
+      <path d="M166 238v80c0 11 42 20 94 20s94-9 94-20v-80" fill="none" stroke="#8fd4ff" stroke-width="6"/>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+</svg>

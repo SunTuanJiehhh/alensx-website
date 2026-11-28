@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="AlensX 面向跨境卖家做 AEO（Agentic Engine Optimization）。持续向亚马逊购物助手提问，测出商品在哪些购买需求下被提到、在哪些场景缺席，并给出可执行的修改清单。">
+  <title>让 Alexa 推荐你的商品 · AlensX</title>
+  <link rel="icon" href="favicon.ico?v=e3055ad345" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+  <script>
+    if (Element.prototype.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.setAttribute('data-intro-pending', '');
+      addEventListener('load', () => document.documentElement.removeAttribute('data-intro-pending'), { once: true });
+    }
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.documentElement.dataset.previewTheme = 'dark';
+      document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      for (const tag of document.head.querySelectorAll('[media="(prefers-color-scheme: light)"]')) tag.setAttribute('media', 'not all');
+    }
+    const artPreload = document.createElement('link');
+    artPreload.rel = 'preload';
+    artPreload.as = 'image';
+    artPreload.fetchPriority = 'high';
+    const lightArt = !document.documentElement.dataset.previewTheme && window.matchMedia?.('(prefers-color-scheme: light)').matches;
+    artPreload.href = lightArt ? 'assets/hero-light.webp' : 'vendor/optical-exposure-03.8/phase-01.png';
+    document.head.append(artPreload);
+  </script>
+  <link rel="stylesheet" href="site.css?v=4af8c6b93e">
+  <link rel="stylesheet" href="platform/platform.css?v=ee16f43eee">
+  <link rel="stylesheet" href="shopping-story.css?v=55fa2bee68">
+  <link rel="stylesheet" href="vendor/lenis-2.0.0-dev.5/lenis.css">
+  <link rel="stylesheet" href="mobile-typography.css?v=5ce987711c" media="(max-width: 700px)">
+  <script defer src="vendor/lenis-2.0.0-dev.5/lenis.min.js"></script>
+  <script defer src="desktop-scroll.js"></script>
+  <script defer src="shopping-story.js?v=5cf2c00f25"></script>
+  <script defer src="platform/content.js?v=20261127-type"></script>
+  <script defer src="platform/navigation.js?v=a384d0ec7a"></script>
+  <script defer src="vendor/optical-exposure-03.8/alensx-optical-exposure.js?v=ba59ab39f8"></script>
+  <script defer src="vendor/specular-input.js?v=8c84b36787"></script>
+  <script defer src="site.js?v=b9efc8c77e"></script>
+</head>
+<body class="home-page">
+  <a class="skip" href="#hero-title">跳至正文</a>
+  <main id="home-main">
+    <div class="journey" id="top">
+      <div class="art-stage" aria-hidden="true">
+        <div class="art-origin">
+        </div>
+        <div class="hero-art">
+          <div class="hero-image"></div>
+        </div>
+      </div>
+      <div class="hero-scene">
+        <div class="hero-foreground">
+          <header class="site-header"><noscript>
+              <div class="header-row wrap"><a href="#top" class="brand" aria-label="AlensX 首页"><span class="wordmark"></span></a>
+                <a href="./platform/#/products">产品概览</a>
+              </div></noscript>
+          </header>
+          <section class="hero-copy" aria-labelledby="hero-title">
+            <h1 id="hero-title" aria-label="争取 Alexa 推荐，获得 Alexa 流量，赢得 Alexa 转化。"><span class="hero-line is-current" aria-hidden="true"><span class="hero-word">争取 </span><span class="hero-alexa" lang="en">Alexa</span><span class="hero-word"> 推荐<span class="sr-only">，</span></span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-word">获得 </span><span class="hero-alexa" lang="en">Alexa</span><span class="hero-word"> 流量<span class="sr-only">，</span></span></span>
+              <span class="hero-line" aria-hidden="true"><span class="hero-word">赢得 </span><span class="hero-alexa" lang="en">Alexa</span><span class="hero-word"> 转化<span class="sr-only">。</span></span></span>
+            </h1>
+            <p class="hero-lead">5% 的 Alexa 流量，10% 的 GMV 增长潜力。<br>被推荐，才有流量；有流量，才有转化。</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">试用 AlensX</a>
+              <a class="button secondary" href="./platform/#/pricing">查看套餐</a>
+            </div>
+          </section>
+          <div class="trial">
+            <form class="agent" id="trialForm" autocomplete="off" aria-label="查询商品的 AI 可见性">
+              <canvas class="trial-specular" aria-hidden="true"></canvas>
+              <div class="agent-field">
+                <input id="trialInput" type="text" spellcheck="false" enterkeyhint="search"
+                  placeholder="输入 ASIN 或亚马逊商品链接" aria-label="ASIN 或亚马逊商品链接" />
+                <span class="agent-prompts" aria-hidden="true"><span></span><span>免费查询商品的 AI 可见性</span></span>
+              </div>
+              <button class="agent-send" type="submit" aria-label="查询"><img src="assets/trial-submit.svg" alt=""></button>
+            </form>
+            <div class="trial-out" id="trialOut" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="shopping">
+        <section class="market-entrance" id="market">
+          <div class="market-intro wrap">
+            <div class="stats">
+              <div class="stat">
+                <div class="n"><span class="market-value">4</span> 亿+</div>
+                <div class="k">过去 12 个月用过 Alexa for Shopping 的买家</div>
+              </div>
+              <div class="stat">
+                <div class="n"><span class="market-value">570</span>%</div>
+                <div class="k">同期买家在 Alexa 上的交互量同比增长</div>
+              </div>
+              <div class="stat">
+                <div class="n"><span class="market-value">5</span> 亿+</div>
+                <div class="k">用于建模的历史商品评论</div>
+              </div>
+              <div class="stat">
+                <div class="n"><span class="market-value">20</span> 年</div>
+                <div class="k">商品与评论数据的时间跨度</div>
+              </div>
+            </div>
+            <div class="market-notes">
+              <p>Amazon 2026 年第三季度公告<time datetime="2026-10-29">（2026-10-29）</time>：过去 12 个月，超过 4 亿客户用过 Alexa for Shopping，交互量同比增长 570%。</p>
+              <p>评论与商品数据来自 AlensX 数据底座：5 亿条评论、3,000 万件商品、20 年跨度。</p>
+            </div>
+          </div>
+        </section>
+        <section class="home-section home-story" id="shopping" aria-labelledby="shopping-title">
+          <div class="home-story-demo">
+            <alens-shopping-story>
+              <div class="story-head">
+                <h2 id="shopping-title">搜索给的是选项，回答给的是结论</h2>
+                <div class="shopping-question">
+                  <div class="querylabel">买家提问</div>
+                  <p class="query">“刚搬进小户型，预算 200 美元，有哪些不用安装的厨房小家电？”</p>
+                </div>
+              </div>
+              <p>40 件候选商品，3 件获推荐。你的商品未出现在本次推荐中</p>
+              <small>购物场景与推荐理由均为示意</small>
+            </alens-shopping-story>
+          </div>
+          <div class="wrap">
+            <div class="split" id="visibility-preview">
+              <div class="copy">
+                <h2 class="h-1">没被提到，就等于没上架。</h2>
+                <p class="lead">
+                  过去买家翻页比较，主图、评分、价格都有机会。现在第一轮由 AI 完成，它只判断一件事：
+                  你页面上写的字，能不能回答买家那一句话。
+                </p>
+                <p class="body">
+                  答得上，你进那两三件；答不上，价格再低也没进入比较。AI 可见性量的就是这件事：
+                  在多少真实提问里被提到、排在第几、被怎么描述。它和排名一样，可以测，也可以改。
+                </p>
+                <a class="link-arrow" href="./platform/#/resources/aeo">什么是 AEO<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div>
+                <div class="rp">
+                  <div class="rp-top">
+                    <span class="rp-brand" role="img" aria-label="AlensX"></span>
+                    <span class="rp-title">AI 可见性报告</span>
+                    <span class="rp-asin">B0B9F41M7X</span>
+                  </div>
+                  <div class="rp-metrics">
+                    <div><b>44.2%</b><span>提及比例</span>
+                    </div>
+                    <div><b>11</b><span>覆盖场景</span>
+                    </div>
+                    <div><b>6</b><span>缺席场景</span>
+                    </div>
+                    <div><b>±6.1</b><span>区间宽度</span>
+                    </div>
+                  </div>
+                  <div class="rp-body">
+                    <div class="rp-head"><span class="rp-k">购买场景</span><span class="rp-v">提及 / 提问</span>
+                    </div>
+                    <div class="rp-row">
+                      <span class="rp-k">送礼 · 节日</span>
+                      <span class="rp-bar"><i style="width:50%"></i></span>
+                      <span class="rp-v">12/24</span>
+                    </div>
+                    <div class="rp-row">
+                      <span class="rp-k">厨房小家电</span>
+                      <span class="rp-bar"><i style="width:75%"></i></span>
+                      <span class="rp-v">9/12</span>
+                    </div>
+                    <div class="rp-row">
+                      <span class="rp-k">搬家 · 新居</span>
+                      <span class="rp-bar"><i style="width:0%"></i></span>
+                      <span class="rp-v">0/8</span>
+                    </div>
+                    <div class="rp-row">
+                      <span class="rp-k">一人食</span>
+                      <span class="rp-bar"><i style="width:63%"></i></span>
+                      <span class="rp-v">5/8</span>
+                    </div>
+                    <p class="rp-gap">「搬家 · 新居」8 个问题里一次没有被提到</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="home-section home-research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="research-title"><span class="title-phrase">推荐不是猜的，</span><span class="title-phrase">是算出来的。</span></h2>
+          <p class="lead">不猜 Alexa 的算法，只按真实买家的问法一遍遍去问：谁被提到、排在第几、被怎么描述，全部记下来。问得足够多，随机就收敛成可以比较的数字。同一套提问集、同一个口径，改动前后都对得上。</p>
+        </div>
+        <svg class="research-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+          <symbol id="method-questions" viewBox="-4 -4 32 32">
+            <path d="M6 4H3.5v16H6 M9.5 6.5h11 M9.5 12h8 M9.5 17.5h11"/>
+          </symbol>
+          <symbol id="method-repeat" viewBox="-4 -4 32 32">
+            <path d="M6.5 4.5h11a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H9l-5.5 3v-13a3 3 0 0 1 3-3Z"/>
+          </symbol>
+          <symbol id="method-compare" viewBox="-4 -4 32 32">
+            <path d="M3.5 5v5 M3.5 7.5h12 M15.5 5v5 M8.5 14v5 M8.5 16.5h12 M20.5 14v5"/>
+          </symbol>
+          <symbol id="method-data" viewBox="-4 -4 32 32">
+            <path d="m12 4 9 5-9 5-9-5Z M3 14.5l9 5 9-5"/>
+          </symbol>
+        </svg>
+        <div class="research-track" id="research-methods" role="region" aria-label="四项研究方法" tabindex="0">
+          <article class="research-card">
+            <div class="research-mark" aria-hidden="true">
+              <svg class="method-icon"><use href="#method-questions"/></svg>
+              <span>1</span>
+            </div>
+            <h3>提问集怎么来</h3>
+            <p>按品类、人群与购买场景分层生成提问，显性条件和隐含偏好都覆盖。提问集在开跑前锁定，改动前后用同一套复测。</p>
+          </article>
+          <article class="research-card">
+            <div class="research-mark" aria-hidden="true">
+              <svg class="method-icon"><use href="#method-repeat"/></svg>
+              <span>2</span>
+            </div>
+            <h3>怎么问</h3>
+            <p>同一问题多轮重复提问，记录有没有被提到、排在第几、助手原句怎么描述。重复次数够多，随机波动才能被估出来。</p>
+          </article>
+          <article class="research-card">
+            <div class="research-mark" aria-hidden="true">
+              <svg class="method-icon"><use href="#method-compare"/></svg>
+              <span>3</span>
+            </div>
+            <h3>怎么算</h3>
+            <p>样本不够时给区间，不给单点。先控制品类、价格带和季节，再用差分对比，判断某个改动到底带来了什么。</p>
+          </article>
+          <article class="research-card">
+            <div class="research-mark" aria-hidden="true">
+              <svg class="method-icon"><use href="#method-data"/></svg>
+              <span>4</span>
+            </div>
+            <h3>底层数据</h3>
+            <p>5 亿条评论、3,000 万件商品，覆盖美国、加拿大、德国、英国四个站点，时间跨度 20 年。只读，不改你的商品和广告。</p>
+          </article>
+        </div>
+        <div class="research-controls" hidden>
+          <button type="button" aria-label="上一张研究方法卡片" aria-controls="research-methods">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" aria-label="下一张研究方法卡片" aria-controls="research-methods">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-loop" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="loop-title"><span class="title-phrase">把 AI 可见性</span><span class="title-phrase">做成一条流水线。</span></h2>
+          <p class="lead">从量清现状到改完复测，四个环节接成一条线。每一步都留下可核对的数字；转化不是一次调出来的，是一轮轮改动叠出来的。</p>
+        </div>
+        <ol class="loop-steps">
+          <li>
+            <span class="loop-num">01</span>
+            <h3>看见</h3>
+            <p>在哪些提问里出现、排第几、助手用哪句话介绍你。提及比例、前三占比、场景覆盖，一次量清。</p>
+          </li>
+          <li>
+            <span class="loop-num">02</span>
+            <h3>诊断</h3>
+            <p>哪些场景缺席，差距落在标题、五点、A+ 还是评论。整店 ASIN 放进同一张矩阵，先修谁一目了然。</p>
+          </li>
+          <li>
+            <span class="loop-num">03</span>
+            <h3>修复</h3>
+            <p>按影响排序的改动清单，具体到字段和方向。谁负责哪个 ASIN，在矩阵里直接分派。</p>
+          </li>
+          <li>
+            <span class="loop-num">04</span>
+            <h3>验证</h3>
+            <p>同一套提问集复测，区间收窄才算数。改得对不对，看前后两次数字，不看感觉。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="home-section home-signals" id="signals" aria-labelledby="signals-title">
+      <div class="signals-panel">
+        <div class="head">
+          <span class="signals-label" lang="en">Recommendation Signals</span>
+          <h2 id="signals-title">同一个价位，<span class="title-phrase">为什么被推荐的是它</span></h2>
+          <p class="lead">同品类、同价格带，有的商品每次都在，有的从来没出现。差距通常落在三个地方，我们逐项拆开算。</p>
+        </div>
+        <div class="signal-grid">
+          <article>
+            <img class="signal-icon" src="assets/signals/keywords.svg?v=aacda43dd0" alt="" width="165" height="165">
+            <div class="signal-card-head">
+              <span class="signal-number" aria-hidden="true">01</span>
+              <h3>哪些字在起作用</h3>
+            </div>
+            <p>把标题、五点、A+、图片和评论逐项拆开，看哪些描述与被提到相关、各占多少分量。先算出改哪一句最有用，再动手。</p>
+          </article>
+          <article>
+            <img class="signal-icon" src="assets/signals/fields.svg?v=f41493fd51" alt="" width="165" height="165">
+            <div class="signal-card-head">
+              <span class="signal-number" aria-hidden="true">02</span>
+              <h3>对手强在哪一行</h3>
+            </div>
+            <p>同一组提问下横向比：被提到最多的商品，哪些字段写得更清楚，你在哪一句落后。差距落到字段，不是一句「竞品更强」。</p>
+          </article>
+          <article>
+            <img class="signal-icon" src="assets/signals/scenarios.svg?v=83e82730d5" alt="" width="165" height="165">
+            <div class="signal-card-head">
+              <span class="signal-number" aria-hidden="true">03</span>
+              <h3>哪些需求还没接住</h3>
+            </div>
+            <p>把提问按购买场景拆开，看送礼、搬家、一人食这些需求下有没有你。缺席的场景通常最容易补，也最直接带来转化。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-entries" id="value" aria-labelledby="value-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="value-title">四个入口，<span class="title-phrase">同一套 AI 可见性。</span></h2>
+          <p class="lead">看整店、查单品、写文案时核对、接进你的 Agent——四个入口，用的是同一套提问集和同一条判断标准。</p>
+        </div>
+        <div class="matrix matrix-4">
+          <a class="mx" href="./platform/#/products/workspace">
+            <div class="mx-top">
+              <h3 class="h-2">工作台</h3>
+            </div>
+            <p>整店 ASIN 放进一张矩阵：AI 可见性、提及比例、缺席场景排在一起，先修谁一目了然。</p>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mx" href="./platform/#/products/workspace">
+            <div class="mx-top">
+              <h3 class="h-2">AI 助手</h3>
+            </div>
+            <p>问一句为什么缺席，它把提问原句、当时的回答、缺的那段描述一起摆出来，改哪句有据可依。</p>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mx" href="./platform/#/products/plugin">
+            <div class="mx-top">
+              <h3 class="h-2">浏览器插件</h3>
+            </div>
+            <p>在任意商品页当场跑一轮真实提问，顺手把同屏竞品的提及情况一起看了。</p>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mx mx-upcoming" href="./platform/#/products/mcp">
+            <div class="mx-top">
+              <h3 class="h-2">MCP</h3>
+              <span class="soon">即将上线</span>
+            </div>
+            <p>把 AI 可见性接进你自己的 Agent，写标题、写五点时边写边核对。</p>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-reports" id="reports" aria-labelledby="reports-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="reports-title">结论能带进会议，数字能复算。</h2>
+          <p class="lead">三份报告对应三个问题：AI 里有没有你、买家为什么犹豫、一个品类值不值得投。可以自己跑，也可以由我们按品类交付。</p>
+        </div>
+        <div class="matrix matrix-3">
+          <a class="mx" href="./platform/#/products/visibility-report">
+            <div class="mx-top">
+              <h3 class="h-2">AI 可见性报告</h3>
+            </div>
+            <p>按人群和购买需求生成提问，量出被提到的比例、缺席的场景，以及助手的描述和页面内容差在哪。</p>
+            <dl class="report-excerpt report-index">
+              <div><dt>提及比例</dt><dd>全部提问里，商品被提到的占比。</dd></div>
+              <div><dt>缺席的场景</dt><dd>哪些购买场景下完全没被提到。附提问原句，可以直接照着补内容。</dd></div>
+              <div><dt>描述偏差</dt><dd>助手怎么介绍这件商品，和标题、五点、A+ 写的内容差在哪。</dd></div>
+            </dl>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mx" href="./platform/#/products/conversion-report">
+            <div class="mx-top">
+              <h3 class="h-2">卖家转化报告</h3>
+            </div>
+            <p>把标题、五点、图片和评论放在一起比，找出买家在最后一步犹豫的原因，按影响排序。</p>
+            <dl class="report-excerpt report-checks">
+              <div><dt>买家在问什么</dt><dd>尺寸、材质、清洁、保修、安装。</dd></div>
+              <div><dt>页面答了没有</dt><dd>哪些问题页面上有答案，哪些要翻评论区才找得到。</dd></div>
+              <div><dt>先改哪里</dt><dd>按「问的人多、页面答得差」排序，给到字段的修改方向。</dd></div>
+            </dl>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mx" href="./platform/#/products/test-drive">
+            <div class="mx-top">
+              <h3 class="h-2">沙盒 Test Drive</h3>
+            </div>
+            <p>锁定一个品类跑一整轮。提问集、样本量、判断标准事先写清，跑完可以复算，适合上新或大促前先测一次。</p>
+            <ol class="report-excerpt report-steps">
+              <li><strong>界定范围</strong><span>品类、价格带、目标人群与竞品清单</span></li>
+              <li><strong>生成提问</strong><span>按购买场景与人群组合生成提问集</span></li>
+              <li><strong>跑一轮</strong><span>记录提到与否、排第几与原句描述</span></li>
+              <li><strong>出结论</strong><span>给出提及比例与区间</span></li>
+            </ol>
+            <span class="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-cases" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="cases-title">从第一次提问，到改动上线。</h2>
+          <p class="lead">每个案例都留了完整记录：提问集、改了什么、复测数字，也写清哪些结论不能从这里得出。</p>
+          <a class="button secondary" href="./platform/#/resources/cases">看全部案例</a>
+        </div>
+        <div class="cases">
+          <a class="case" href="./platform/#/resources/cases/cooker">
+            <div class="case-thumb"><img src="assets/case-cooker.svg?v=538ae7bbde#home-thumbnail" alt="电压力锅线稿" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div class="case-meta">厨房电器 · 3 个 SKU · 96 个提问</div>
+              <div class="case-copy">
+                <h3>4.2 星的电压力锅，在「适合送人」的提问里从未出现</h3>
+                <p>标题和五点全在讲容量与功能，没有一个字提到包装和送礼。补两条卖点，同一套提问集复测。</p>
+              </div>
+              <div class="case-kpi">
+                <span class="case-num"><b>31%</b><i>→</i><b>44%</b></span> <span class="case-label">提及比例</span>
+              </div>
+            </div>
+          </a>
+          <a class="case" href="./platform/#/resources/cases/storage">
+            <div class="case-thumb"><img src="assets/case-storage.svg?v=f9684d66c1#home-thumbnail" alt="家居收纳箱线稿" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div class="case-meta">家居收纳 · 2 个 SKU · 72 个提问</div>
+              <div class="case-copy">
+                <h3>「小户型」没写进页面，回答里也就没有它</h3>
+                <p>搬家、换季场景稳定被提到，小户型、租房几乎不出现。只改了五点里的两行，加一张尺寸对比图。</p>
+              </div>
+              <div class="case-kpi">
+                <span class="case-num"><b>0/8</b><i>→</i><b>5/8</b></span> <span class="case-label">小户型场景</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-team" id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="split">
+          <div class="copy">
+            <span class="aift-mark" role="img" aria-label="香港人工智能金融科技实验室（AIFT）"></span>
+            <h2 id="lab-title">结论背后，<span class="title-phrase">是一支研究团队。</span></h2>
+            <p class="eyebrow">由 AIFT 提供支持</p>
+            <p class="lead">
+              AlensX 出自香港人工智能金融科技实验室（AIFT）。实验室由香港城市大学与哥伦比亚大学共同创办，
+              清华大学作为合作院校加入，2021 年入选 InnoHK 研发平台。
+            </p>
+            <p class="body">
+              团队在这里做优化、随机建模、图学习和自然语言处理。
+              5 亿条评论、3,000 万件商品、20 年历史数据，是这套方法敢给区间、也能复算的底气。
+            </p>
+            <div class="unis">
+              <span class="plate"><img src="assets/uni-cityu.png" alt="香港城市大学" /></span>
+              <span class="plate"><img src="assets/uni-columbia.png" alt="Columbia University" /></span>
+              <span class="plate"><img src="assets/uni-tsinghua.png" alt="清华大学" /></span>
+            </div>
+          </div>
+          <div class="shot">
+            <img src="platform/media/lab-team.jpg" alt="实验室研究团队" loading="lazy" />
+          </div>
+        </div>
+        <div class="divider">
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="n">22</div>
+            <div class="k">在研科研项目</div>
+          </div>
+          <div class="stat">
+            <div class="n">55</div>
+            <div class="k">研究员与工程师</div>
+          </div>
+          <div class="stat">
+            <div class="n">259</div>
+            <div class="k">已发表论文</div>
+          </div>
+          <div class="stat">
+            <div class="n">17</div>
+            <div class="k">已授权专利</div>
+          </div>
+        </div>
+        <div class="row">
+          <a class="button secondary" href="./platform/#/about">了解实验室与团队<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="home-section home-signup" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="cta-panel">
+          <h2 id="start-title">为 AI 购物而建，今天就能用。</h2>
+          <p>四亿买家已经在问 Alexa 买什么。</p>
+          <div class="row">
+            <a class="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">立即试用</a>
+            <a class="button secondary" href="./platform/#/contact">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap" id="page-footer"></footer>
+</body>
+</html>

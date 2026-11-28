@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="165.002" height="165.002" viewBox="0 0 165.002 165.002" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="&#232;&#131;&#140;&#230;&#153;&#175;&#229;&#155;&#190;&#230;&#160;&#135; / &#229;&#133;&#179;&#233;&#148;&#174;&#232;&#175;&#141;&#232;&#175;&#134;&#229;&#136;&#171;" opacity="0.3">
+<g id="&#229;&#133;&#179;&#233;&#148;&#174;&#232;&#175;&#141;&#232;&#175;&#134;&#229;&#136;&#171; &#194;&#183; &#229;&#143;&#175;&#231;&#188;&#150;&#232;&#190;&#145;&#230;&#143;&#143;&#232;&#190;&#185;">
+<use xlink:href="#stroke0_0_8" stroke="white"/>
+<use xlink:href="#stroke0_0_8" stroke="url(#paint0_linear_0_8)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_8" x1="77.6564" y1="-44.315" x2="-8.74202" y2="43.2537" gradientUnits="userSpaceOnUse">
+<stop offset="0.405406" stop-color="#3A86FF"/>
+<stop offset="0.557464" stop-color="#13ACFF"/>
+<stop offset="0.696619" stop-color="#4BD6FF"/>
+<stop offset="0.843133" stop-color="#C9F6FF"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<path id="stroke0_0_8" d="M36.2994 45.9114H102.979M36.2994 71.5758H66.5211M36.2994 97.2403H58.1262M90.0269 88.6055H105.378M113.677 104.58L131.282 122.185M120.009 88.6055C120.009 100.925 110.022 110.912 97.7022 110.912C85.3826 110.912 75.3957 100.925 75.3957 88.6055C75.3957 76.2859 85.3826 66.299 97.7022 66.299C110.022 66.299 120.009 76.2859 120.009 88.6055Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>
