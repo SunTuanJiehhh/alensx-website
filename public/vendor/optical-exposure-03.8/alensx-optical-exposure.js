@@ -3569,7 +3569,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
         (live || interacting ? this.pipelines.live : this.pipelines.still));
       const adaptive=live && m.playing && m.speed>0;
       const mobile=this.coarsePointer.matches && !this.finePointer.matches;
-      const budget=mobile ? 780000 : 2300000;
+      const budget=mobile ? 1100000 : 3600000;
       const area=this.cssWidth*this.cssHeight;
       const liveDpr=Math.min(this.dpr, mobile ? 1.25 : 2, Math.sqrt(budget/area));
       const foregroundDpr=this.foregroundLimited && this.foregroundPixelBudget
