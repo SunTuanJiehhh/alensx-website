@@ -31,13 +31,17 @@ const homeIntro = `
   artwork.rel = "preload";
   artwork.as = "image";
   artwork.fetchPriority = "high";
-  artwork.href = lightArtwork ? "/assets/hero-light.webp" : "/vendor/optical-exposure-03.8/phase-01.png";
+  artwork.href = lightArtwork ? "/assets/hero-light.webp" : "/vendor/optical-exposure-03.8/phase-01.webp";
   document.head.append(artwork);
 `;
 
 export default function SiteDocument({ home = false, children }: { home?: boolean; children: ReactNode }) {
   return <html lang="zh-CN" suppressHydrationWarning>
-    <head><script dangerouslySetInnerHTML={{ __html: previewTheme + (home ? homeIntro : "") }} /></head>
+    <head>
+      <link rel="preload" href="/fonts/alens-inter-1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/alens-han-3.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <script dangerouslySetInnerHTML={{ __html: previewTheme + (home ? homeIntro : "") }} />
+    </head>
     <body className={home ? "home-page" : "platform-page"}>
       <PreviewLinks>
         <a className="skip" href={home ? "#hero-title" : "#platform-main"}>跳至正文</a>

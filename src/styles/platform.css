@@ -82,7 +82,9 @@
 }
 @font-face {
   font-family: "Alens Full Han Medium";
-  src: local("SourceHanSansCN-Medium"), url("/fonts/alens-full-han-medium-5.otf") format("opentype");
+  src: local("SourceHanSansCN-Medium"),
+       url("/fonts/alens-full-han-medium-5.subset.woff2") format("woff2"),
+       url("/fonts/alens-full-han-medium-5.otf") format("opentype");
   font-weight: 500;
   font-display: swap;
 }
