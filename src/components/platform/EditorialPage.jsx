@@ -1,0 +1,143 @@
+import Image from "next/image";
+import { NAVIGATION, hrefFor } from "@/content/site";
+import { editorial } from "@/content/editorial";
+import SiteLink from "@/components/SiteLink";
+import { Action, Arrow, ClosingPanel, Definitions, Metrics, PageHero, Paragraphs, ReportField, SectionHead } from "./PageElements";
+import PricingComparison from "./PricingComparison";
+
+function EntryLink({ item }) {
+  return <SiteLink className="ed-entry" href={hrefFor(item.route)}><div className="ed-entry-title"><h3>{item.title}</h3>
+    {item.status && <small>{item.status}</small>}</div><p>{item.intro}</p>
+    <span className="ed-entry-action">{item.action}{!item.action.endsWith("→") && <> <Arrow /></>}</span></SiteLink>;
+}
+
+function Directory({ section }) {
+  const links = items => items.map(item => <EntryLink key={item.route} item={item} />);
+  if (section.title) return <div className="ed-index">{links(section.items)}</div>;
+  return NAVIGATION.find(menu => menu.page === "resources").groups.map(group =>
+    <div key={group.title} className="ed-library"><h2>{group.title}</h2><div>
+      {links(section.items.filter(item => group.pages.includes(item.route)))}</div></div>);
+}
+
+function CaseIndex({ items }) {
+  return <div className="ed-pair">{items.map(item =>
+    <SiteLink key={item.route} className="ed-case-link" href={hrefFor(item.route)}><div className="ed-case-cover">
+      <Image unoptimized src={"/assets/" + (item.route.endsWith("/cooker") ? "case-cooker.svg" : "case-storage.svg")}
+        width={520} height={400} alt={item.category} /></div>
+      <small>{item.category}</small><h3>{item.title}</h3><p>{item.intro}</p>
+      <span className="ed-entry-action">{item.action} <Arrow /></span>
+    </SiteLink>)}</div>;
+}
+
+function Plans({ section }) {
+  return <><div className="ax-plans">{section.items.map(plan => <article key={plan.name} className={"ax-plan" + (plan.badge ? " ed-featured-plan" : "")}>
+    <div className="ed-plan-heading"><h3>{plan.name}</h3>{plan.badge && <small>{plan.badge}</small>}</div>
+    <p>{plan.note}</p><div className="ax-price">{plan.fee}<span>{plan.unit}</span></div>
+    <ul>{plan.items.map(value => <li key={value}>{value}</li>)}</ul><Action action={plan.action} />
+  </article>)}</div><p className="ed-footnote">{section.note}</p></>;
+}
+
+function Comparison({ section }) {
+  const rowHead = section.items.some(row => row.length > section.columns.length);
+  return <table className="ed-shift"><thead><tr>{rowHead && <th scope="col" />}
+    {section.columns.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+    <tbody>{section.items.map((row, i) => <tr key={i}>{rowHead && <th scope="row">{row[0]}</th>}
+      {(rowHead ? row.slice(1) : row).map((v, j) => <td key={j}>{v}</td>)}</tr>)}</tbody></table>;
+}
+
+function Lab({ section }) {
+  return <><div className="ed-lab"><figure><Image unoptimized src="/assets/lab-team.jpg" width={1200} height={675} alt="实验室研究团队" /></figure>
+    <div><SectionHead title={section.title} description={section.intro} /><Paragraphs items={section.paragraphs} />
+      <div className="ed-universities">{[["cityu", "香港城市大学", 276], ["columbia", "哥伦比亚大学", 332], ["tsinghua", "清华大学", 220]].map(([file, name, width]) =>
+        <Image unoptimized key={file} src={"/assets/uni-" + file + ".png"} width={width} height={68} alt={name} />)}</div>
+    </div></div><Metrics items={section.metrics} /></>;
+}
+
+function Contact({ section }) {
+  const [label, destination] = section.action;
+  const [before, after] = section.note.split(label);
+  return <><div className="ed-pair ed-contact">{section.items.map(item =>
+    <article key={item.title}><h2>{item.title}</h2><p>{item.intro}</p>
+      <a className="ax-text-link" href={item.action[1]}>{item.action[0]} <Arrow /></a></article>)}</div>
+    <p className="ed-footnote">{before}<SiteLink data-page={destination} href={hrefFor(destination)}>{label}</SiteLink>{after}</p></>;
+}
+
+function ContentBlock({ section: s }) {
+  switch (s.layout) {
+    case "directory":
+      return <Directory section={s} />;
+    case "terms":
+    case "caseStory":
+    case "definitions":
+      return <Definitions items={s.items} />;
+    case "steps":
+      return <ol className="ed-steps" role="list">{s.items.map(([name, value], i) =>
+        <li key={name}><span className="ed-step-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{value}</p></li>)}</ol>;
+    case "notes":
+      return <div className="ed-notes">{s.items.map(([name, value]) => <div key={name}><h3>{name}</h3><p>{value}</p></div>)}</div>;
+    case "scope":
+      return <div className="ed-pair ed-scope">{s.items.map(([name, items]) => <div key={name}><h3>{name}</h3>
+        <ul>{items.map(value => <li key={value}>{value}</li>)}</ul></div>)}</div>;
+    case "faq":
+      return <div className="ax-faqs">{s.items.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true" /></summary><p>{a}</p></details>)}</div>;
+    case "reading":
+      return <Paragraphs items={s.paragraphs} />;
+    case "report":
+      return <ReportField title={s.report} />;
+    case "conversionPreview":
+    case "sample":
+      return <div className="ax-field ed-field"><figure className="ed-proof"><figcaption>{s.caption}</figcaption>
+        {s.layout === "sample" ? <Metrics items={s.metrics} /> : <Definitions items={s.items} />}</figure></div>;
+    case "comparison":
+      return <Comparison section={s} />;
+    case "caseIndex":
+      return <CaseIndex items={s.items} />;
+    case "categoryPhoto": {
+      const photo = s.photo || "case-cooker.svg";
+      const [width, height] = photo === "test-drive.jpg" ? [1600, 1067] : [520, 400];
+      return <figure className="ed-category-photo"><Image unoptimized src={"/assets/" + photo} width={width} height={height} alt={s.alt} /></figure>;
+    }
+    case "lab":
+      return <Lab section={s} />;
+    case "faculty":
+      return <div className="ed-faculty">{s.people.map(person => <article key={person.image}>
+        <Image unoptimized src={"/assets/" + person.image} width={480} height={640} alt={person.name} />
+        <div><small>{person.title}</small><h3>{person.name}</h3><p>{person.note}</p></div></article>)}</div>;
+    case "organisations":
+      return <><div className="ed-orgs">{s.items.map(([role, name, detail], i) => <article key={name}>
+        <div className="ed-org-mark">{i === 2 ? <span className="wordmark" aria-label="AlensX" /> :
+          <Image unoptimized src={i === 0 ? "/assets/aift.svg" : "/assets/tolo.svg"} width={i === 0 ? 180 : 672} height={i === 0 ? 165 : 90} alt={name} />}</div>
+        <small>{role}</small><h3>{name}</h3><p>{detail}</p></article>)}</div><p className="ed-footnote">{s.note}</p></>;
+    case "paths":
+      return <div className="ed-pair ed-paths">{s.items.map(item => <EntryLink key={item.route} item={item} />)}</div>;
+    case "plans":
+      return <Plans section={s} />;
+    case "pricingTable":
+      return <PricingComparison table={s} />;
+    case "contact":
+      return <Contact section={s} />;
+    default:
+      throw new Error("未知的页面内容类型 " + s.layout);
+  }
+}
+
+function EditorialSection({ section }) {
+  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} />;
+  const heading = section.title && section.layout !== "lab" && <SectionHead title={section.title} description={section.intro} />;
+  const actions = section.actions && <div className="ax-buttons">{section.actions.map((action, i) =>
+    <Action key={action[0]} action={action} primary={i === 0} />)}</div>;
+  if (section.layout === "reportAside") {
+    return <section className="wrap ed-block ed-aside"><div>{heading}<Paragraphs items={section.paragraphs} />{actions}</div><ReportField title={section.report} /></section>;
+  }
+  return <section className={"wrap ed-block ed-" + section.layout + "-section"} id={section.id}>
+    <div className="ed-inner">{heading}<ContentBlock section={section} />{actions}</div>
+  </section>;
+}
+
+export default function EditorialPage({ page, path }) {
+  const primary = ["products", "resources", "about", "pricing"].includes(path);
+  const category = path.startsWith("products/") ? "ed-product" : primary ? "ed-primary" : "ed-reader";
+  return <article className={"ed-page " + category} data-route={path}><PageHero page={page} hang={!primary} />
+    {editorial[path].map((section, i) => <EditorialSection key={section.id || i} section={section} />)}
+  </article>;
+}

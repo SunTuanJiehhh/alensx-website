@@ -1,114 +1,72 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
-import { entryFor, hrefFor, LOGIN_URL, NAVIGATION } from "@/content/site";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { LOGIN_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import SiteLink from "./SiteLink";
+import { mountNavigation } from "./navigation-interactions";
+
+function Contact({ className, current }: { className: string; current?: boolean }) {
+  return <SiteLink className={className} data-page="contact" href="/contact" aria-current={current ? "page" : undefined}>联系我们</SiteLink>;
+}
+
+function TrialLink({ className }: { className: string }) {
+  return <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={className}>试用 AlensX</a>;
+}
 
 export default function SiteHeader() {
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const path = (usePathname() ?? "/").replace(/^\/+|\/+$/g, "");
+  useEffect(() => {
+    if (header.current) return mountNavigation(header.current);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header ref={header} className="site-header ax-site-nav">
       <div className="header-row wrap">
-        <Link href="/" className="brand" aria-label="AlensX 首页">
-          <span className="wordmark" />
-        </Link>
-
-        <nav className="main-nav" aria-label="主导航">
-          {NAVIGATION.map((menu) =>
-            menu.groups ? (
-              <div
-                key={menu.page}
-                className="nav-menu"
-                data-open={openMenu === menu.page}
-                onMouseEnter={() => setOpenMenu(menu.page)}
-                onMouseLeave={() => setOpenMenu(null)}
-              >
-                <button
-                  type="button"
-                  className="nav-trigger"
-                  aria-expanded={openMenu === menu.page}
-                  onClick={() => setOpenMenu(openMenu === menu.page ? null : menu.page)}
-                >
-                  {menu.label}
-                </button>
-                <div className="menu-panel">
-                  {menu.groups.map((group) => (
-                    <div className="menu-group" key={group.title}>
-                      <b>{group.title}</b>
-                      {group.pages.map((page) => {
-                        const entry = entryFor(page);
-                        return (
-                          <Link
-                            key={page}
-                            href={hrefFor(page)}
-                            className="menu-entry"
-                            data-dim={entry.dim}
-                          >
-                            <span>{entry.label}</span>
-                            <small>{entry.description}</small>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ))}
+        <SiteLink className="brand" href="/" aria-label="AlensX 首页"><span className="wordmark" aria-hidden="true" /></SiteLink>
+        <nav className="main-nav" id="main-nav" aria-label="主导航">
+          <div className="ax-nav-items">
+            {NAVIGATION.map(menu => {
+              if (!menu.groups) return <SiteLink key={menu.page} href={hrefFor(menu.page)} data-page={menu.page}
+                className="ax-nav-link" aria-current={path === menu.page ? "page" : undefined}>{menu.label}</SiteLink>;
+              const id = "ax-nav-" + menu.page;
+              return <div key={id} className="ax-nav-branch">
+                <div className="ax-nav-hotspot">
+                  <span className="ax-nav-parent">{menu.label}</span>
+                  <button className={"ax-nav-trigger" + (path.split("/")[0] === menu.page ? " ax-nav-active" : "")}
+                    type="button" id={id} data-section={menu.page} aria-label={menu.label + "子菜单"}
+                    aria-expanded={false} aria-controls={id + "-panel"}>
+                    <span className="ax-fold-label">{menu.label}</span><span className="ax-chevron" aria-hidden="true" />
+                  </button>
                 </div>
-              </div>
-            ) : (
-              <Link key={menu.page} href={hrefFor(menu.page)}>
-                {menu.label}
-              </Link>
-            ),
-          )}
+                <div className="ax-menu-panel" id={id + "-panel"} role="region" aria-labelledby={id} inert>
+                  <div className="ax-menu-groups">{menu.groups.map(group =>
+                    <div key={group.title} className="ax-menu-group">
+                      <p><span>{group.title}</span></p>
+                      <div className="ax-menu-entries">{group.pages.map(page => {
+                        const item = entryFor(page);
+                        return <SiteLink key={page} className={"ax-menu-entry" + (item.dim ? " ax-entry-upcoming" : "")}
+                          data-page={page} href={hrefFor(page)} aria-current={path === page ? "page" : undefined}>
+                          <span className="ax-entry-name">{item.label}</span><span className="ax-entry-description">{item.description}</span>
+                        </SiteLink>;
+                      })}</div>
+                    </div>
+                  )}</div>
+                </div>
+              </div>;
+            })}
+            <Contact className="mobile-login" current={path === "contact"} />
+          </div>
+          <div className="ax-drawer-actions"><Contact className="ax-drawer-login" current={path === "contact"} /><TrialLink className="ax-drawer-start" /></div>
         </nav>
-
         <div className="header-actions">
-          <Link href="/contact" className="login">
-            联系我们
-          </Link>
-          <a className="button primary compact" href={LOGIN_URL} target="_blank" rel="noopener noreferrer">
-            试用 AlensX
-          </a>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label={mobileOpen ? "关闭导航菜单" : "打开导航菜单"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            <span className="sr-only">菜单</span>
-            ☰
+          <Contact className="login" /><TrialLink className="button primary compact" />
+          <button className="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded={false} aria-controls="main-nav">
+            <span className="ax-menu-icon" aria-hidden="true" />
           </button>
         </div>
       </div>
-
-      {mobileOpen && (
-        <nav className="mobile-nav" aria-label="移动端导航">
-          {NAVIGATION.map((menu) =>
-            menu.groups ? (
-              <details key={menu.page}>
-                <summary>{menu.label}</summary>
-                {menu.groups.flatMap((group) =>
-                  group.pages.map((page) => {
-                    const entry = entryFor(page);
-                    return (
-                      <Link key={page} href={hrefFor(page)} className="menu-entry">
-                        <span>{entry.label}</span>
-                      </Link>
-                    );
-                  }),
-                )}
-              </details>
-            ) : (
-              <Link key={menu.page} href={hrefFor(menu.page)}>
-                {menu.label}
-              </Link>
-            ),
-          )}
-          <Link href="/contact">联系我们</Link>
-        </nav>
-      )}
     </header>
   );
 }

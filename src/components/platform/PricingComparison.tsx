@@ -1,0 +1,46 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+type Table = { title: string; columns: string[]; groups: { title: string; rows: string[][] }[] };
+const change = "alens-plan-change";
+
+function listenPlan(update: () => void) {
+  window.addEventListener(change, update);
+  window.addEventListener("popstate", update);
+  return () => { window.removeEventListener(change, update); window.removeEventListener("popstate", update); };
+}
+
+function listenWidth(update: () => void) {
+  const mq = matchMedia("(max-width: 700px)");
+  mq.addEventListener("change", update);
+  return () => mq.removeEventListener("change", update);
+}
+
+export default function PricingComparison({ table }: { table: Table }) {
+  const raw = useSyncExternalStore(listenPlan, () => new URLSearchParams(location.search).get("plan") ?? "0", () => "0");
+  const mobile = useSyncExternalStore(listenWidth, () => matchMedia("(max-width: 700px)").matches, () => false);
+  const selected = table.columns.some((_, i) => String(i) === raw) ? Number(raw) : 0;
+  function select(index: number) {
+    const target = new URL(location.href);
+    if (index === 0) target.searchParams.delete("plan");
+    else target.searchParams.set("plan", String(index));
+    history.replaceState(history.state, "", target);
+    window.dispatchEvent(new Event(change));
+  }
+  return <div className="ax-comparison" data-selected-plan={selected}>
+    <div className="ax-filters ax-plan-filter" role="group" aria-label="查看套餐权益">
+      {table.columns.map((name, i) => <button type="button" key={name} data-plan-select={i}
+        aria-pressed={i === selected} onClick={() => select(i)}>{name}</button>)}
+    </div>
+    <table className="ax-plan-table"><caption className="sr-only">{table.title}</caption>
+      <thead><tr><th scope="col">权益</th>{table.columns.map((name, i) =>
+        <th scope="col" key={name} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{name}</th>)}</tr></thead>
+      {table.groups.map(group => <tbody key={group.title}><tr className="ax-plan-group">
+        <th scope="rowgroup" colSpan={mobile ? 2 : table.columns.length + 1}>{group.title}</th></tr>
+        {group.rows.map(([name, ...values]) => <tr key={name}><th scope="row">{name}</th>
+          {values.map((value, i) => <td key={i} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{value}</td>)}</tr>)}
+      </tbody>)}
+    </table>
+  </div>;
+}

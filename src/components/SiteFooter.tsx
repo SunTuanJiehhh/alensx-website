@@ -1,41 +1,35 @@
-import Link from "next/link";
-import { entryFor, FOOTER_GROUPS, hrefFor } from "@/content/site";
+import { NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import SiteLink from "./SiteLink";
+import TrialForm from "./TrialForm";
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer wrap">
-      <div className="footer-grid">
-        <div>
-          <Link href="/" className="brand" aria-label="AlensX 首页">
-            <span className="wordmark" />
-          </Link>
-          <p>AlensX，面向亚马逊卖家的 AEO 产品。</p>
-          <a
-            className="aift-link"
-            href="https://hkaift.com/about-us/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/aift.png" width={35} height={32} loading="lazy" alt="" />
-            来自 AIFT 的研究与应用
-          </a>
-        </div>
-        {FOOTER_GROUPS.map((group) => (
-          <div key={group.title}>
-            <b>{group.title}</b>
-            {group.pages.map((page) => (
-              <Link key={page} href={hrefFor(page)}>
-                {entryFor(page).label}
-              </Link>
-            ))}
-          </div>
-        ))}
+    <footer className="site-footer wrap" id="page-footer">
+      <div className="foot-intro">
+        <SiteLink className="brand" href="/" aria-label="AlensX 首页"><span className="wordmark" aria-hidden="true" /></SiteLink>
+        <div className="foot-query"><TrialForm /><div className="foot-query-result" role="status" aria-live="polite" /></div>
       </div>
+      <nav className="footer-grid" aria-label="页脚导航">
+        {NAVIGATION.filter(menu => menu.groups).map(menu =>
+          <div key={menu.page} className="foot-branch"><div className="foot-groups" id={"foot-" + menu.page}>
+            {menu.groups?.map(group =>
+              <section key={group.title} className="foot-group">
+                <h2 className="foot-subhead"><span className="foot-prefix"><SiteLink href={hrefFor(menu.page)} data-page={menu.page}>{menu.label}</SiteLink> · </span>{group.title}</h2>
+                <ul className="foot-links">{group.pages.map(page =>
+                  <li key={page}><SiteLink href={hrefFor(page)} data-page={page}>{entryFor(page).label}</SiteLink></li>)}</ul>
+              </section>)}
+          </div></div>
+        )}
+        <div className="foot-direct"><h2 className="foot-subhead">关于 AlensX</h2>
+          <ul className="foot-links">{NAVIGATION.filter(menu => !menu.groups).map(menu =>
+            <li key={menu.page}><SiteLink data-page={menu.page} href={hrefFor(menu.page)}>{menu.label}</SiteLink></li>)}
+            <li><SiteLink data-page="contact" href="/contact">联系我们</SiteLink></li>
+          </ul>
+        </div>
+      </nav>
       <div className="footer-bottom">
-        <span>© 2026 AlensX · by AIFT</span>
-        <span>内容审阅版</span>
-        <Link href="/contact">联系我们</Link>
+        <p>Agentic Engine Optimization<br />让 AI 购物助手看见并推荐你的商品。</p>
+        <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p><p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p></div>
       </div>
     </footer>
   );
