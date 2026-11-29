@@ -20,7 +20,7 @@ export const NAVIGATION: NavMenu[] = [
 export const MENU_ENTRIES: Record<string, MenuEntry> = {
   'products/workspace': { label: '工作台', description: '含 AI 助手，批量分析与改动跟踪' },
   'products/plugin': { label: '浏览器插件', description: '在商品页直接看 AI 推荐表现' },
-  'products/llm-plugin': { label: '大模型插件', description: '在 ChatGPT、Claude Code 等 AI Agent 里直接调用，即将上架', dim: true },
+  'products/llm-plugin': { label: '大模型插件', description: '在常用的 AI Agent 里直接调用，即将上架', dim: true },
   'products/visibility-report': { label: 'AI 可见性报告', description: '买家提问下的提及与缺席' },
   'products/conversion-report': { label: '卖家转化报告', description: '商品页与评论里的转化障碍' },
   'products/test-drive': { label: 'Test Drive', description: '一个品类的整轮试驾，结论可复算' },
@@ -120,11 +120,11 @@ export const PAGES = {
   'products/llm-plugin': {
     kind: 'mcp', breadcrumb: false, label: '大模型插件', eyebrow: '大模型插件', status: '即将上架',
     title: '把 AI 可见性，装进你常用的 AI Agent。',
-    intro: 'AlensX 以插件形式上架主流大模型的插件商城。ChatGPT 插件即将上线，之后陆续支持 Claude Code、Kimi、DeepSeek 等，让你在自己常用的 AI Agent 里直接调用 AlensX，问一句「这件商品在小户型场景下被提到了吗」，当场拿到结论。',
+    intro: 'AlensX 以插件形式上架大模型的插件商城。首个平台为 ChatGPT，其他平台确定后另行公布。装好之后，在你常用的 AI Agent 里直接调用，问一句「这件商品在小户型场景下被提到了吗」，当场拿到结论。',
     short: '在常用的 AI Agent 里直接调用 AlensX。',
     facts: [
       ['当前状态', '开发中，ChatGPT 插件即将上架。'],
-      ['上架计划', 'ChatGPT 优先，之后陆续上架 Claude Code、Kimi、DeepSeek 等插件商城。'],
+      ['上架节奏', '首个平台为 ChatGPT，其他平台以官方公布为准。'],
       ['能用什么', '查询提及比例与缺席场景、读取报告结论、按商品追问。']
     ],
     heading: '报告是给人看的，插件是给流程用的。',

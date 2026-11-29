@@ -38,7 +38,7 @@ export default function ProductEntries() {
               <h3 className="h-2">大模型插件</h3>
               <span className="soon">即将上架</span>
             </div>
-            <p>上架主流大模型的插件商城，在自己常用的 AI Agent 里直接调用，写标题、写五点时边写边核对。</p>
+            <p>上架大模型的插件商城，在自己常用的 AI Agent 里直接调用，写标题、写五点时边写边核对。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>

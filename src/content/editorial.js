@@ -18,7 +18,7 @@ export const editorial = {
         },
         {
           title: "大模型插件",
-          intro: "以插件形式上架主流大模型的插件商城，在自己常用的 AI Agent 里直接调用，写文案时边写边核对。",
+          intro: "以插件形式上架大模型的插件商城，在自己常用的 AI Agent 里直接调用，写文案时边写边核对。",
           route: "products/llm-plugin",
           action: "了解详情",
           status: "即将上架"
@@ -383,7 +383,7 @@ export const editorial = {
         ["卖家转化报告", "单品报告。看商品页与评论里，哪一句话没说服买家。"],
         ["沙盒 Test Drive", "定制品类的整轮验证。锁定一个品类跑完一轮提问，给出可复现的结论区间。"],
         ["浏览器插件", "装在 Chrome 里的扩展。打开商品页就能在侧边跑一轮提问，不用先回工作台。"],
-        ["大模型插件", "AlensX 以插件形式上架主流大模型的插件商城，可在 ChatGPT、Claude Code、Kimi、DeepSeek 等常用的 AI Agent 内直接调用分析能力。"]
+        ["大模型插件", "AlensX 以插件形式上架大模型的插件商城，可在常用的 AI Agent 内直接调用分析能力。"]
       ]
     },
     {
