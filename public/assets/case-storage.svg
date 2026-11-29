@@ -13,18 +13,6 @@
       <stop offset=".66" stop-color="#13acff" stop-opacity=".4"/>
       <stop offset="1" stop-color="#3a86ff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="top2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1c2b39"/>
-      <stop offset="1" stop-color="#0e1721"/>
-    </linearGradient>
-    <linearGradient id="left2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#121d28"/>
-      <stop offset="1" stop-color="#070b10"/>
-    </linearGradient>
-    <linearGradient id="right2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a131b"/>
-      <stop offset="1" stop-color="#040608"/>
-    </linearGradient>
     <linearGradient id="edge2" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
       <stop offset=".6" stop-color="#dbe9f6" stop-opacity=".7"/>
@@ -58,21 +46,20 @@
   <g id="home-thumbnail" transform="translate(260 200) scale(1.35) translate(-240 -275)">
     <g stroke="url(#edge2)" stroke-width="1.8" stroke-linejoin="round" filter="url(#line-glow2)">
       <!-- 下层收纳箱 -->
-      <path d="M240 278L318 239L240 200L162 239Z" fill="url(#top2)" stroke-opacity=".95"/>
-      <path d="M240 336L162 297L162 239L240 278Z" fill="url(#left2)" stroke-opacity=".85"/>
-      <path d="M240 336L318 297L318 239L240 278Z" fill="url(#right2)" stroke-opacity=".6"/>
+      <path d="M240 278L318 239L240 200L162 239Z" fill="#ffffff" fill-opacity=".10" stroke-opacity=".95"/>
+      <path d="M240 336L162 297L162 239L240 278Z" fill="#ffffff" fill-opacity=".06" stroke-opacity=".85"/>
+      <path d="M240 336L318 297L318 239L240 278Z" fill="#ffffff" fill-opacity=".04" stroke-opacity=".6"/>
       <path d="M240 290L162 251M240 290L318 251" stroke-opacity=".45"/>
-      <path d="M240 316L196 294L196 272L240 294Z" fill="#0a0f15" stroke-opacity=".3"/>
+      <path d="M240 316L196 294L196 272L240 294Z" fill="none" stroke-opacity=".3"/>
 
       <!-- 上层收纳箱 -->
-      <path d="M240 262.4L286.8 239L240 215.6L193.2 239Z" fill="url(#top2)" stroke-opacity="1"/>
-      <path d="M240 297.2L193.2 273.8L193.2 239L240 262.4Z" fill="url(#left2)" stroke-opacity=".9"/>
-      <path d="M240 297.2L286.8 273.8L286.8 239L240 262.4Z" fill="url(#right2)" stroke-opacity=".65"/>
+      <path d="M240 262.4L286.8 239L240 215.6L193.2 239Z" fill="#ffffff" fill-opacity=".13" stroke-opacity="1"/>
+      <path d="M240 297.2L193.2 273.8L193.2 239L240 262.4Z" fill="#ffffff" fill-opacity=".08" stroke-opacity=".9"/>
+      <path d="M240 297.2L286.8 273.8L286.8 239L240 262.4Z" fill="#ffffff" fill-opacity=".05" stroke-opacity=".65"/>
       <path d="M240 270L193.2 246.6M240 270L286.8 246.6" stroke-opacity=".45"/>
-      <path d="M240 287L213 273.5L213 258L240 271.5Z" fill="#0a0f15" stroke-opacity=".3"/>
+      <path d="M240 287L213 273.5L213 258L240 271.5Z" fill="none" stroke-opacity=".3"/>
     </g>
 
-    <path d="M150 350h180" stroke="#ffffff" stroke-opacity=".1" stroke-width="1"/>
   </g>
   <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
 </svg>
