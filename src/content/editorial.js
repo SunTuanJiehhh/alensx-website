@@ -17,11 +17,11 @@ export const editorial = {
           action: "了解详情"
         },
         {
-          title: "MCP",
-          intro: "把分析接进你自己的对话客户端，写文案的时候边写边核对。",
-          route: "products/mcp",
+          title: "大模型插件",
+          intro: "以插件形式上架大模型的插件商城，在自己常用的 AI Agent 里直接调用，写文案时边写边核对。",
+          route: "products/llm-plugin",
           action: "了解详情",
-          status: "即将上线"
+          status: "即将上架"
         }
       ]
     },
@@ -86,11 +86,6 @@ export const editorial = {
     }
   ],
   "products/test-drive": [
-    {
-      layout: "categoryPhoto",
-      photo: "test-drive.jpg",
-      alt: "在涌浪中冲浪：先在沙盒里试跑一轮，再决定要不要把整个品类押上去"
-    },
     {
       layout: "sample",
       caption: "Test Drive · 电火锅品类样例",
@@ -191,7 +186,7 @@ export const editorial = {
     {
       layout: "closing",
       title: "自己跑，或者由我们交付。",
-      intro: "工作台里可以按套餐自己跑这一份；多品牌、多品类，或者需要一份能直接进汇报材料的版本，我们按品类范围定制交付。结论按字段拆开，团队分头执行——商品先进入回答，才谈得上流量与转化。",
+      intro: "工作台里可以自己跑；多品牌或需要汇报版本，我们按品类定制交付。",
       actions: [
         ["开始使用", "https://a-lens.com/login"],
         ["定制交付", "contact"]
@@ -383,7 +378,7 @@ export const editorial = {
         ["卖家转化报告", "单品报告。看商品页与评论里，哪一句话没说服买家。"],
         ["沙盒 Test Drive", "定制品类的整轮验证。锁定一个品类跑完一轮提问，给出可复现的结论区间。"],
         ["浏览器插件", "装在 Chrome 里的扩展。打开商品页就能在侧边跑一轮提问，不用先回工作台。"],
-        ["MCP", "Model Context Protocol。让 ChatGPT、Claude 等对话客户端直接调用 AlensX 分析结果的接口标准。"]
+        ["大模型插件", "AlensX 以插件形式上架大模型的插件商城，可在常用的 AI Agent 内直接调用分析能力。"]
       ]
     },
     {
@@ -685,13 +680,20 @@ export const editorial = {
   ],
   about: [
     {
-      layout: "reading",
-      title: "我们的愿景",
+      layout: "lab",
+      title: "用人工智能和大数据，打开智能商业的未来。",
+      intro: "AIFT 是集科研、培养人才和商业转化三大任务于一身的科技创新中心。",
       paragraphs: [
-        "买家正在把搜索框换成对话框。以前他们翻几十页，现在问一句，再从两三条推荐里挑。",
-        "商品能不能被看见，取决于 AI 有没有读懂你写的那几句话。写清楚场景、人群和用途的商品，本来就该被推荐。",
-        "AlensX 把这件事做成可以测量、可以改进的工作：不猜算法，只记录每一次提问和回答，告诉你出现在哪里、缺席在哪里、下一步该改什么。"
+        "实验室由香港城市大学与美国哥伦比亚大学联合创办，近期加入清华大学，为实验室注入新的科研力量。AIFT 亦是香港政府 InnoHK 创新香港研发平台下唯一的金融科技研发机构。",
+        "人工智能与大数据是实验室共同的方法：从随机模型、机器学习到运筹优化，研究最终落到真实的商业决策里。",
+        "学者来自全球不同专业领域，特别汇聚香港与纽约两地的专家，对市场运作与数据有深入理解。研究与咨询团队协助行业提升认知、执行方案与技术应用。",
+        "AlensX 由实验室研究团队研发。电商正从基于搜索走向基于关注的购物方式，我们的研究就落在这里：让 AI 读懂商品，并有充分依据推荐它。"
       ]
+    },
+    {
+      layout: "quote",
+      text: "「从构思到创新，从研究到应用，从初创到商业化，我们努力汇集现代金融理论、工具与演算法以及数据分析的最佳人才，利用人工智能和大数据的力量，打造充满希望的金融科技未来世界。」",
+      by: "严厚民 · 人工智能金融科技实验室主任"
     },
     {
       layout: "faculty",
@@ -702,58 +704,56 @@ export const editorial = {
           name: "严厚民",
           title: "实验室主任",
           note: "香港城市大学讲座教授。研究随机模型、机器学习与供应链管理。",
-          image: "yan.jpg"
+          image: "yan-white.jpg"
         },
         {
           name: "姚大卫",
           title: "联合主任",
           note: "哥伦比亚大学教授，美国国家工程院院士。研究随机建模与决策科学。",
-          image: "yao.jpg"
+          image: "yao-white.jpg"
         },
         {
           name: "王聪",
           title: "项目领导",
           note: "香港城市大学教授。研究云计算与数据外包安全。",
-          image: "wang.jpg"
+          image: "wang-white.jpg"
         },
         {
           name: "贾小华",
           title: "联合项目负责人",
           note: "香港城市大学计算机科学系讲座教授，IEEE 院士。研究无线网络与分布式系统。",
-          image: "jia.jpg"
+          image: "jia-white.jpg"
         },
         {
           name: "谢磊",
           title: "联合项目负责人",
           note: "上海财经大学商学院教授。研究运营管理、库存与供应链金融。",
-          image: "xie.jpg"
+          image: "xie-white.jpg"
         },
         {
           name: "赵千川",
           title: "项目负责人",
           note: "清华大学自动化系教授，CFINS 主任。研究复杂网络系统的控制与优化。",
-          image: "zhao.jpg"
+          image: "zhao-white.jpg"
         }
       ]
     },
     {
       layout: "organisations",
       title: "我们怎么组织。",
-      intro: "Tolo Analytics Limited 是 AIFT 科研成果商业化平台，整合经营与商品信号，识别关键差距，形成有依据的行动优先级，并持续跟进修改后的表现。",
+      intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。",
       items: [
-        ["研究", "AIFT 实验室", "香港人工智能金融科技实验室。方法、模型与人才来自这里，长期研究是产品的源头。"],
-        ["商业化平台", "Tolo Analytics Limited", "AIFT 科研成果商业化平台，整合经营与商品信号，识别关键差距，形成有依据的行动优先级。"],
-        ["产品", "AlensX", "面向跨境卖家的 AEO 产品。工作台、插件、助手与沙盒，都建在上面两层之上。"]
+        ["研究", "AIFT 实验室", "香港人工智能金融科技实验室，集科研、培养人才和商业转化三大任务于一身，由香港城市大学和美国哥伦比亚大学联合创办，近期加入清华大学。方法、模型与人才来自这里，长期研究是产品的源头。"],
+        ["商业主体", "Tolo Analytics", "AIFT 孵化的初创公司，负责 AlensX 的商业化运营：获客、签约、收款与承担责任。"],
+        ["产品", "AlensX", "面向跨境卖家的 AEO 产品。工作台、浏览器插件、对话机器人与大模型插件，都建在上面两层之上。"]
       ],
       note: "主体之间的股权与合同关系以正式文件为准。"
     },
     {
       layout: "closing",
-      title: "想聊方法，或者聊合作。",
-      intro: "研究团队、商业化团队与产品团队都可以对接。",
+      title: "加入我们，共创科技未来。",
       actions: [
-        ["联系销售团队", "contact"],
-        ["看看产品", "products"]
+        ["加入我们", "https://hkaift.com/cn/career-sc/"]
       ]
     }
   ],

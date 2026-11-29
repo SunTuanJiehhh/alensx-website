@@ -4,9 +4,13 @@
   const header = document.querySelector('.site-header');
   const buttons = hero.querySelector('.hero-actions');
   const artStage = journey.querySelector('.art-stage');
-  const heroArt = artStage.querySelector('.hero-art');
-  const lightArtwork = heroArt.querySelector('.hero-image');
+  let heroArt = artStage.querySelector('.hero-art');
+  let lightArtwork = heroArt.querySelector('.hero-image');
   const exposure = document.createElement('optical-exposure');
+  function syncExposureGrain() {
+    const light = lightScheme.matches && document.documentElement.dataset.previewTheme !== 'dark';
+    exposure.setSettings({ grain: light ? .45 : 1 });
+  }
   const origin = artStage.querySelector('.art-origin');
   const story = journey.querySelector('#shopping');
   const trial = hero.querySelector('.trial');
@@ -98,6 +102,15 @@
       pivot = position();
       header.toggleAttribute('data-scroll-hidden', pivot >= height && !menuInUse());
     }
+    // 购物场景整段是吸附式滚动，上滑几像素就弹出顶栏会盖住大标题，
+    // 因此在这一段区间内保持隐藏，回到段落上方再恢复。
+    function inPinnedStory() {
+      const scene = document.getElementById('shopping');
+      if (!scene) return false;
+      const top = scene.getBoundingClientRect().top + window.scrollY;
+      const y = position();
+      return y > top - 2 && y < top + scene.offsetHeight;
+    }
     function update() {
       const y = position();
       if (y <= 8 || menuInUse()) {
@@ -105,7 +118,7 @@
         header.removeAttribute('data-scroll-hidden');
       } else if (header.hasAttribute('data-scroll-hidden')) {
         pivot = Math.max(pivot, y);
-        if (pivot - y >= 8) {
+        if (pivot - y >= 40 && !inPinnedStory()) {
           header.removeAttribute('data-scroll-hidden');
           pivot = y;
         }
@@ -193,11 +206,9 @@
     return t * t * (3 - 2 * t);
   }
 
-  function measureLightPhoto(width, height, frame) {
-    if (!lightScheme.matches || document.documentElement.dataset.previewTheme === 'dark') return null;
-    const [photoWidth, photoHeight] = getComputedStyle(lightArtwork).aspectRatio.split('/').map(Number);
-    const ratio = photoWidth / photoHeight || 2.97;
-    return { ratio, startWidth: Math.max(frame.width, frame.height * ratio), endWidth: Math.max(width, height * ratio) };
+  // 浅色模式同样交给 WebGL 渲染，静态底图只作首帧与减弱动效时的兜底
+  function measureLightPhoto() {
+    return null;
   }
 
   function measureHero() {
@@ -232,8 +243,11 @@
     } else if (!exposure.isConnected) {
       heroArt.append(exposure);
     }
+    syncExposureGrain();
     lastHeroProgress = lastIntroProgress = lastLineProgress = -1;
   }
+
+
 
   function positionTrial(scrolled, progress, frameTop, frameHeight) {
     const view = window.visualViewport;
@@ -587,9 +601,10 @@
   window.visualViewport?.addEventListener('scroll', () => requestFrame(), { passive: true });
   const sizes = new ResizeObserver(() => requestFrame(true));
   sizes.observe(signalsPanel);
+
   for (const node of [artStage, hero.querySelector('.hero-copy'), marketIntro, ...layers]) sizes.observe(node);
   for (const query of [mobile, reduced, lightScheme]) {
-    query.addEventListener('change', () => requestFrame(true));
+    query.addEventListener('change', () => { syncExposureGrain(); requestFrame(true); });
   }
   reduced.addEventListener('change', () => {
     if (reduced.matches) {

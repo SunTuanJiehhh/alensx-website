@@ -1,4 +1,5 @@
 export const LOGIN_URL = "https://a-lens.com/login";
+export const CONTACT_FORM_URL = "https://ucnwnz2zh77a.feishu.cn/share/base/shrcnXb9EyYRnxtqNNKR1LPdN6d";
 
 export type NavGroup = { title: string; pages: string[] };
 export type NavMenu = { label: string; page: string; groups?: NavGroup[] };
@@ -6,7 +7,7 @@ type MenuEntry = { label: string; description: string; dim?: boolean };
 
 export const NAVIGATION: NavMenu[] = [
   { label: '产品', page: 'products', groups: [
-    { title: '在哪里用', pages: ['products/workspace', 'products/plugin', 'products/mcp'] },
+    { title: '在哪里用', pages: ['products/workspace', 'products/plugin', 'products/llm-plugin'] },
     { title: '提供什么', pages: ['products/visibility-report', 'products/conversion-report', 'products/test-drive'] }
   ] },
   { label: '探索', page: 'resources', groups: [
@@ -20,7 +21,7 @@ export const NAVIGATION: NavMenu[] = [
 export const MENU_ENTRIES: Record<string, MenuEntry> = {
   'products/workspace': { label: '工作台', description: '含 AI 助手，批量分析与改动跟踪' },
   'products/plugin': { label: '浏览器插件', description: '在商品页直接看 AI 推荐表现' },
-  'products/mcp': { label: 'MCP', description: '在对话客户端里直接调用，即将上线', dim: true },
+  'products/llm-plugin': { label: '大模型插件', description: '在常用的 AI Agent 里直接调用，即将上架', dim: true },
   'products/visibility-report': { label: 'AI 可见性报告', description: '买家提问下的提及与缺席' },
   'products/conversion-report': { label: '卖家转化报告', description: '商品页与评论里的转化障碍' },
   'products/test-drive': { label: 'Test Drive', description: '一个品类的整轮试驾，结论可复算' },
@@ -37,7 +38,7 @@ export const PAGES = {
   'products': {
     kind: 'editorial', label: '产品概览',
     title: "把 AEO 放进每天的运营里。",
-    intro: "每天要查的，用工作台、插件或 MCP；要拿去汇报的，用两份报告或 Test Drive。底层是同一套提问集、判断标准与数据。"
+    intro: "每天要查的，用工作台、插件或大模型插件；要拿去汇报的，用两份报告或 Test Drive。底层是同一套提问集、判断标准与数据。"
   },
   'products/workspace': {
     kind: 'workspace', breadcrumb: false, label: '工作台', eyebrow: '工作台', title: '把 AI 可见性，交给整个团队。',
@@ -91,7 +92,7 @@ export const PAGES = {
       ['支持哪些站点', '美国、加拿大、德国、英国。其他站点会根据用户需求陆续开放。'],
       ['数据怎么存', '授权数据仅用于生成你的分析报告，不与其他卖家共享。撤销授权后停止读取。']
     ],
-    closing: { title: '注册后先跑一个商品。', intro: '不需要马上绑定店铺。第一个商品的结果出来之后，再决定要不要接整店、开几个子账号。' }
+    closing: { title: '注册后先跑一个商品。', intro: '不用先绑定店铺，第一个商品出结果后再决定要不要接整店。' }
   },
   'products/plugin': {
     kind: 'plugin', breadcrumb: false, label: '浏览器插件', eyebrow: '浏览器插件', title: '看竞品，不用等报告。',
@@ -115,23 +116,23 @@ export const PAGES = {
         ['刷新商品页', '回到任意亚马逊商品页刷新一次，右侧面板自动出现。']
       ]
     },
-    closing: { title: '装好之后，先看一个竞品。', intro: '用自己的商品和三个竞品对照，比单看一份报告更快看出差距在哪。团队里谁看，都是同一套问题和同一套判断。' }
+    closing: { title: '装好之后，先看一个竞品。', intro: '用自己的商品和三个竞品对照，比单看一份报告更快看出差距。' }
   },
-  'products/mcp': {
-    kind: 'mcp', breadcrumb: false, label: 'MCP', eyebrow: 'MCP', status: '开发中',
-    title: '把 AI 可见性，接进你自己的 Agent。',
-    intro: 'AlensX 以 MCP 的方式对外提供能力：ChatGPT、Claude，或任何支持 MCP 的客户端都能直接调用。问一句「这件商品在小户型场景下被提到了吗」，当场拿到结论。',
-    short: '在对话客户端里引用 AlensX 的分析。',
+  'products/llm-plugin': {
+    kind: 'mcp', breadcrumb: false, label: '大模型插件', eyebrow: '大模型插件', status: '即将上架',
+    title: '把 AI 可见性，装进你常用的 AI Agent。',
+    intro: 'AlensX 以插件形式上架大模型的插件商城。首个平台为 ChatGPT，其他平台确定后另行公布。装好之后，在你常用的 AI Agent 里直接调用，问一句「这件商品在小户型场景下被提到了吗」，当场拿到结论。',
+    short: '在常用的 AI Agent 里直接调用 AlensX。',
     facts: [
-      ['当前状态', '开发中，尚未上架。'],
-      ['优先平台', 'ChatGPT。之后按用户使用情况排其他客户端。'],
+      ['当前状态', '开发中，ChatGPT 插件即将上架。'],
+      ['上架节奏', '首个平台为 ChatGPT，其他平台以官方公布为准。'],
       ['能用什么', '查询提及比例与缺席场景、读取报告结论、按商品追问。']
     ],
-    heading: '报告是给人看的，MCP 是给流程用的。',
-    rationale: '连上之后，运营写标题、写五点的时候可以边写边核对：这句话能不能对上买家的提问。团队在各自的客户端里查，不用来回切页面，也不用等下一次复测才知道改得对不对。标题和五点先对上提问。商品先进入回答，才谈得上流量与转化。',
+    heading: '报告是给人看的，插件是给流程用的。',
+    rationale: '装上之后，运营写标题、写五点的时候可以边写边核对：这句话能不能对上买家的提问。团队在各自常用的 AI Agent 里查，不用来回切页面，也不用等下一次复测才知道改得对不对。标题和五点先对上提问，商品先进入回答，才谈得上流量与转化。',
     closing: {
-      title: '先注册，上线时先通知你。',
-      intro: '上架时间还没确定。注册后可以在账号里留下意愿，上线时我们会先通知这一批。'
+      title: '先注册，上架时通知你。',
+      intro: '上架时间未定，注册后我们会在账号内通知。'
     }
   },
   'products/test-drive': {
@@ -162,7 +163,7 @@ export const PAGES = {
   'resources/glossary': {
     kind: 'editorial', label: '术语表',
     title: "全站用到的词，一句话说清。",
-    intro: "按主题排列，每个词一句话。报告、文章和销售对话里出现的术语，在这里都对得上。"
+    intro: "按主题排列，每个词一句话。报告、文章和销售对话里出现的术语都在这里。"
   },
   'resources/aeo': {
     kind: 'editorial', label: '什么是 AEO', eyebrow: '关于 AEO',
@@ -202,7 +203,7 @@ export const PAGES = {
   'about': {
     kind: 'editorial', label: '关于我们', eyebrow: '公司',
     title: "简介",
-    intro: "AlensX 是一家 AEO 产品公司，由香港人工智能金融科技实验室（AIFT）孵化。我们让 AI 购物助手读懂你的商品，并把它们推荐给买家。"
+    intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。我们把人工智能与大数据用在购物这件事上：让 AI 读懂一件商品，并有依据地推荐它。"
   },
   'pricing': {
     kind: 'editorial', label: '定价', eyebrow: 'AlensX',

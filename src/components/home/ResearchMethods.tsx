@@ -4,7 +4,7 @@ export default function ResearchMethods() {
       <div className="wrap">
         <div className="head">
           <h2 id="research-title"><span className="title-phrase">推荐不是猜的，</span><span className="title-phrase">是算出来的。</span></h2>
-          <p className="lead">不猜 Alexa 的算法，只按真实买家的问法一遍遍去问：谁被提到、排在第几、被怎么描述，全部记下来。问得足够多，随机就收敛成可以比较的数字。同一套提问集、同一个口径，改动前后都对得上。</p>
+          <p className="lead">不猜 Alexa 的算法，只按真实买家的问法一遍遍去问。问得足够多，随机就收敛成可以比较的数字。</p>
         </div>
         <svg className="research-symbols" width="0" height="0" aria-hidden="true" focusable="false">
           <symbol id="method-questions" viewBox="-4 -4 32 32">

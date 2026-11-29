@@ -1,4 +1,4 @@
-import { NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { CONTACT_FORM_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import TrialForm from "./TrialForm";
 
@@ -23,12 +23,12 @@ export default function SiteFooter() {
         <div className="foot-direct"><h2 className="foot-subhead">关于 AlensX</h2>
           <ul className="foot-links">{NAVIGATION.filter(menu => !menu.groups).map(menu =>
             <li key={menu.page}><SiteLink data-page={menu.page} href={hrefFor(menu.page)}>{menu.label}</SiteLink></li>)}
-            <li><SiteLink data-page="contact" href="/contact">联系我们</SiteLink></li>
+            <li><a href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a></li>
           </ul>
         </div>
       </nav>
       <div className="footer-bottom">
-        <p>Agentic Engine Optimization<br />让 AI 购物助手看见并推荐你的商品。</p>
+        <p>Agentic Engine Optimization<br />AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。</p>
         <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p><p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p></div>
       </div>
     </footer>
