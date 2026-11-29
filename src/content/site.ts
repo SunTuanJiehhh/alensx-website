@@ -202,7 +202,7 @@ export const PAGES = {
   'about': {
     kind: 'editorial', label: '关于我们', eyebrow: '公司',
     title: "简介",
-    intro: "AlensX 是一家 AEO 产品公司，由香港人工智能金融科技实验室（AIFT）孵化。我们让 AI 购物助手读懂你的商品，并把它们推荐给买家。"
+    intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。我们让 AI 购物助手读懂你的商品，并把它们推荐给买家。"
   },
   'pricing': {
     kind: 'editorial', label: '定价', eyebrow: 'AlensX',
