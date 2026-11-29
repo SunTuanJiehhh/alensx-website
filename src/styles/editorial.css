@@ -120,7 +120,7 @@
 .ed-case-link > small { margin-block: 18px 8px; }
 .ed-case-link > p { margin-top: 12px; }
 .ed-category-photo { max-width: 1000px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.ed-category-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 45%; }
+.ed-category-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
 .ed-closing-section { background: var(--card); text-align: center; }
 .ed-closing-section .ax-section-head { margin-bottom: 0; }
 .ed-closing-section p { margin-inline: auto; }

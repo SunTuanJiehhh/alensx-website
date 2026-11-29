@@ -45,11 +45,6 @@
       <stop offset="1" stop-color="#000" stop-opacity=".6"/>
     </linearGradient>
   </defs>
-  <style>
-    #home-thumbnail:target { transform: translate(260px, 200px) scale(1.48) translate(-240px, -268px); }
-    #home-thumbnail:target > g[stroke] { stroke-width: 1.35; }
-    #home-thumbnail:target path { fill: none; }
-  </style>
 
   <rect width="520" height="400" fill="#07080a"/>
   <rect width="520" height="400" fill="url(#glow2)"/>
@@ -60,7 +55,7 @@
   <rect width="520" height="400" fill="url(#scan2)"/>
   <rect y="300" width="520" height="100" fill="url(#fade2)"/>
 
-  <g id="home-thumbnail">
+  <g id="home-thumbnail" transform="translate(260 200) scale(1.35) translate(-240 -275)">
     <g stroke="url(#edge2)" stroke-width="1.8" stroke-linejoin="round" filter="url(#line-glow2)">
       <!-- 下层收纳箱 -->
       <path d="M240 278L318 239L240 200L162 239Z" fill="url(#top2)" stroke-opacity=".95"/>
@@ -78,9 +73,6 @@
     </g>
 
     <path d="M150 350h180" stroke="#ffffff" stroke-opacity=".1" stroke-width="1"/>
-    <g transform="translate(0 700) scale(1 -1)" opacity=".08" filter="url(#soft2)">
-      <path d="M240 336l-78-39m78 39l78-39" fill="none" stroke="#8fd4ff" stroke-width="6"/>
-    </g>
   </g>
   <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
 </svg>

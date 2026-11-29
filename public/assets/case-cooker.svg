@@ -33,7 +33,6 @@
       <stop offset="1" stop-color="#000" stop-opacity=".55"/>
     </linearGradient>
   </defs>
-  <style>#home-thumbnail:target { transform: translateY(-46px); }</style>
 
   <rect width="520" height="400" fill="#07080a"/>
   <rect width="520" height="400" fill="url(#glow)"/>
@@ -44,7 +43,7 @@
   <rect width="520" height="400" fill="url(#scan)"/>
   <rect y="300" width="520" height="100" fill="url(#fade)"/>
 
-  <g id="home-thumbnail">
+  <g id="home-thumbnail" transform="translate(260 200) translate(-260 -246)">
     <g fill="none" stroke="url(#edge)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#line-glow)">
       <ellipse cx="260" cy="318" rx="94" ry="20" stroke-opacity=".45"/>
       <path d="M166 238v80c0 11 42 20 94 20s94-9 94-20v-80"/>
@@ -65,9 +64,6 @@
       <path d="M190 336v6m140-6v6" stroke-opacity=".4"/>
     </g>
 
-    <g transform="translate(0 660) scale(1 -1)" opacity=".1" filter="url(#soft)">
-      <path d="M166 238v80c0 11 42 20 94 20s94-9 94-20v-80" fill="none" stroke="#8fd4ff" stroke-width="6"/>
-    </g>
   </g>
   <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
 </svg>

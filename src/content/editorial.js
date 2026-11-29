@@ -617,6 +617,7 @@ export const editorial = {
   "resources/cases/cooker": [
     {
       layout: "categoryPhoto",
+      photo: "case-cooker.svg",
       alt: "厨房电器品类"
     },
     {
@@ -649,6 +650,11 @@ export const editorial = {
     }
   ],
   "resources/cases/storage": [
+    {
+      layout: "categoryPhoto",
+      photo: "case-storage.svg",
+      alt: "家居收纳品类"
+    },
     {
       layout: "caseStory",
       items: [
