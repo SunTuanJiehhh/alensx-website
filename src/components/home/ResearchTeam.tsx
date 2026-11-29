@@ -9,7 +9,6 @@ export default function ResearchTeam() {
           <div className="copy">
             <span className="aift-mark" role="img" aria-label="香港人工智能金融科技实验室（AIFT）"></span>
             <h2 id="lab-title">结论背后，<span className="title-phrase">是一支研究团队。</span></h2>
-            <p className="eyebrow">源自 AIFT 研究团队</p>
             <p className="lead">
               AlensX 源自香港人工智能金融科技实验室（AIFT）研究团队。实验室集科研、培养人才和商业转化三大任务于一身，
               由香港城市大学和美国哥伦比亚大学联合创办，近期加入清华大学；AIFT 亦是香港政府 InnoHK 创新香港研发平台唯一的金融科技公司。

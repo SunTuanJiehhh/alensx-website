@@ -21,7 +21,7 @@
 .ed-primary .ax-hero { padding-top: clamp(52px, 5.6vw, 108px); }
 .ed-primary .ax-lead { max-width: 40em; font-size: clamp(16px, 1.35vw, 21px); }
 .ed-block { padding-block: var(--ed-space); scroll-margin-top: var(--nav-height); }
-.ed-page .ax-hero + .ed-block { padding-top: 64px; }
+.ed-page .ax-hero + .ed-block { padding-top: clamp(72px, 7vw, 120px); }
 .ed-block .ax-section-head { margin: 0 0 30px; }
 .ed-block .ax-section-head p { max-width: 44em; color: var(--body); }
 .ed-block > .ed-inner > .ax-section-head p { max-width: none; }
@@ -199,3 +199,11 @@
   .ed-page .ax-plans { grid-template-columns: minmax(0,1fr); }
   .ed-plan-heading { justify-content: space-between; }
 }
+
+/* 引言：用于实验室愿景的署名原话 */
+.ed-quote { margin: 0; display: grid; gap: 22px; }
+.ed-quote blockquote {
+  margin: 0; max-width: 30em; font-size: clamp(24px, 2.5vw, 38px);
+  font-weight: 500; line-height: 1.5; letter-spacing: -.02em; text-wrap: pretty;
+}
+.ed-quote figcaption { color: var(--muted); font-size: 15px; }

@@ -1362,8 +1362,9 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .home-cases .case-num b { font-weight: 500; }
 .home-cases .case-num i { font-size: .64em; color: var(--muted); font-style: normal; }
 .home-team .eyebrow { margin-top: 14px; color: var(--muted); font-size: var(--home-body-size); line-height: 1.625; letter-spacing: .02em; }
-.home-team .shot { border-radius: clamp(14px, 1.5vw, 26px); overflow: hidden; }
-.home-team .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-team .split { align-items: stretch; }
+.home-team .shot { border-radius: clamp(14px, 1.5vw, 26px); overflow: hidden; align-self: stretch; }
+.home-team .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
 .home-team .unis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .home-team .aift-mark {
   display: block; width: 59px; aspect-ratio: 360 / 329; margin-bottom: 18px;

@@ -46,11 +46,11 @@ function Comparison({ section }) {
 }
 
 function Lab({ section }) {
-  return <><div className="ed-lab"><figure><Image unoptimized src="/assets/lab-team.jpg" width={1200} height={675} alt="实验室研究团队" /></figure>
-    <div><SectionHead title={section.title} description={section.intro} /><Paragraphs items={section.paragraphs} />
+  return <><div className="ed-lab"><div><SectionHead title={section.title} description={section.intro} /><Paragraphs items={section.paragraphs} />
       <div className="ed-universities">{[["cityu", "香港城市大学", 276], ["columbia", "哥伦比亚大学", 332], ["tsinghua", "清华大学", 220]].map(([file, name, width]) =>
         <Image unoptimized key={file} src={"/assets/uni-" + file + ".png"} width={width} height={68} alt={name} />)}</div>
-    </div></div><Metrics items={section.metrics} /></>;
+    </div>
+    <figure><Image unoptimized src="/assets/lab-team.jpg" width={1200} height={675} alt="实验室研究团队" /></figure></div></>;
 }
 
 function Contact({ section }) {
@@ -82,6 +82,8 @@ function ContentBlock({ section: s }) {
       return <div className="ax-faqs">{s.items.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true" /></summary><p>{a}</p></details>)}</div>;
     case "reading":
       return <Paragraphs items={s.paragraphs} />;
+    case "quote":
+      return <figure className="ed-quote"><blockquote>{s.text}</blockquote><figcaption>{s.by}</figcaption></figure>;
     case "report":
       return <ReportField title={s.report} />;
     case "conversionPreview":

@@ -162,7 +162,7 @@ export const PAGES = {
   'resources/glossary': {
     kind: 'editorial', label: '术语表',
     title: "全站用到的词，一句话说清。",
-    intro: "按主题排列，每个词一句话。报告、文章和销售对话里出现的术语，在这里都对得上。"
+    intro: "按主题排列，每个词一句话。报告、文章和销售对话里出现的术语都在这里。"
   },
   'resources/aeo': {
     kind: 'editorial', label: '什么是 AEO', eyebrow: '关于 AEO',
