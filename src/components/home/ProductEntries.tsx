@@ -29,7 +29,7 @@ export default function ProductEntries() {
             <div className="mx-top">
               <h3 className="h-2">浏览器插件</h3>
             </div>
-            <p>在任意商品页当场跑一轮真实提问，顺手把同屏竞品的提及情况一起看了。</p>
+            <p>在任意商品页跑一轮真实提问，同屏竞品的提及情况一起看。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>

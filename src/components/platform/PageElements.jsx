@@ -7,6 +7,10 @@ export function Arrow() {
 }
 
 export function Action({ action: [label, destination], primary = false }) {
+  if (/^https?:/.test(destination)) {
+    return <a className={"button compact " + (primary ? "primary" : "secondary")}
+      href={destination} target="_blank" rel="noopener noreferrer">{label}</a>;
+  }
   if (destination === LOGIN_URL) {
     return <a className="button primary compact" href={LOGIN_URL} target="_blank" rel="noopener noreferrer">{label}</a>;
   }
@@ -43,10 +47,13 @@ export function SectionHead({ title, description = "" }) {
   return <div className="ax-section-head"><h2>{title}</h2>{description && <p>{description}</p>}</div>;
 }
 
-export function ClosingPanel({ title, intro }) {
+export function ClosingPanel({ title, intro, actions }) {
+  const buttons = actions?.length
+    ? actions.map((action, i) => <Action key={action[0]} action={action} primary={i === 0} />)
+    : [<Action key="trial" action={["立即试用", LOGIN_URL]} />, <Action key="contact" action={["联系我们", "contact"]} />];
   return <section className="wrap cta-section"><div className="cta-panel">
     <SectionHead title={title} description={intro} />
-    <div className="ax-buttons"><Action action={["立即试用", LOGIN_URL]} /><Action action={["联系我们", "contact"]} /></div>
+    <div className="ax-buttons">{buttons}</div>
   </div></section>;
 }
 

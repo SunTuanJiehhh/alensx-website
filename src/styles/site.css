@@ -781,10 +781,16 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   opacity: 0; transition: opacity .3s ease-out;
 }
 .home-page .hero-art > optical-exposure[data-ready="true"] { opacity: 1; }
+.home-page .hero-art > optical-exposure[data-paused] { display: none; }
 .home-page .hero-image { display: none; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-preview-theme="dark"]) .home-page .hero-art { background: none; }
-  :root:not([data-preview-theme="dark"]) .home-page .hero-image { display: block; }
+  :root:not([data-preview-theme="dark"]) .home-page .hero-art {
+    background: #f6f3ea url("/assets/hero-light.webp") 71% 78% / cover no-repeat;
+  }
+  /* 浅色模式：同一套着色器反相，得到米白底 + 淡蓝水彩的光带 */
+  :root:not([data-preview-theme="dark"]) .home-page .hero-art > optical-exposure {
+    filter: invert(1) hue-rotate(180deg) saturate(.82) sepia(.10) brightness(1.02);
+  }
 }
 
 .home-page .hero-copy {
@@ -950,10 +956,14 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .market-reel > span { flex: none; height: 100%; text-align: center; }
 .market-reel > span:last-child { text-align: start; }
 .market-reel > span::before { content: attr(data-glyph); }
-.market-notes { display: grid; gap: 12px; text-align: center; }
+.home-page .market-intro .stat .n sup {
+  font-size: .26em; font-weight: 500; letter-spacing: 0; vertical-align: super;
+  margin-left: .12em; color: color-mix(in srgb, var(--strong) 55%, transparent);
+}
+.market-notes { display: grid; gap: 6px; text-align: center; }
+.market-notes sup { font-size: .72em; margin-right: .35em; vertical-align: super; color: color-mix(in srgb, var(--strong) 70%, transparent); }
 .market-notes time { white-space: nowrap; }
-.market-notes p:first-child { font-size: var(--home-body-size); font-weight: 600; line-height: 1.625; color: var(--strong); }
-.market-notes p + p { font-size: 14px; line-height: 24px; color: color-mix(in srgb, var(--strong) 51%, transparent); }
+.market-notes p { font-size: 15px; line-height: 1.7; color: color-mix(in srgb, var(--strong) 62%, transparent); text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .market-value.is-rolling { color: inherit; }
   .market-reels { display: none; }
@@ -1496,5 +1506,9 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   :root:not([data-preview-theme="dark"]) .login:hover,
   :root:not([data-preview-theme="dark"]) .cta-panel .button.secondary { background: var(--question); }
   :root:not([data-preview-theme="dark"]) .cta-panel { background: var(--secondary-button); }
-  :root:not([data-preview-theme="dark"]) .home-page .trial { --query-ink: #414141; }
+  :root:not([data-preview-theme="dark"]) .home-page .trial {
+    --query-ink: #414141;
+    --query-surface: rgb(255 255 255 / 92%);
+    --query-shadow: 0 10px 24px -14px rgb(0 0 0 / 18%);
+  }
 }

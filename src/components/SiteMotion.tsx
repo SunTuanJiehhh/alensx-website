@@ -45,7 +45,7 @@ export default function SiteMotion({ home }: { home: boolean }) {
       "/motion/shopping-story.js",
       "/vendor/optical-exposure-03.8/alensx-optical-exposure.js",
       "/motion/home.js",
-    ];
+    ].map(src => src + "?v=20261129b");
 
     // 先把所有脚本的下载并行发起，避免逐层串行下载（每条串行一次网络往返）。
     for (const src of [...base, ...motion, ...(home ? homeOnly : [])]) preload(src);

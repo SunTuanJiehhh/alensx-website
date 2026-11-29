@@ -103,7 +103,7 @@ function ContentBlock({ section: s }) {
       return <Lab section={s} />;
     case "faculty":
       return <div className="ed-faculty">{s.people.map(person => <article key={person.image}>
-        <Image unoptimized src={"/assets/" + person.image} width={480} height={640} alt={person.name} />
+        <Image unoptimized src={"/assets/" + person.image} width={960} height={1200} alt={person.name} />
         <div><small>{person.title}</small><h3>{person.name}</h3><p>{person.note}</p></div></article>)}</div>;
     case "organisations":
       return <><div className="ed-orgs">{s.items.map(([role, name, detail], i) => <article key={name}>
@@ -124,7 +124,7 @@ function ContentBlock({ section: s }) {
 }
 
 function EditorialSection({ section }) {
-  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} />;
+  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} actions={section.actions} />;
   const heading = section.title && section.layout !== "lab" && <SectionHead title={section.title} description={section.intro} />;
   const actions = section.actions && <div className="ax-buttons">{section.actions.map((action, i) =>
     <Action key={action[0]} action={action} primary={i === 0} />)}</div>;

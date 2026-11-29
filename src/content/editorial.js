@@ -681,11 +681,12 @@ export const editorial = {
   about: [
     {
       layout: "lab",
-      title: "一间实验室，三个任务。",
+      title: "用人工智能和大数据，打开智能商业的未来。",
       intro: "AIFT 是集科研、培养人才和商业转化三大任务于一身的科技创新中心。",
       paragraphs: [
-        "实验室由香港城市大学与美国哥伦比亚大学联合创办，近期加入清华大学，为实验室注入新的科研力量。AIFT 亦是香港政府 InnoHK 创新香港研发平台唯一的金融科技公司。",
-        "学者来自全球不同专业领域，特别汇聚香港与纽约两个国际金融中心的专家，对金融市场有深入了解。研究与咨询团队协助行业提升认知、执行方案与技术应用。",
+        "实验室由香港城市大学与美国哥伦比亚大学联合创办，近期加入清华大学，为实验室注入新的科研力量。AIFT 亦是香港政府 InnoHK 创新香港研发平台下唯一的金融科技研发机构。",
+        "人工智能与大数据是实验室共同的方法：从随机模型、机器学习到运筹优化，研究最终落到真实的商业决策里。",
+        "学者来自全球不同专业领域，特别汇聚香港与纽约两地的专家，对市场运作与数据有深入理解。研究与咨询团队协助行业提升认知、执行方案与技术应用。",
         "AlensX 由实验室研究团队研发。电商正从基于搜索走向基于关注的购物方式，我们的研究就落在这里：让 AI 读懂商品，并有充分依据推荐它。"
       ]
     },
@@ -703,37 +704,37 @@ export const editorial = {
           name: "严厚民",
           title: "实验室主任",
           note: "香港城市大学讲座教授。研究随机模型、机器学习与供应链管理。",
-          image: "yan.jpg"
+          image: "yan-white.jpg"
         },
         {
           name: "姚大卫",
           title: "联合主任",
           note: "哥伦比亚大学教授，美国国家工程院院士。研究随机建模与决策科学。",
-          image: "yao.jpg"
+          image: "yao-white.jpg"
         },
         {
           name: "王聪",
           title: "项目领导",
           note: "香港城市大学教授。研究云计算与数据外包安全。",
-          image: "wang.jpg"
+          image: "wang-white.jpg"
         },
         {
           name: "贾小华",
           title: "联合项目负责人",
           note: "香港城市大学计算机科学系讲座教授，IEEE 院士。研究无线网络与分布式系统。",
-          image: "jia.jpg"
+          image: "jia-white.jpg"
         },
         {
           name: "谢磊",
           title: "联合项目负责人",
           note: "上海财经大学商学院教授。研究运营管理、库存与供应链金融。",
-          image: "xie.jpg"
+          image: "xie-white.jpg"
         },
         {
           name: "赵千川",
           title: "项目负责人",
           note: "清华大学自动化系教授，CFINS 主任。研究复杂网络系统的控制与优化。",
-          image: "zhao.jpg"
+          image: "zhao-white.jpg"
         }
       ]
     },
@@ -750,11 +751,9 @@ export const editorial = {
     },
     {
       layout: "closing",
-      title: "和我们一起，把 AI 购物做对。",
-      intro: "研究、工程与产品在同一支团队里，欢迎加入我们。",
+      title: "加入我们，共创科技未来。",
       actions: [
-        ["加入我们", "contact"],
-        ["看看产品", "products"]
+        ["加入我们", "https://hkaift.com/cn/career-sc/"]
       ]
     }
   ],

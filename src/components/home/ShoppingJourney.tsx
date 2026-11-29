@@ -41,25 +41,25 @@ export default function ShoppingJourney() {
           <div className="market-intro wrap">
             <div className="stats">
               <div className="stat">
-                <div className="n"><span className="market-value">4</span> 亿+</div>
-                <div className="k">过去 12 个月用过 Alexa for Shopping 的买家</div>
+                <div className="n"><span className="market-value">10</span>%<sup>1</sup></div>
+                <div className="k">GMV 增长，源自 5% Alexa 流量</div>
               </div>
               <div className="stat">
-                <div className="n"><span className="market-value">570</span>%</div>
-                <div className="k">同期买家在 Alexa 上的交互量同比增长</div>
+                <div className="n"><span className="market-value">4</span> 亿+<sup>1</sup></div>
+                <div className="k">用过 Alexa 购物的买家</div>
               </div>
               <div className="stat">
-                <div className="n"><span className="market-value">5</span> 亿+</div>
-                <div className="k">用于建模的历史商品评论</div>
+                <div className="n"><span className="market-value">5</span> 亿+<sup>2</sup></div>
+                <div className="k">条历史商品评论，用于建模</div>
               </div>
               <div className="stat">
-                <div className="n"><span className="market-value">20</span> 年</div>
-                <div className="k">商品与评论数据的时间跨度</div>
+                <div className="n"><span className="market-value">20</span> 年+<sup>2</sup></div>
+                <div className="k">商品与评论数据的跨度</div>
               </div>
             </div>
             <div className="market-notes">
-              <p>Amazon 2026 年第三季度公告<time dateTime="2026-10-29">（2026-10-29）</time>：过去 12 个月，超过 4 亿客户用过 Alexa for Shopping，交互量同比增长 570%。</p>
-              <p>评论与商品数据来自 AlensX 数据底座：5 亿条评论、3,000 万件商品、20 年跨度。</p>
+              <p><sup>1</sup> 亚马逊 2026 年第三季度财报<time dateTime="2026-10-29">（2026-10-29）</time></p>
+              <p><sup>2</sup> AIFT 数据底座，5% 与 10% 为实验室测算口径</p>
             </div>
           </div>
         </section>
