@@ -1,4 +1,4 @@
-import { NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { CONTACT_FORM_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import TrialForm from "./TrialForm";
 
@@ -23,7 +23,7 @@ export default function SiteFooter() {
         <div className="foot-direct"><h2 className="foot-subhead">关于 AlensX</h2>
           <ul className="foot-links">{NAVIGATION.filter(menu => !menu.groups).map(menu =>
             <li key={menu.page}><SiteLink data-page={menu.page} href={hrefFor(menu.page)}>{menu.label}</SiteLink></li>)}
-            <li><SiteLink data-page="contact" href="/contact">联系我们</SiteLink></li>
+            <li><a href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a></li>
           </ul>
         </div>
       </nav>

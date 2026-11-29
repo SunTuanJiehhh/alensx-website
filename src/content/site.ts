@@ -1,4 +1,5 @@
 export const LOGIN_URL = "https://a-lens.com/login";
+export const CONTACT_FORM_URL = "https://ucnwnz2zh77a.feishu.cn/share/base/shrcnXb9EyYRnxtqNNKR1LPdN6d";
 
 export type NavGroup = { title: string; pages: string[] };
 export type NavMenu = { label: string; page: string; groups?: NavGroup[] };
@@ -202,7 +203,7 @@ export const PAGES = {
   'about': {
     kind: 'editorial', label: '关于我们', eyebrow: '公司',
     title: "简介",
-    intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。我们让 AI 购物助手读懂你的商品，并把它们推荐给买家。"
+    intro: "AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。我们把人工智能与大数据用在购物这件事上：让 AI 读懂一件商品，并有依据地推荐它。"
   },
   'pricing': {
     kind: 'editorial', label: '定价', eyebrow: 'AlensX',

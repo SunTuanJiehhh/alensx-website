@@ -2,12 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { LOGIN_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { CONTACT_FORM_URL, LOGIN_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import { mountNavigation } from "./navigation-interactions";
 
-function Contact({ className, current }: { className: string; current?: boolean }) {
-  return <SiteLink className={className} data-page="contact" href="/contact" aria-current={current ? "page" : undefined}>联系我们</SiteLink>;
+function Contact({ className }: { className: string }) {
+  return <a className={className} href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a>;
 }
 
 function TrialLink({ className }: { className: string }) {
@@ -56,9 +56,9 @@ export default function SiteHeader() {
                 </div>
               </div>;
             })}
-            <Contact className="mobile-login" current={path === "contact"} />
+            <Contact className="mobile-login" />
           </div>
-          <div className="ax-drawer-actions"><Contact className="ax-drawer-login" current={path === "contact"} /><TrialLink className="ax-drawer-start" /></div>
+          <div className="ax-drawer-actions"><Contact className="ax-drawer-login" /><TrialLink className="ax-drawer-start" /></div>
         </nav>
         <div className="header-actions">
           <Contact className="login" /><TrialLink className="button primary compact" />

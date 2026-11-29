@@ -1,4 +1,4 @@
-import SiteLink from "@/components/SiteLink";
+import { CONTACT_FORM_URL } from "@/content/site";
 
 export default function Signup() {
   return (
@@ -9,7 +9,7 @@ export default function Signup() {
           <p>四亿买家已经在问 Alexa 买什么。</p>
           <div className="row">
             <a className="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">立即试用</a>
-            <SiteLink className="button secondary" href="/contact">联系我们</SiteLink>
+            <a className="button secondary" href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a>
           </div>
         </div>
       </div>
