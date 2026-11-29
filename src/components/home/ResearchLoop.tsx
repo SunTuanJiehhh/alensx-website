@@ -9,7 +9,7 @@ export default function ResearchLoop() {
         <ol className="loop-steps">
           <li>
             <span className="loop-num">01</span>
-            <h3>看见</h3>
+            <h3>测试</h3>
             <p>在哪些提问里出现、排第几、助手用哪句话介绍你。提及比例、前三占比、场景覆盖，一次量清。</p>
           </li>
           <li>

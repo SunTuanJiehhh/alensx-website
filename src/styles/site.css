@@ -222,7 +222,7 @@ body:not(.home-page) .hero-copy h1 span, .home-page .hero-copy h1 .hero-alexa {
 }
 .hero-copy p { font-size: 18px; color: var(--body); }
 .hero-actions { justify-content: center; gap: 12px; margin-top: 28px; }
-.hero-actions .button { min-height: 56px; padding: 12px 28px; border-radius: 16px; }
+.hero-actions .button { min-height: 56px; padding: 12px 28px; border-radius: 999px; }
 .art-origin {
   position: absolute; top: var(--art-top); inset-inline: var(--gutter); height: var(--art-height);
   border-radius: var(--art-radius); visibility: hidden;
@@ -597,7 +597,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   .hero-copy h1 { font-size: 40px; gap: 8px; font-weight: 700; }
   .hero-copy p { font-size: 14px; max-width: 360px; }
   .hero-copy p span { display: block; }
-  .button, .button.compact, .header-actions .button, .hero-actions .button { font-size: 14px; min-height: 37px; padding: 7px 15px; border-radius: 8px; }
+  .button, .button.compact, .header-actions .button, .hero-actions .button { font-size: 14px; min-height: 37px; padding: 7px 15px; border-radius: 999px; }
   .hero-actions { gap: 10px; margin-top: 0; }
   .shopping { padding-block: 46px 60px; }
   .market { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 6px 14px; margin: 23px 0 0; padding-top: 14px; }
@@ -766,7 +766,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 }
 
 .home-page {
-  --home-hero-size: 4rem;
+  --home-hero-size: 4.25rem;
   --home-section-size: 3rem;
   --home-entry-size: 1.75rem;
   --home-item-size: 1.5rem;
@@ -810,7 +810,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .hero-line:not(:first-child) .hero-alexa { visibility: hidden; }
 .home-page .hero-lead { font-size: var(--home-body-size); line-height: 1.625; }
 .home-page .hero-actions { margin: 12px 0 0; }
-.home-page .hero-actions .button { min-height: 46px; padding: 10px 24px; border-radius: 13px; font-size: 16px; }
+.home-page .hero-actions .button { min-height: 46px; padding: 10px 24px; border-radius: 999px; font-size: 16px; }
 .home-page .trial {
   position: absolute; z-index: 3;
   --query-ink: #f5f5f5;
@@ -825,7 +825,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   --rim-light: #2242ff;
   --rim-edge: #232b36;
   position: relative; isolation: isolate; display: flex; align-items: center; gap: 8px;
-  height: 48px; padding: 8px 8px 8px 20px; border-radius: 18px;
+  height: 48px; padding: 8px 16px 8px 20px; border-radius: 999px;
   background: var(--query-surface, rgb(10 21 86 / 4%));
   box-shadow: var(--query-shadow, 0 10px 24px -14px rgb(0 0 0 / 45%));
 }
@@ -1382,6 +1382,10 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 #start .cta-panel { background: color-mix(in srgb, var(--secondary-button) 70%, transparent); }
 .cta-panel h2 { font-size: clamp(30px, 3.3vw, 56px); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; }
 .cta-panel p { max-width: 36em; margin: 18px auto 0; color: var(--body); font-size: clamp(16px, 1.15vw, 19px); line-height: 1.7; }
+/* 页尾行动区的小字统一单行显示：文案已按单行长度精简 */
+@media (min-width: 901px) {
+  .cta-panel p, .cta-panel .ax-section-head p { max-width: none; white-space: nowrap; }
+}
 .cta-panel .ax-buttons, .cta-panel .row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: 12px; margin-top: clamp(26px, 2.6vw, 40px);
@@ -1421,7 +1425,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
     --home-item-size: clamp(1.25rem, 2.8vw, 1.5rem);
   }
   .home-page .hero-copy { gap: 11px; padding: 16px 0 24px; }
-  .home-page .hero-actions .button { min-height: 38px; padding: 7px 17px; border-radius: 9px; font-size: 14px; }
+  .home-page .hero-actions .button { min-height: 38px; padding: 7px 17px; border-radius: 999px; font-size: 14px; }
   .home-page .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 24px; }
   .home-page .stat { padding-top: 10px; }
   .home-page .stat .n { font-size: 2.375rem; }

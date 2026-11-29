@@ -5,7 +5,7 @@ export default function Reports() {
     <section className="home-section home-reports" id="reports" aria-labelledby="reports-title">
       <div className="wrap">
         <div className="head">
-          <h2 id="reports-title">两份报告，一个沙盒，<span className="title-phrase">解决核心增长问题。</span></h2>
+          <h2 id="reports-title">两份报告一个沙盒，<span className="title-phrase">解决核心增长问题。</span></h2>
           <p className="lead">AI 里有没有你、买家为什么在最后一步犹豫、一个品类值不值得投。可以自己跑，也可以按品类交付。</p>
         </div>
         <div className="matrix matrix-3">

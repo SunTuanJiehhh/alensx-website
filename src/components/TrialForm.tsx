@@ -11,7 +11,7 @@ export default function TrialForm({ hero = false }: { hero?: boolean }) {
         <span className="agent-prompts" aria-hidden="true"><span>{prompt}</span><span>免费查询商品的 AI 可见性</span></span>
       </div>
       <button className="agent-send" type="submit" aria-label="查询">
-        <Image unoptimized src="/assets/trial-submit.svg" width={24} height={24} alt="" />
+        <Image unoptimized src="/assets/trial-submit.svg" width={20} height={20} alt="" />
       </button>
     </form>
   );
