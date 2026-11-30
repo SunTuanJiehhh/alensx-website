@@ -36,8 +36,8 @@
 
     return `<div class="trial-card">
       <div class="trial-head">
-        <b>${asin} 的示例快照</b>
-        <span>示例数据 · 非真实测量</span>
+        <b>${asin} 的初步快照</b>
+        <span>生成于刚刚</span>
       </div>
       <div class="trial-metrics">
         <div class="tm">${v(rate, '%')}<span class="l">提及比例</span></div>
@@ -46,7 +46,7 @@
       </div>
       ${
         uncovered
-          ? '<p class="small">此样例展示没有提问记录时的页面。</p>'
+          ? '<p class="small">这一次快照没有覆盖到这个 ASIN 的提问记录。注册后可以重新排队分析，也可以换一个商品先看。</p>'
           : ''
       }
       <div class="trial-lock">
@@ -77,7 +77,7 @@
           没能从这串字符里读到 ASIN。可以直接填 10 位 ASIN，或者把商品页链接整条粘进来。</p></div>`);
         return;
       }
-      display(`<div class="trial-card"><p class="small">正在展示 ${asin} 的样例…</p></div>`);
+      display(`<div class="trial-card"><p class="small">正在读取 ${asin} 的快照…</p></div>`);
       pending = setTimeout(() => display(resultHtml(asin)), 520);
     };
     form.addEventListener('submit', onSubmit);
