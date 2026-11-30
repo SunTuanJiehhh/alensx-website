@@ -40,12 +40,12 @@ export default function SiteMotion({ home }: { home: boolean }) {
     let mounted = true;
 
     const base = ["/vendor/lenis-2.0.0-dev.5/lenis.min.js", "/vendor/specular-input.js"];
-    const motion = ["/motion/desktop-scroll.js", "/motion/trial.js"];
+    const motion = ["/motion/desktop-scroll.js", "/motion/trial.js?v=20261130"];
     const homeOnly = [
       "/motion/shopping-story.js",
       "/vendor/optical-exposure-03.8/alensx-optical-exposure.js",
       "/motion/home.js",
-    ].map(src => src + "?v=20261129b");
+    ].map(src => src + "?v=20261130");
 
     // 先把所有脚本的下载并行发起，避免逐层串行下载（每条串行一次网络往返）。
     for (const src of [...base, ...motion, ...(home ? homeOnly : [])]) preload(src);

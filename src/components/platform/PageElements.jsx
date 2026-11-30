@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import SiteLink from "@/components/SiteLink";
-import { LOGIN_URL, hrefFor, pageFor } from "@/content/site";
+import { CONTACT_FORM_URL, LOGIN_URL, hrefFor, pageFor } from "@/content/site";
 
 export function Arrow() {
   return <span className="ax-arrow" aria-hidden="true">↗</span>;
@@ -50,7 +50,7 @@ export function SectionHead({ title, description = "" }) {
 export function ClosingPanel({ title, intro, actions }) {
   const buttons = actions?.length
     ? actions.map((action, i) => <Action key={action[0]} action={action} primary={i === 0} />)
-    : [<Action key="trial" action={["立即试用", LOGIN_URL]} />, <Action key="contact" action={["联系我们", "contact"]} />];
+    : [<Action key="trial" action={["立即试用", LOGIN_URL]} />, <Action key="contact" action={["联系我们", CONTACT_FORM_URL]} />];
   return <section className="wrap cta-section"><div className="cta-panel">
     <SectionHead title={title} description={intro} />
     <div className="ax-buttons">{buttons}</div>

@@ -72,7 +72,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-preview-theme="dark"]) {
     color-scheme: only light;
-    --paper: #ffffff;
+    --paper: #fbfaf7;
     --alt: #fafafa;
     --ink: #101010;
     --body: #404040;
@@ -752,7 +752,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   .section-intro[data-reveal=shown] { transition-delay: 60ms; }
   .stage-item[data-active] .insight { animation: enter-copy 220ms ease-out both; }
   body:not(.home-page) .hero-copy { animation: enter-copy 320ms ease-out both; }
-  :root[data-intro-pending] .home-page :is(.hero-copy > *, .hero-art, .trial, .site-header),
+  :root[data-intro-pending] .home-page :is(.hero-art, .trial),
   .home-page [data-entry-pending] { opacity: 0; }
 }
 @keyframes enter-copy { from { opacity: 0; } to { opacity: 1; } }
@@ -1393,9 +1393,8 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 #start .cta-panel { background: color-mix(in srgb, var(--secondary-button) 70%, transparent); }
 .cta-panel h2 { font-size: clamp(30px, 3.3vw, 56px); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; }
 .cta-panel p { max-width: 36em; margin: 18px auto 0; color: var(--body); font-size: clamp(16px, 1.15vw, 19px); line-height: 1.7; }
-/* 页尾行动区的小字统一单行显示：文案已按单行长度精简 */
 @media (min-width: 901px) {
-  .cta-panel p, .cta-panel .ax-section-head p { max-width: none; white-space: nowrap; }
+  .cta-panel p, .cta-panel .ax-section-head p { max-width: none; }
 }
 .cta-panel .ax-buttons, .cta-panel .row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;

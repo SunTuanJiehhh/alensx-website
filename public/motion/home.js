@@ -65,12 +65,8 @@
       element.animate({ opacity: [0, 1] }, { ...timing, easing: 'linear' });
       if (movement) return element.animate(movement, { ...timing, easing: 'cubic-bezier(.25, .46, .4, 1)' });
     }
-    enter(hero.querySelector('h1'), 0);
-    enter(hero.querySelector('.hero-lead'), 1);
-    for (const button of buttons.children) enter(button, 2);
     const heroStep = 3;
     maskEntry = enter(heroArt, heroStep, { '--home-mask-offset': ['24px', '0px'] });
-    enter(header, heroStep, null);
     const clearMaskEntry = () => { maskEntry = null; };
     maskEntry.finished.then(clearMaskEntry, clearMaskEntry);
     const queryEntry = enter(trial.querySelector('form'), 4);
@@ -243,7 +239,6 @@
     } else if (!exposure.isConnected) {
       heroArt.append(exposure);
     }
-    syncExposureGrain();
     lastHeroProgress = lastIntroProgress = lastLineProgress = -1;
   }
 
@@ -394,11 +389,14 @@
       lastLineProgress = lineProgress;
     }
     const p = clamp(scrolled / h.travel);
-    const side = h.side * (1 - easeBetween(0, .97, p));
-    const preferredTop = h.top * (1 - easeBetween(.06, 1, p));
+    const progress = easeBetween(0, 1, p);
+    const side = h.side;
+    const startHeight = Math.max(0, h.height - h.top - h.bottom);
+    const bandHeight = Math.min(startHeight, h.height * .08);
+    const frameHeight = startHeight + (bandHeight - startHeight) * progress;
+    const preferredTop = h.top + (h.height * .20 - h.top) * progress;
     const top = Math.max(preferredTop, h.buttonBottom - scrolled + h.clearance);
-    const bottom = h.bottom * (1 - easeBetween(0, 1, p));
-    const frameHeight = Math.max(0, h.height - top - bottom);
+    const bottom = Math.max(0, h.height - top - frameHeight);
     positionTrial(scrolled, p, top, frameHeight);
     if (p === lastHeroProgress) return;
     lastHeroProgress = p;
@@ -604,7 +602,7 @@
 
   for (const node of [artStage, hero.querySelector('.hero-copy'), marketIntro, ...layers]) sizes.observe(node);
   for (const query of [mobile, reduced, lightScheme]) {
-    query.addEventListener('change', () => { syncExposureGrain(); requestFrame(true); });
+    query.addEventListener('change', () => requestFrame(true));
   }
   reduced.addEventListener('change', () => {
     if (reduced.matches) {
@@ -612,6 +610,11 @@
         if (animation.id === 'home-entry' || animation.id === 'market-roll') animation.cancel();
       }
     }
+  });
+  customElements.whenDefined('optical-exposure').then(() => {
+    customElements.upgrade(exposure);
+    syncExposureGrain();
+    lightScheme.addEventListener('change', syncExposureGrain);
   });
   document.fonts.ready.then(() => requestFrame(true));
   frame();

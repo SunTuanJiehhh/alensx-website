@@ -270,6 +270,7 @@
 .ax-plan-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; }
 .ax-plan-table :is(th,td) { padding: 16px 12px; border-bottom: 1px solid var(--line); }
 .ax-plan-table th:first-child { padding-left: 0; }
+.ax-plan-phrase { display: inline-block; white-space: nowrap; }
 .ax-plan-table thead { border-top: 1px solid var(--line); }
 .ax-plan-table tbody th { font-weight: 400; color: var(--muted); width: 30%; }
 .ax-plan-table [data-highlight] { background: var(--card); }

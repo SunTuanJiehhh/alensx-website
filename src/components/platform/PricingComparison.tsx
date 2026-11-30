@@ -17,6 +17,12 @@ function listenWidth(update: () => void) {
   return () => mq.removeEventListener("change", update);
 }
 
+function wrapPhrases(text: string) {
+  const parts = text.split(/(?<=[、，])/u);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => <span className="ax-plan-phrase" key={i}>{part}</span>);
+}
+
 export default function PricingComparison({ table }: { table: Table }) {
   const raw = useSyncExternalStore(listenPlan, () => new URLSearchParams(location.search).get("plan") ?? "0", () => "0");
   const mobile = useSyncExternalStore(listenWidth, () => matchMedia("(max-width: 700px)").matches, () => false);
@@ -38,8 +44,8 @@ export default function PricingComparison({ table }: { table: Table }) {
         <th scope="col" key={name} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{name}</th>)}</tr></thead>
       {table.groups.map(group => <tbody key={group.title}><tr className="ax-plan-group">
         <th scope="rowgroup" colSpan={mobile ? 2 : table.columns.length + 1}>{group.title}</th></tr>
-        {group.rows.map(([name, ...values]) => <tr key={name}><th scope="row">{name}</th>
-          {values.map((value, i) => <td key={i} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{value}</td>)}</tr>)}
+        {group.rows.map(([name, ...values]) => <tr key={name}><th scope="row">{wrapPhrases(name)}</th>
+          {values.map((value, i) => <td key={i} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{wrapPhrases(value)}</td>)}</tr>)}
       </tbody>)}
     </table>
   </div>;

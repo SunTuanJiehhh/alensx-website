@@ -1,3 +1,5 @@
+import { CONTACT_FORM_URL } from "./site";
+
 export const editorial = {
   products: [
     {
@@ -96,7 +98,7 @@ export const editorial = {
         ["293", "品类内去重评论（基线）"]
       ],
       actions: [
-        ["预约一次 Test Drive", "contact"],
+        ["预约一次 Test Drive", CONTACT_FORM_URL],
         ["先看报告样例", "products/visibility-report"]
       ]
     },
@@ -140,7 +142,7 @@ export const editorial = {
         ["品类运营", "手里多个品牌，需要一套统一的判断标准做横向对比。"]
       ],
       actions: [
-        ["预约一次 Test Drive", "contact"]
+        ["预约一次 Test Drive", CONTACT_FORM_URL]
       ]
     },
     {
@@ -189,7 +191,7 @@ export const editorial = {
       intro: "工作台里可以自己跑；多品牌或需要汇报版本，我们按品类定制交付。",
       actions: [
         ["开始使用", "https://a-lens.com/login"],
-        ["定制交付", "contact"]
+        ["定制交付", CONTACT_FORM_URL]
       ]
     }
   ],
@@ -605,7 +607,7 @@ export const editorial = {
         ["沙盒 Test Drive 和工作台有什么区别", "工作台是自助的，按套餐使用，适合日常运营。Test Drive 是定制品类验证，锁定一个品类跑一整轮，给出可复现的结论区间，适合新品上市前，或决定要不要进一个新品类之前。"]
       ],
       actions: [
-        ["还有问题，问我们", "contact"]
+        ["还有问题，问我们", CONTACT_FORM_URL]
       ]
     },
     {
@@ -777,7 +779,7 @@ export const editorial = {
           title: "Enterprise",
           intro: "按品类定制，多品牌横向对比，单独报价。",
           action: "联系销售团队",
-          route: "contact"
+          route: CONTACT_FORM_URL
         }
       ]
     },
@@ -881,7 +883,7 @@ export const editorial = {
         ["年付有优惠吗", "有。年付按十个月计费，具体方案联系我们。"]
       ],
       actions: [
-        ["联系销售团队，咨询年付与大客户方案", "contact"]
+        ["联系销售团队，咨询年付与大客户方案", CONTACT_FORM_URL]
       ]
     },
     {

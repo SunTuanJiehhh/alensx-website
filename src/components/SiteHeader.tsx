@@ -56,7 +56,6 @@ export default function SiteHeader() {
                 </div>
               </div>;
             })}
-            <Contact className="mobile-login" />
           </div>
           <div className="ax-drawer-actions"><Contact className="ax-drawer-login" /><TrialLink className="ax-drawer-start" /></div>
         </nav>

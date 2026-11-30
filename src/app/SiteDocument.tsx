@@ -12,7 +12,7 @@ export const siteMetadata: Metadata = {
 
 export const siteViewport: Viewport = {
   width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "dark light",
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { color: "#000000" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fbfaf7" }, { color: "#000000" }],
 };
 
 const previewTheme = `

@@ -6,9 +6,13 @@ import { Action, Arrow, ClosingPanel, Definitions, Metrics, PageHero, Paragraphs
 import PricingComparison from "./PricingComparison";
 
 function EntryLink({ item }) {
-  return <SiteLink className="ed-entry" href={hrefFor(item.route)}><div className="ed-entry-title"><h3>{item.title}</h3>
+  const content = <><div className="ed-entry-title"><h3>{item.title}</h3>
     {item.status && <small>{item.status}</small>}</div><p>{item.intro}</p>
-    <span className="ed-entry-action">{item.action}{!item.action.endsWith("→") && <> <Arrow /></>}</span></SiteLink>;
+    <span className="ed-entry-action">{item.action}{!item.action.endsWith("→") && <> <Arrow /></>}</span></>;
+  if (/^https?:\/\//.test(item.route)) {
+    return <a className="ed-entry" href={item.route} target="_blank" rel="noopener noreferrer">{content}</a>;
+  }
+  return <SiteLink className="ed-entry" href={hrefFor(item.route)}>{content}</SiteLink>;
 }
 
 function Directory({ section }) {
