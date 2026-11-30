@@ -24,7 +24,7 @@ const previewTheme = `
 const homeIntro = `
   if (Element.prototype.animate && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     document.documentElement.setAttribute("data-intro-pending", "");
-    setTimeout(() => document.documentElement.removeAttribute("data-intro-pending"), 3000);
+    setTimeout(() => document.documentElement.removeAttribute("data-intro-pending"), 1200);
   }
   const lightArtwork = !document.documentElement.dataset.previewTheme && matchMedia("(prefers-color-scheme: light)").matches;
   const artwork = document.createElement("link");

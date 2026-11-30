@@ -389,14 +389,12 @@
       lastLineProgress = lineProgress;
     }
     const p = clamp(scrolled / h.travel);
-    const progress = easeBetween(0, 1, p);
-    const side = h.side;
-    const startHeight = Math.max(0, h.height - h.top - h.bottom);
-    const bandHeight = Math.min(startHeight, h.height * .08);
-    const frameHeight = startHeight + (bandHeight - startHeight) * progress;
-    const preferredTop = h.top + (h.height * .20 - h.top) * progress;
+    // 光带随滚动向四周展开，直到铺满首屏
+    const side = h.side * (1 - easeBetween(0, .97, p));
+    const preferredTop = h.top * (1 - easeBetween(.06, 1, p));
     const top = Math.max(preferredTop, h.buttonBottom - scrolled + h.clearance);
-    const bottom = Math.max(0, h.height - top - frameHeight);
+    const bottom = h.bottom * (1 - easeBetween(0, 1, p));
+    const frameHeight = Math.max(0, h.height - top - bottom);
     positionTrial(scrolled, p, top, frameHeight);
     if (p === lastHeroProgress) return;
     lastHeroProgress = p;
