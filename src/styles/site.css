@@ -1375,7 +1375,6 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .home-team .split { align-items: stretch; }
 .home-team .shot { border-radius: clamp(14px, 1.5vw, 26px); overflow: hidden; align-self: stretch; }
 .home-team .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
-.home-team .unis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .home-team .aift-mark {
   display: block; width: 59px; aspect-ratio: 360 / 329; margin-bottom: 18px;
   background: var(--aift-mark) left center / contain no-repeat;

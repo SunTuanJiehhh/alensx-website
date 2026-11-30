@@ -51,8 +51,6 @@ function Comparison({ section }) {
 
 function Lab({ section }) {
   return <><div className="ed-lab"><div><SectionHead title={section.title} description={section.intro} /><Paragraphs items={section.paragraphs} />
-      <div className="ed-universities">{[["cityu", "香港城市大学", 276], ["columbia", "哥伦比亚大学", 332], ["tsinghua", "清华大学", 220]].map(([file, name, width]) =>
-        <Image unoptimized key={file} src={"/assets/uni-" + file + ".png"} width={width} height={68} alt={name} />)}</div>
     </div>
     <figure><Image unoptimized src={"/assets/" + (section.photo || "lab-group.webp")} width={1296} height={796} alt="实验室研究团队" /></figure></div></>;
 }

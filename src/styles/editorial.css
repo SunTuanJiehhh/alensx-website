@@ -131,8 +131,6 @@
 .ed-lab figure img { width: 100%; height: auto; aspect-ratio: 1296 / 796; border-radius: 12px; }
 .ed-lab .ax-section-head { margin-bottom: 14px; }
 .ed-lab-section .ed-metrics { margin-top: clamp(26px,4vw,70px); }
-.ed-universities { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.ed-universities img { height: 38px; width: auto; max-width: 32%; object-fit: contain; padding: 4px 8px; background: #fff; border-radius: 4px; }
 .ed-faculty { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(28px,3vw,46px) clamp(24px,3.4vw,64px); }
 .ed-faculty article { display: grid; grid-template-columns: clamp(104px, 11vw, 148px) minmax(0,1fr); gap: clamp(16px,1.8vw,26px); align-items: start; }
 .ed-faculty article img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 24%; border-radius: 10px; background: #fff; }

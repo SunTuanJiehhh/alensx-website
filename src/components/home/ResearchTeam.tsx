@@ -17,11 +17,6 @@ export default function ResearchTeam() {
               团队在这里做优化、随机建模、图学习和自然语言处理。
               5 亿条评论、3,000 万件商品、20 年历史数据，是这套方法敢给区间、也能复算的底气。
             </p>
-            <div className="unis">
-              <span className="plate"><Image unoptimized src="/assets/uni-cityu.png" alt="香港城市大学" width={276} height={68} /></span>
-              <span className="plate"><Image unoptimized src="/assets/uni-columbia.png" alt="Columbia University" width={332} height={68} /></span>
-              <span className="plate"><Image unoptimized src="/assets/uni-tsinghua.png" alt="清华大学" width={220} height={68} /></span>
-            </div>
           </div>
           <div className="shot">
             <Image unoptimized src="/assets/lab-team.jpg" alt="实验室研究团队" loading="lazy" width={1200} height={675} />
