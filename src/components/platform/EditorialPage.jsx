@@ -126,7 +126,7 @@ function ContentBlock({ section: s }) {
 }
 
 function EditorialSection({ section }) {
-  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} actions={section.actions} />;
+  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} actions={section.actions} note={section.note} />;
   const heading = section.title && section.layout !== "lab" && <SectionHead title={section.title} description={section.intro} />;
   const actions = section.actions && <div className="ax-buttons">{section.actions.map((action, i) =>
     <Action key={action[0]} action={action} primary={i === 0} />)}</div>;

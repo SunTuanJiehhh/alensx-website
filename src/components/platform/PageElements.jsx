@@ -47,13 +47,14 @@ export function SectionHead({ title, description = "" }) {
   return <div className="ax-section-head"><h2>{title}</h2>{description && <p>{description}</p>}</div>;
 }
 
-export function ClosingPanel({ title, intro, actions }) {
+export function ClosingPanel({ title, intro, actions, note }) {
   const buttons = actions?.length
     ? actions.map((action, i) => <Action key={action[0]} action={action} primary={i === 0} />)
     : [<Action key="trial" action={["立即试用", LOGIN_URL]} />, <Action key="contact" action={["联系我们", CONTACT_FORM_URL]} />];
   return <section className="wrap cta-section"><div className="cta-panel">
     <SectionHead title={title} description={intro} />
     <div className="ax-buttons">{buttons}</div>
+    {note && <p className="ed-closing-note">{note}</p>}
   </div></section>;
 }
 

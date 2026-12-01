@@ -9,8 +9,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = pageFor((await params).slug.join("/"));
-  return page && "intro" in page ? { title: page.label, description: page.intro } : {};
+  const slug = (await params).slug.join("/");
+  const page = pageFor(slug);
+  if (!page || !("intro" in page)) return {};
+  return {
+    title: page.label,
+    description: page.intro,
+    alternates: { canonical: "/" + slug + "/" },
+    openGraph: { url: "/" + slug + "/", title: page.label + "｜AlensX", description: page.intro }
+  };
 }
 
 export default async function DynamicPage({ params }: Props) {

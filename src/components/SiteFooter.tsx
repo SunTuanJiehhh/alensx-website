@@ -1,4 +1,4 @@
-import { CONTACT_FORM_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { CONTACT_FORM_URL, LEGAL_LINKS, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import TrialForm from "./TrialForm";
 
@@ -29,7 +29,10 @@ export default function SiteFooter() {
       </nav>
       <div className="footer-bottom">
         <p>Agentic Engine Optimization<br />AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。</p>
-        <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p><p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p></div>
+        <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p>
+          <p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p>
+          <p className="foot-terms">{LEGAL_LINKS.map(([label, url]) =>
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}</p></div>
       </div>
     </footer>
   );
