@@ -252,12 +252,26 @@
 .ax-case-delta { display: grid; gap: 8px; }
 .ax-case-delta strong { font-size: 58px; font-weight: 500; line-height: 1.18; letter-spacing: -.035em; }
 .ax-case-delta strong i { font-size: .55em; font-style: normal; vertical-align: middle; color: #eee; }
-.ax-plans { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.ax-plans { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
 .ax-plan { display: flex; flex-direction: column; padding: clamp(20px,2vw,40px); border-radius: 12px; background: var(--card); border: 1px solid transparent; transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease; }
 @media (hover: hover) {
   .ax-plan:hover { background: color-mix(in srgb, var(--card) 98%, var(--ink)); border-color: var(--ink); transform: translateY(-3px); }
 }
-.ax-plan h2 { font-size: 23px; }
+.ax-plan h2 { font-size: 23px; }.ax-plan-note { margin-top: 20px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.ax-plan-more { margin-top: 28px; border-top: 1px solid var(--line); }
+.ax-plan-more > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 15px;
+  padding-block: 16px; cursor: pointer; font-size: 16px; font-weight: 550; list-style: none;
+}
+.ax-plan-more > summary::-webkit-details-marker { display: none; }
+.ax-plan-more > summary i { flex: none; position: relative; width: 13px; height: 13px; }
+.ax-plan-more > summary i::before, .ax-plan-more > summary i::after {
+  content: ""; position: absolute; background: currentColor; top: 6px; left: 0; width: 13px; height: 1px;
+}
+.ax-plan-more > summary i::after { transform: rotate(90deg); }
+.ax-plan-more[open] > summary i::after { transform: rotate(0); }
+.ax-plan-more .ax-comparison { padding-bottom: 8px; }
+
 .ax-plan > p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-top: 6px; }
 .ax-price { font-size: 40px; letter-spacing: -.04em; font-weight: 550; line-height: 1.2; margin-block: 25px; white-space: nowrap; }
 .ax-price small { font-size: 21px; vertical-align: .14em; margin-right: 3px; }
@@ -267,13 +281,44 @@
 .ax-plan dt { color: var(--muted); }
 .ax-plan .ax-text-link { margin-top: 18px; }
 .ax-plan-filter { display: none; }
-.ax-plan-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; }
+.ax-plan-table {
+  width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;
+  text-align: left; font-size: 16px;
+}
+/* 首列固定 30%，其余五档等分，主表与抽屉表因此逐列对齐 */
+.ax-plan-table :is(thead th, tbody th):first-child { width: 30%; }
 .ax-plan-table :is(th,td) { padding: 16px 12px; border-bottom: 1px solid var(--line); }
 .ax-plan-table th:first-child { padding-left: 0; }
+.ax-plan-table :is(th,td) { overflow-wrap: anywhere; }
 .ax-plan-phrase { display: inline-block; white-space: nowrap; }
 .ax-plan-table thead { border-top: 1px solid var(--line); }
+/* 表头吸顶：向下滚动时始终看得到自己在比较哪几档 */
+.ax-plan-table thead th {
+  position: sticky; top: var(--nav-height, 64px); z-index: 3;
+  background: var(--paper);
+  padding-top: 14px; padding-bottom: 14px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: 15px; letter-spacing: .01em;
+}
+/* 吸顶表头必须不透明，否则滚动时下面的行会透上来 */
+.ax-plan-table thead th[data-highlight] { background: #151515; }
+.ax-plan-table thead th[data-highlight][data-pinned] { background: #1f1f1f; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-preview-theme="dark"]) .ax-plan-table thead th[data-highlight] { background: #f4f3f0; }
+  :root:not([data-preview-theme="dark"]) .ax-plan-table thead th[data-highlight][data-pinned] { background: #ecebe7; }
+}
+.ax-plan-table thead th:first-child { z-index: 4; }
+/* 抽屉里的对比表跟随主表列宽，但不参与吸顶 */
+.ax-plan-more-body .ax-plan-table thead th { position: static; background: none; border-top: 0; }
 .ax-plan-table tbody th { font-weight: 400; color: var(--muted); width: 30%; }
-.ax-plan-table [data-highlight] { background: var(--card); }
+/* 列高亮：悬停淡、钉住略深；深浅两套色值分别给，避免 color-mix 在部分浏览器算出透明 */
+.ax-plan-table :is(th,td) { transition: background-color 120ms ease; }
+.ax-plan-table [data-highlight] { background: rgb(255 255 255 / 5%); }
+.ax-plan-table [data-highlight][data-pinned] { background: rgb(255 255 255 / 10%); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-preview-theme="dark"]) .ax-plan-table [data-highlight] { background: rgb(0 0 0 / 4%); }
+  :root:not([data-preview-theme="dark"]) .ax-plan-table [data-highlight][data-pinned] { background: rgb(0 0 0 / 8%); }
+}
 .ax-plan-table .ax-plan-group th { color: var(--ink); font-weight: 550; font-size: 14px; padding-top: 24px; }
 .ax-about-opening { margin-top: clamp(32px,3vw,60px); }
 .ax-about-hero { min-height: clamp(300px,28vw,560px); display: flex; align-items: end; padding: clamp(28px,4vw,76px); }
@@ -300,7 +345,21 @@
 .ax-contact h2 { font-size: 28px; }
 .ax-contact p { color: var(--muted); margin-block: 8px 25px; line-height: 1.7; }
 @media (min-width:1600px) { .ax-field { min-height: 400px; } }
-@media (max-width:1400px) { .platform-page h1 { font-size: 56px; } .platform-page h2 { font-size: 34px; } .ax-plan h2 { font-size: 23px; } .ax-reading h2, .ax-contact h2 { font-size: 27px; } }
+@media (max-width:1400px) { .platform-page h1 { font-size: 56px; } .platform-page h2 { font-size: 34px; } .ax-plan h2 { font-size: 23px; }.ax-plan-note { margin-top: 20px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.ax-plan-more { margin-top: 28px; border-top: 1px solid var(--line); }
+.ax-plan-more > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 15px;
+  padding-block: 16px; cursor: pointer; font-size: 16px; font-weight: 550; list-style: none;
+}
+.ax-plan-more > summary::-webkit-details-marker { display: none; }
+.ax-plan-more > summary i { flex: none; position: relative; width: 13px; height: 13px; }
+.ax-plan-more > summary i::before, .ax-plan-more > summary i::after {
+  content: ""; position: absolute; background: currentColor; top: 6px; left: 0; width: 13px; height: 1px;
+}
+.ax-plan-more > summary i::after { transform: rotate(90deg); }
+.ax-plan-more[open] > summary i::after { transform: rotate(0); }
+.ax-plan-more .ax-comparison { padding-bottom: 8px; }
+ .ax-reading h2, .ax-contact h2 { font-size: 27px; } }
 @media (max-width:1100px) {
   .platform-page h1 { font-size: 48px; }
   .ax-proof-number { font-size: 58px; }
@@ -409,6 +468,8 @@
   .ax-plan dl > div, .ax-plan .ax-text-link { font-size: 12px; }
   .ax-plan-filter { display: flex; }
   .ax-plan-table { font-size: 15px; }
+  .ax-plan-table { table-layout: auto; }
+  .ax-plan-table :is(thead th, tbody th):first-child { width: auto; }
   .ax-plan-table tbody th { width: 58%; }
   .ax-plan-table [data-plan-col] { display: none; }
   .ax-plan-table [data-plan-col][data-highlight] { display: table-cell; }

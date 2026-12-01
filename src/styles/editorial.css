@@ -54,6 +54,11 @@
 .ed-definitions dd { color: var(--body); line-height: 1.75; }
 .ed-terms-section .ed-inner { max-width: 860px; margin-inline: auto; }
 .ed-page[data-route="about"] .ed-reading-section .ax-section-head { margin-bottom: 22px; }
+/* 定价页档位导读：四段说明并排，避免 3+1 的参差 */
+.ed-page[data-route="pricing"] .ed-notes { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 1000px) {
+  .ed-page[data-route="pricing"] .ed-notes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
 .ed-reading-section .ax-section-head:last-child { margin-bottom: 0; }
 .ed-reading-section .ed-paragraph { font-size: 17px; }
 .ed-product .ed-reading-section, .ed-terms-section + .ed-block { background: var(--alt); }

@@ -167,7 +167,7 @@ export const PAGES = {
   'resources/getting-started': {
     kind: 'editorial', label: '入门指南',
     title: "先从一件商品开始。",
-    intro: "不绑卡、不接店。填一个 ASIN，十五分钟左右看到它在真实买家提问里的位置。"
+    intro: "填一个 ASIN，十五分钟左右看到它在真实买家提问里的位置。"
   },
   'resources/glossary': {
     kind: 'editorial', label: '术语表',
@@ -217,7 +217,7 @@ export const PAGES = {
   'pricing': {
     kind: 'editorial', label: '定价', eyebrow: 'AlensX',
     title: "定价",
-    intro: "查看我们的 Business 与 Enterprise 定价。"
+    intro: "你有增长目标。我们有对应的档位。"
   },
   'contact': {
     kind: 'editorial', label: '联系我们',
