@@ -28,12 +28,28 @@ export default function SiteFooter() {
         </div>
       </nav>
       <div className="footer-bottom">
-        <p>Agentic Engine Optimization<br />AlensX 由香港人工智能金融科技实验室（AIFT）研究团队研发，实验室孵化的初创公司 Tolo Analytics 负责商业化运营。</p>
-        <div className="foot-legal"><p>© 2026 AlensX · Tolo Analytics Limited</p>
-          <p>亚马逊为 Amazon.com, Inc. 的商标。本站与亚马逊无隶属关系。</p>
-          <p className="foot-terms">{LEGAL_LINKS.map(([label, url]) =>
-            <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}</p></div>
+        <div className="foot-bottom-main">
+          <p className="foot-copy">© 2026 Tolo Analytics Limited</p>
+          <nav className="foot-terms" aria-label="法律条款">
+            {LEGAL_LINKS.map(([label, url]) =>
+              <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </nav>
+        </div>
+        <details className="foot-locale">
+          <summary aria-label="语言与地区：简体中文">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" />
+            </svg>
+            <span>简体中文</span>
+            <i aria-hidden="true" />
+          </summary>
+          <ul>
+            <li><a href="/" aria-current="true">简体中文</a></li>
+            <li><span>English<i className="foot-soon">即将上线</i></span></li>
+          </ul>
+        </details>
       </div>
+      <p className="foot-trademark">Amazon 与 Alexa 为 Amazon.com, Inc. 的商标，本站与亚马逊无隶属关系。</p>
     </footer>
   );
 }
