@@ -234,3 +234,40 @@
   .ed-listing-qa { min-width: 640px; }
   .ed-listing-section .ed-inner { overflow-x: auto; overscroll-behavior-x: contain; }
 }
+
+/* 可见性报告：T1 / T2 / T3 拆分 */
+.ed-breakdown { display: grid; gap: 20px; }
+.ed-breakdown-bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.ed-breakdown-bar > span {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-variant-numeric: tabular-nums; color: var(--inverse);
+}
+.ed-breakdown-bar [data-tone="t1"] { background: color-mix(in srgb, var(--ink) 18%, transparent); color: var(--muted); }
+.ed-breakdown-bar [data-tone="t2"] { background: color-mix(in srgb, var(--brand) 26%, transparent); color: var(--ink); }
+.ed-breakdown-bar [data-tone="t3"] { background: var(--brand); color: #04121f; font-weight: 600; }
+.ed-breakdown-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.ed-breakdown-legend li {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+.ed-breakdown-legend b { font-size: 16px; font-weight: 550; }
+.ed-breakdown-legend b::before {
+  content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+  margin-right: 9px; vertical-align: 1px;
+}
+.ed-breakdown-legend [data-tone="t1"] b::before { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+.ed-breakdown-legend [data-tone="t2"] b::before { background: color-mix(in srgb, var(--brand) 26%, transparent); }
+.ed-breakdown-legend [data-tone="t3"] b::before { background: var(--brand); }
+.ed-breakdown-legend span { grid-column: 1; color: var(--body); font-size: 15px; line-height: 1.7; }
+.ed-breakdown-legend em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: 22px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .ed-breakdown-bar { height: 36px; }
+  .ed-breakdown-bar > span { font-size: 11px; }
+}
+
+/* 可见性报告：两个问题的两栏 */
+.ed-page[data-route="products/visibility-report"] #report-questions ~ * .ed-notes,
+.ed-page[data-route="products/visibility-report"] .ed-notes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (max-width: 700px) {
+  .ed-page[data-route="products/visibility-report"] .ed-notes { grid-template-columns: minmax(0,1fr); }
+}

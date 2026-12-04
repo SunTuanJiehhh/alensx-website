@@ -114,6 +114,27 @@ function ContentBlock({ section: s }) {
         </table>}
       </>;
     }
+    case "metrics":
+      return <Metrics items={s.items} />;
+    case "breakdown": {
+      const total = s.items.reduce((sum, item) => sum + item.value, 0);
+      return <>
+        <div className="ed-breakdown">
+          <div className="ed-breakdown-bar" role="img"
+            aria-label={s.items.map(item => item.label + " " + item.value + " 个").join("，")}>
+            {s.items.map(item => <span key={item.label} data-tone={item.tone}
+              style={{ flexGrow: item.value }}>{item.value}</span>)}
+          </div>
+          <ul className="ed-breakdown-legend">
+            {s.items.map(item => <li key={item.label} data-tone={item.tone}>
+              <b>{item.label}</b>
+              <span>{item.note}</span>
+              <em>{Math.round(item.value / total * 100)}%</em></li>)}
+          </ul>
+        </div>
+        {s.note && <p className="ed-footnote">{s.note}</p>}
+      </>;
+    }
     case "comparison":
       return <><Comparison section={s} />
         {s.note && <p className="ed-footnote">{s.note}</p>}</>;
