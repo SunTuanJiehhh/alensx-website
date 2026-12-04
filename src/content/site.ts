@@ -192,7 +192,7 @@ export const PAGES = {
   'resources/cases': {
     kind: 'editorial', label: '案例库',
     title: "先测，再改，再复测。",
-    intro: "两个品类，各跑两轮提问。问题集、改动清单、复测数字都留在这里，也包括这些数字不能说明什么。"
+    intro: "四个品类，各跑两轮提问。问题集、改动清单、复测数字都留在这里，也包括这些数字不能说明什么。"
   },
   'resources/faq': {
     kind: 'editorial', label: '常见问题',
@@ -208,6 +208,16 @@ export const PAGES = {
     kind: 'editorial', label: '收纳盒与小户型场景',
     title: "页面里没写的词，回答里也不会有。",
     intro: "同一款折叠收纳盒，在「搬家」和「小户型」两类提问下，结果完全不同。差的不是商品，是页面上的两行字。"
+  },
+  'resources/cases/fan': {
+    kind: 'editorial', label: '吊扇与适用条件',
+    title: "标题说能装在户外，商品信息说只能装室内。",
+    intro: "买家关心的词几乎都在页面上，整组问答里却只出现过一次。不是词不够，是两处说法互相打架。"
+  },
+  'resources/cases/gun': {
+    kind: 'editorial', label: '电动水枪与规格缺口',
+    title: "卖得好，四个问题答不出来。",
+    intro: "广告转化率高于同类，退货率低于同类。整组问答里它只出现过一次——买家最常追问的四个规格，页面上一条可核实的答案都没有。"
   },
   'about': {
     kind: 'editorial', label: '关于我们', eyebrow: '公司',

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400" role="img" aria-label="电动水枪线稿">
+  <defs>
+    <radialGradient id="glowG" cx="34%" cy="16%" r="76%">
+      <stop offset="0" stop-color="#c9f6ff" stop-opacity=".55"/>
+      <stop offset=".3" stop-color="#4bd6ff" stop-opacity=".3"/>
+      <stop offset=".64" stop-color="#13acff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0a1a2c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bandG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a86ff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#13acff" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#c9f6ff" stop-opacity=".9"/>
+      <stop offset=".66" stop-color="#13acff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#3a86ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".94"/>
+      <stop offset=".6" stop-color="#dbe9f6" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#8fb6d6" stop-opacity=".36"/>
+    </linearGradient>
+    <pattern id="scanG" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="4" fill="#ffffff" opacity=".045"/>
+    </pattern>
+    <filter id="softG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glowLineG" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".58"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="400" fill="#07080a"/>
+  <rect width="520" height="400" fill="url(#glowG)"/>
+  <g filter="url(#softG)" opacity=".8">
+    <rect x="-150" y="162" width="820" height="44" fill="url(#bandG)" transform="rotate(12 260 184)"/>
+    <rect x="-150" y="222" width="820" height="16" fill="url(#bandG)" opacity=".4" transform="rotate(12 260 230)"/>
+  </g>
+  <rect width="520" height="400" fill="url(#scanG)"/>
+  <rect y="296" width="520" height="104" fill="url(#fadeG)"/>
+
+  <g id="home-thumbnail" transform="translate(260 200) translate(-262 -196)">
+    <g fill="none" stroke="url(#edgeG)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+       filter="url(#glowLineG)">
+      <!-- 顶部储水罐 -->
+      <rect x="182" y="92" width="128" height="52" rx="14" stroke-opacity=".88"/>
+      <path d="M204 118h84" stroke-opacity=".26"/>
+      <path d="M212 92V80h68v12" stroke-opacity=".48"/>
+      <path d="M300 100h10v12h-10" stroke-opacity=".4"/>
+
+      <!-- 机身 -->
+      <path d="M152 150h214a18 18 0 0 1 18 18v26a18 18 0 0 1-18 18H172a20 20 0 0 1-20-20z" stroke-opacity=".92"/>
+      <path d="M206 144v12M246 144v12M286 144v12M326 144v12" stroke-opacity=".3"/>
+
+      <!-- 枪管与喷嘴 -->
+      <rect x="384" y="158" width="58" height="26" rx="8" stroke-opacity=".9"/>
+      <path d="M442 154v34M448 150v42" stroke-opacity=".66"/>
+      <path d="M392 171h50" stroke-opacity=".26"/>
+
+      <!-- 握把 -->
+      <path d="M216 212c-4 30-12 56-22 74a15 15 0 0 0 13 21h40a15 15 0 0 0 13-21l-26-74" stroke-opacity=".92"/>
+      <path d="M228 222l10 62M246 222l8 62M264 222l5 62" stroke-opacity=".2"/>
+
+      <!-- 扳机与泵杆 -->
+      <path d="M274 212c2 16 10 28 24 32" stroke-opacity=".52"/>
+      <path d="M280 216v16" stroke-opacity=".66"/>
+      <rect x="288" y="234" width="30" height="11" rx="5.5" stroke-opacity=".46"/>
+
+      <!-- 出水示意 -->
+      <path d="M458 160c9 4 13 10 13 16s-4 12-13 16" stroke-opacity=".26" stroke-dasharray="2 7"/>
+    </g>
+  </g>
+
+  <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+</svg>

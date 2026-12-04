@@ -26,7 +26,7 @@ function Directory({ section }) {
 function CaseIndex({ items }) {
   return <div className="ed-pair">{items.map(item =>
     <SiteLink key={item.route} className="ed-case-link" href={hrefFor(item.route)}><div className="ed-case-cover">
-      <Image unoptimized src={"/assets/" + (item.route.endsWith("/cooker") ? "case-cooker.svg" : "case-storage.svg")}
+      <Image unoptimized src={"/assets/" + (item.photo || "case-storage.svg")}
         width={520} height={400} alt={item.category} /></div>
       <small>{item.category}</small><h3>{item.title}</h3><p>{item.intro}</p>
       <span className="ed-entry-action">{item.action} <Arrow /></span>
@@ -92,8 +92,31 @@ function ContentBlock({ section: s }) {
     case "sample":
       return <div className="ax-field ed-field"><figure className="ed-proof"><figcaption>{s.caption}</figcaption>
         {s.layout === "sample" ? <Metrics items={s.metrics} /> : <Definitions items={s.items} />}</figure></div>;
+    case "listing": {
+      const L = s.listing;
+      return <>
+        <div className="ed-listing">
+          <figure className="ed-listing-card">
+            <figcaption>{L.caption}</figcaption>
+            <dl>{L.rows.map(([label, text]) =>
+              <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+          </figure>
+          {s.remedies && <div className="ed-listing-side">
+            <h3>{s.remedies.title}</h3>
+            <ol>{s.remedies.items.map(([name, text]) =>
+              <li key={name}><h4>{name}</h4><p>{text}</p></li>)}</ol>
+          </div>}
+        </div>
+        {s.qa && <table className="ed-shift ed-listing-qa"><caption className="sr-only">{s.qa.title}</caption>
+          <thead><tr>{s.qa.columns.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
+          <tbody>{s.qa.rows.map((row, i) => <tr key={i}>{row.map((cell, j) =>
+            j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
+        </table>}
+      </>;
+    }
     case "comparison":
-      return <Comparison section={s} />;
+      return <><Comparison section={s} />
+        {s.note && <p className="ed-footnote">{s.note}</p>}</>;
     case "caseIndex":
       return <CaseIndex items={s.items} />;
     case "categoryPhoto": {
