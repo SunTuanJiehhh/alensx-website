@@ -213,7 +213,7 @@ export const PAGES = {
   'resources/cases': {
     kind: 'editorial', label: '案例库',
     title: "先测，再改，再复测。",
-    intro: "四个品类，各跑两轮提问。问题集、改动清单、复测数字都留在这里，也包括这些数字不能说明什么。"
+    intro: "四个品类，四份记录，都带样本量与边界。"
   },
   'resources/faq': {
     kind: 'editorial', label: '常见问题',
@@ -221,14 +221,14 @@ export const PAGES = {
     intro: "概念、测量、授权、协作与边界。没找到答案的，直接问我们。"
   },
   'resources/cases/cooker': {
-    kind: 'editorial', label: '电压力锅与送礼场景',
-    title: "送礼类的提问，一次都没被提到。",
-    intro: "4.2 星，价格带 60–90 美元，功能场景里稳定出现。换到「送父母」「搬家礼物」，96 个问题里它一次都不在。"
+    kind: 'editorial', label: '匿名案例 · 电火锅卖家',
+    title: "被看见，不等于被选中。",
+    intro: "投放 15 个商品，10 个至少出现过一次。444 条回答里 303 条只有竞品，同台 347 次比较只赢 44 次——不是没进场，是进场后没赢。"
   },
   'resources/cases/storage': {
-    kind: 'editorial', label: '收纳盒与小户型场景',
-    title: "页面里没写的词，回答里也不会有。",
-    intro: "同一款折叠收纳盒，在「搬家」和「小户型」两类提问下，结果完全不同。差的不是商品，是页面上的两行字。"
+    kind: 'editorial', label: '匿名案例 · 家居卖家',
+    title: "84 个商品，1 个被看见。",
+    intro: "在售 98 个商品页面，投放 84 个，只有 1 个出现在 Alexa 的回答里。先确认在不在回答里，再谈改文案。"
   },
   'resources/cases/fan': {
     kind: 'editorial', label: '吊扇与适用条件',

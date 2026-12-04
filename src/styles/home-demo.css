@@ -10,6 +10,8 @@
 .win-card h3 { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -.02em; }
 .win-card p { color: var(--body); font-size: var(--home-card-body-size); line-height: 1.65; }
 
+.home-cases .case-copy h3 .nw { white-space: nowrap; }
+
 @media (max-width: 1100px) {
   .home-team .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
