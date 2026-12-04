@@ -9,16 +9,53 @@ const featureIcons = {
   history: "M3 5v5h5 M3.4 10a8.8 8.8 0 1 1 .9 6.3 M12 7v5l3 2",
 };
 
+const matrixDots = [
+  ['potential', 14, 31, 9], ['potential', 19, 33, 7], ['potential', 25, 32, 7], ['potential', 31, 33, 6],
+  ['potential', 39, 32, 6], ['potential', 47, 33, 5],
+  ['improve', 15, 77, 8], ['improve', 20, 78, 8], ['improve', 26, 78, 7], ['improve', 33, 77, 7],
+  ['improve', 41, 78, 4], ['improve', 46, 77, 4]
+];
+
+function QuadrantMatrix({ diagnosis }) {
+  return <figure className="ws-matrix">
+    <div className="ws-matrix-wrap">
+      <span className="ws-axis ws-axis-y" aria-hidden="true">声明准确性 / 证据强度</span>
+      <div className="ws-scale ws-scale-y" aria-hidden="true"><span>高</span><span>低</span></div>
+      <div className="ws-matrix-plot" role="img"
+        aria-label="诊断矩阵：横轴为 AI 可见性，纵轴为声明准确性。四个象限分别是潜力商品、优势领跑、重点改善、高声量偏差。">
+        {diagnosis.quadrants.map(([name, sub, key]) => <div key={key} className="ws-quadrant" data-q={key}>
+          <b>{name}</b><span>{sub}</span></div>)}
+        {matrixDots.map(([key, x, y, r]) => <i key={key + x} className="ws-dot" data-q={key}
+          style={{ left: x + "%", top: y + "%", width: r * 2 + "px", height: r * 2 + "px" }} />)}
+      </div>
+      <div className="ws-scale ws-scale-x" aria-hidden="true"><span>低</span><span>高</span></div>
+      <span className="ws-axis ws-axis-x" aria-hidden="true">AI 可见性 / 提及能力</span>
+    </div>
+    <figcaption>{diagnosis.note}</figcaption>
+  </figure>;
+}
+
 export function WorkspacePage({ page }) {
-  const { assistant, probe, preview } = page;
+  const { assistant, probe, preview, insight, diagnosis } = page;
   return <article className="ax-workspace">
     <PageHero page={page} />
     <div className="wrap ws-showcase"><figure className="ws-shot">
       <div className="ax-field"><Image unoptimized loading="eager" src={"/assets/" + preview.image} alt={preview.alt} width={1600} height={1352} /></div>
       <figcaption>{preview.caption}</figcaption>
     </figure></div>
+    <section className="wrap ax-section ws-insight" id="insight">
+      <SectionHead title={insight.title} description={insight.intro} />
+      <ol className="ws-tabs">{insight.tabs.map(([name, description, isReport], i) => <li key={name}
+        data-report={isReport ? "true" : undefined}>
+        <small>0{i + 1}</small>
+        <h3>{name}{isReport && <em>报告</em>}</h3>
+        <p>{description}</p>
+      </li>)}</ol>
+      <p className="ws-insight-note">{insight.note}</p>
+    </section>
     <section className="wrap ax-section ws-group" id="grouping">
-      <SectionHead title={page.heading} description={page.grouping} />
+      <SectionHead title={diagnosis.title} description={diagnosis.intro} />
+      <QuadrantMatrix diagnosis={diagnosis} />
       <ul className="ax-features">{page.groupCards.map(({ icon, title, description }) => <li key={title}>
         <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={featureIcons[icon]} /></svg>
