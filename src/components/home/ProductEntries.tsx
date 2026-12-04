@@ -13,7 +13,7 @@ export default function ProductEntries() {
             <div className="mx-top">
               <h3 className="h-2">工作台</h3>
             </div>
-            <p>整店 ASIN 放进一张矩阵：AI 可见性、提及比例、缺席场景排在一起，先修谁一目了然。</p>
+            <p>整店 ASIN 进同一张矩阵，按影响排出先修顺序；改完回原图复测，谁改了什么一目了然。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>
@@ -21,7 +21,7 @@ export default function ProductEntries() {
             <div className="mx-top">
               <h3 className="h-2">对话机器人</h3>
             </div>
-            <p>问一句为什么缺席，它把提问原句、当时的回答、缺的那段描述一起摆出来，改哪句有据可依。</p>
+            <p>问一句为什么缺席，它把提问原句、当时的回答、缺的那段描述摆在一起，直接告诉你该改哪句。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>
@@ -29,7 +29,7 @@ export default function ProductEntries() {
             <div className="mx-top">
               <h3 className="h-2">浏览器插件</h3>
             </div>
-            <p>在任意商品页跑一轮真实提问，同屏竞品的提及情况一起看。</p>
+            <p>打开任意商品页跑一轮真实提问，自己的和竞品的提及并排看，差距当场出现。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>
@@ -38,7 +38,7 @@ export default function ProductEntries() {
               <h3 className="h-2">大模型插件</h3>
               <span className="soon">即将上架</span>
             </div>
-            <p>上架大模型的插件商城，在自己常用的 AI Agent 里直接调用，写标题、写五点时边写边核对。</p>
+            <p>在常用的 AI Agent 里直接调用，边写标题边说：这句话能不能对上买家的提问。</p>
             <span className="go">了解详情<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </SiteLink>

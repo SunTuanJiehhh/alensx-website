@@ -1,6 +1,7 @@
 @import "./site.css";
 @import "./platform.css";
 @import "./shopping-story.css";
+@import "./home-demo.css";
 @import "../../public/vendor/lenis-2.0.0-dev.5/lenis.css";
 @import "./mobile.css" (max-width: 700px);
 @import "./navigation.css";
