@@ -691,7 +691,7 @@ export const editorial = {
       layout: "closing",
       title: "先看清楚，再决定改哪里。",
       intro: "同一套提问、同一套口径，在你的店铺跑一轮：缺的是文案，还是价格、库存、保修与产品本身，报告会分开列。",
-      note: "匿名案例，数据来自 2026 年 11 月美国站的脱敏卖家报告；卖家、品牌与商品信息按商业保密约定不对外公开。",
+      note: "案例数据来自 2026 年 11 月美国站的真实店铺记录，按商业保密约定脱敏；卖家、品牌与商品信息不对外公开。",
       actions: [
         ["开始使用", "https://a-lens.com/login"],
         ["看另一个案例", "resources/cases/storage"]
@@ -726,7 +726,7 @@ export const editorial = {
       layout: "closing",
       title: "先确认在不在回答里。",
       intro: "带上 3-5 个核心商品跑一轮：先看谁在场、谁缺席，再决定补表达、补证据，还是先不动。",
-      note: "匿名案例，数据来自 2026 年 11 月美国站的脱敏卖家报告；卖家、品牌与商品信息按商业保密约定不对外公开。",
+      note: "案例数据来自 2026 年 11 月美国站的真实店铺记录，按商业保密约定脱敏；卖家、品牌与商品信息不对外公开。",
       actions: [
         ["开始使用", "https://a-lens.com/login"],
         ["看另一个案例", "resources/cases/cooker"]
@@ -820,14 +820,6 @@ export const editorial = {
     },
     {
       layout: "listing",
-      listing: {
-        caption: "改写后的商品页 · English listing",
-        rows: [
-          ["Title", "Electric Water Gun Set, [pack size]. Includes [N] batteries per set."],
-          ["Play time", "[X] minutes per charge under [test conditions]."],
-          ["Features", "[verified effects]."]
-        ]
-      },
       qa: {
         title: "买家问什么，卖家核对什么，有证据后怎样回答",
         columns: ["买家问什么", "卖家核对什么", "有证据后怎样回答"],
@@ -1069,7 +1061,7 @@ export const editorial = {
       layout: "contact",
       items: [
         {
-          title: "产品与试用",
+          title: "产品与账号",
           intro: "注册之后在工作台提交工单，或者直接发邮件。",
           action: ["hello@a-lens.com", "mailto:hello@a-lens.com"]
         },

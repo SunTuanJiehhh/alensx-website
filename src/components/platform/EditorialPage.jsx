@@ -95,7 +95,7 @@ function ContentBlock({ section: s }) {
     case "listing": {
       const L = s.listing;
       return <>
-        <div className="ed-listing">
+        {L && <div className={"ed-listing" + (s.remedies ? "" : " ed-listing-solo")}>
           <figure className="ed-listing-card">
             <figcaption>{L.caption}</figcaption>
             <dl>{L.rows.map(([label, text]) =>
@@ -106,7 +106,7 @@ function ContentBlock({ section: s }) {
             <ol>{s.remedies.items.map(([name, text]) =>
               <li key={name}><h4>{name}</h4><p>{text}</p></li>)}</ol>
           </div>}
-        </div>
+        </div>}
         {s.qa && <table className="ed-shift ed-listing-qa"><caption className="sr-only">{s.qa.title}</caption>
           <thead><tr>{s.qa.columns.map(name => <th key={name} scope="col">{name}</th>)}</tr></thead>
           <tbody>{s.qa.rows.map((row, i) => <tr key={i}>{row.map((cell, j) =>

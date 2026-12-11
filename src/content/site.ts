@@ -39,7 +39,7 @@ export const MENU_ENTRIES: Record<string, MenuEntry> = {
   'resources/aeo': { label: '什么是 AEO', description: 'Alexa 怎么挑商品，为什么是现在' },
   'resources/ai-shopping': { label: 'AI 购物怎么运转', description: '一次提问背后的四步' },
   'resources/geo-seo-aeo': { label: 'GEO、SEO 与 AEO', description: '三种引擎，三套判断标准' },
-  'resources/cases': { label: '案例', description: '两个品类的完整过程' },
+  'resources/cases': { label: '案例', description: '四个品类的完整过程' },
   'resources/faq': { label: '常见问题', description: '授权、数据、计费与边界' }
 };
 
@@ -221,12 +221,12 @@ export const PAGES = {
     intro: "概念、测量、授权、协作与边界。没找到答案的，直接问我们。"
   },
   'resources/cases/cooker': {
-    kind: 'editorial', label: '匿名案例 · 电火锅卖家',
+    kind: 'editorial', label: '案例 01 · 厨房电器',
     title: "被看见，不等于被选中。",
     intro: "投放 15 个商品，10 个至少出现过一次。444 条回答里 303 条只有竞品，同台 347 次比较只赢 44 次——不是没进场，是进场后没赢。"
   },
   'resources/cases/storage': {
-    kind: 'editorial', label: '匿名案例 · 家居卖家',
+    kind: 'editorial', label: '案例 02 · 家居',
     title: "84 个商品，1 个被看见。",
     intro: "在售 98 个商品页面，投放 84 个，只有 1 个出现在 Alexa 的回答里。先确认在不在回答里，再谈改文案。"
   },

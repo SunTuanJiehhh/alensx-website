@@ -11,7 +11,7 @@ function Contact({ className }: { className: string }) {
 }
 
 function TrialLink({ className }: { className: string }) {
-  return <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={className}>试用 AlensX</a>;
+  return <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={className}>注册使用</a>;
 }
 
 export default function SiteHeader() {

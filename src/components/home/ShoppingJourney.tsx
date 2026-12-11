@@ -26,7 +26,7 @@ export default function ShoppingJourney() {
             </h1>
             <p className="hero-lead">让 Alexa 推荐你的商品，把推荐转化为流量与订单。<br />被推荐，才有流量；有流量，才有转化。</p>
             <div className="hero-actions">
-              <a className="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">试用 AlensX</a>
+              <a className="button primary" href="https://a-lens.com/login" target="_blank" rel="noopener">注册使用</a>
               <SiteLink className="button secondary" href="/pricing">查看套餐</SiteLink>
             </div>
           </section>
