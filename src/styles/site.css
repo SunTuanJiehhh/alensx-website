@@ -1029,8 +1029,10 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .home-story .split {
   grid-column: 1 / -1; grid-template-columns: minmax(0, min(47%, 655px)) minmax(0, calc(49.4% * var(--report-scale, 1)));
   justify-content: space-between; column-gap: 3.6%; padding-top: clamp(38px, 5vw, 90px);
+  align-items: stretch;
 }
 .home-story .copy h2 { font-weight: 500; letter-spacing: -.06em; line-height: 1.56; }
+.home-story .copy h2 .nw { white-space: nowrap; }
 .home-story .copy .lead, .home-story .copy .body { line-height: 1.5; }
 .home-story .copy .lead { margin-top: 28px; }
 .home-story .copy .body { margin-top: 23px; }
@@ -1039,7 +1041,10 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
   zoom: var(--report-scale, 1);
   background: rgb(25 25 25 / 69%); color: var(--chat-ink); border: 1px solid var(--chat-rule);
   border-radius: clamp(16px, 1.6vw, 26px); padding: clamp(22px, 2.7vw, 44px); font-variant-numeric: tabular-nums;
+  display: flex; flex-direction: column;
+  min-height: 100%;
 }
+.home-story .rp-body { display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
   .home-story .split { --report-scale: .9; }
 }
@@ -1058,10 +1063,12 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .home-story .rp-metrics span { color: var(--chat-muted); font-size: 13px; line-height: 19px; }
 .home-story .rp-head { padding-top: 15px; border-top: 1px solid var(--chat-rule); line-height: 16px; }
 .home-story .rp-row { display: grid; grid-template-columns: 6.4em minmax(0, 1fr) 3.1em; align-items: center; gap: 12px; margin-top: 11px; font-size: 14px; line-height: 21px; }
+.home-story .rp-row.is-gap { margin-inline: -8px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--meter-value) 10%, transparent); }
+.home-story .rp-row.is-gap .rp-k { font-weight: 550; }
 .home-story .rp-v { text-align: end; }
 .home-story .rp-bar { height: 4px; overflow: hidden; background: var(--meter-track); border-radius: 3px; }
 .home-story .rp-bar i { display: block; height: 100%; border-radius: inherit; background: var(--meter-value); }
-.home-story .rp-gap { width: fit-content; margin: 29px 0 0 -.43em; font-size: var(--home-body-size); line-height: 1.35; }
+.home-story .rp-gap { width: fit-content; margin: 0 0 0 -.43em; padding-top: 29px; font-size: var(--home-body-size); line-height: 1.35; }
 @media screen and (forced-colors: none) {
   .home-story .rp-gap {
     background-image: linear-gradient(184.73deg, #3a86ff 19.3%, #13acff 34.7%, #4bd6ff 48.9%, #c9f6ff 63.8%, #fff 79.7%);
@@ -1393,6 +1400,22 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
 .home-reports .mx:last-child > p { grid-column: 1 / -1; max-width: 46em; }
 .home-reports .go { grid-area: 3 / 1; justify-self: start; align-self: end; }
 .home-reports .mx:last-child .go { grid-row: 4; }
+.home-reports .testdrive-card {
+  margin-top: clamp(32px, 5svh, 64px);
+  display: grid; gap: clamp(20px, 3vw, 36px) clamp(30px, 5vw, 88px);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start;
+  padding: clamp(24px, 2.15vw, 38px); border-radius: clamp(15px, 1.5vw, 26px);
+  border: 1px solid var(--line); background: var(--card);
+}
+.home-reports .testdrive-head { display: grid; gap: 16px; justify-items: start; }
+.home-reports .testdrive-head h3 { font-size: clamp(20px, 1.8vw, 27px); font-weight: 550; line-height: 1.35; letter-spacing: -.01em; }
+.home-reports .testdrive-head h3 .nw { white-space: nowrap; }
+.home-reports .testdrive-head p { margin: 0; color: var(--body); font-size: var(--home-card-body-size); line-height: 1.7; }
+.home-reports .testdrive-steps { grid-area: auto; align-self: start; }
+@media (max-width: 900px) {
+  .home-reports .testdrive-card { grid-template-columns: minmax(0, 1fr); }
+  .home-reports .testdrive-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .report-excerpt { min-width: 0; grid-area: 2 / 2 / 4 / 3; margin: 0; }
 .report-excerpt dt, .report-steps strong { font-size: 16px; font-weight: 500; line-height: 1.55; }
 .report-excerpt dd, .report-steps span { margin: 0; color: var(--muted); font-size: var(--home-card-body-size); line-height: 1.6; }

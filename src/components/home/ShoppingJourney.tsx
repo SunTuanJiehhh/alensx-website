@@ -74,20 +74,24 @@ export default function ShoppingJourney() {
                 </div>
               </div>
               <p>40 件候选商品，3 件获推荐。你的商品未出现在本次推荐中</p>
-              <small>购物场景与推荐理由均为示意</small>
+              <small>重复提问时结果会在 ±6.1 个百分点内浮动；购物场景与推荐理由均为示意</small>
             </ShoppingStory>
           </div>
           <div className="wrap">
             <div className="split" id="visibility-preview">
               <div className="copy">
-                <h2 className="h-1">没被提到，就等于没上架。</h2>
+                <h2 className="h-1">不进结论，<span className="nw">就等于没被比较过。</span></h2>
                 <p className="lead">
-                  过去买家翻页比较，主图、评分、价格都有机会。现在第一轮由 AI 完成，它只判断一件事：
-                  你页面上写的字，能不能回答买家那一句话。
+                  搜索引擎回你一页清单，买家自己翻、自己比。Alexa for Shopping 读完候选商品，只回两三件，并说清为什么。
                 </p>
                 <p className="body">
-                  答得上，你进那两三件；答不上，价格再低也没进入比较。AI 可见性量的就是这件事：
-                  在多少真实提问里被提到、排在第几、被怎么描述。它和排名一样，可以测，也可以改。
+                  <strong>差在回答里。</strong>同一批提问，有些回答里只有对手，没有你。厨房电器案例：444 条回答里，303 条只有竞品。
+                </p>
+                <p className="body">
+                  <strong>差在场景里。</strong>有些购买场景你完全缺席。家居案例：投放 84 个商品，只有 1 个出现在回答里；「搬家 · 新居」这组问题跑完，一次都没有它。
+                </p>
+                <p className="body">
+                  <strong>所以先看清楚，再动手。</strong>别急着改文案，先确认自己在不在回答里，再决定补表达、补证据，还是先不动。
                 </p>
                 <SiteLink className="link-arrow" href="/resources/aeo">什么是 AEO<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></SiteLink>
@@ -106,7 +110,7 @@ export default function ShoppingJourney() {
                     </div>
                     <div><b>6</b><span>缺席场景</span>
                     </div>
-                    <div><b>±6.1</b><span>区间宽度</span>
+                    <div><b>±6.1</b><span>波动区间</span>
                     </div>
                   </div>
                   <div className="rp-body">
@@ -122,7 +126,7 @@ export default function ShoppingJourney() {
                       <span className="rp-bar"><i style={{ width: "75%" }}></i></span>
                       <span className="rp-v">9/12</span>
                     </div>
-                    <div className="rp-row">
+                    <div className="rp-row is-gap">
                       <span className="rp-k">搬家 · 新居</span>
                       <span className="rp-bar"><i style={{ width: "0%" }}></i></span>
                       <span className="rp-v">0/8</span>
@@ -132,7 +136,7 @@ export default function ShoppingJourney() {
                       <span className="rp-bar"><i style={{ width: "63%" }}></i></span>
                       <span className="rp-v">5/8</span>
                     </div>
-                    <p className="rp-gap">「搬家 · 新居」8 个问题里一次没有被提到</p>
+                    <p className="rp-gap">「搬家 · 新居」8 个问题里一次都没有你的商品——买家用搬家场景提问时，完全看不到你。</p>
                   </div>
                 </div>
               </div>

@@ -5,8 +5,8 @@ export default function RecommendationSignals() {
     <section className="home-section home-signals" id="signals" aria-labelledby="signals-title">
       <div className="signals-panel">
         <div className="head">
-          <h2 id="signals-title">同一个价位，<span className="title-phrase">为什么被推荐的是它</span></h2>
-          <p className="lead">同品类、同价格带，有的商品每次都在，有的从来没出现。差距通常落在三个地方，我们逐项拆开算。</p>
+          <h2 id="signals-title">差距通常落在<span className="title-phrase">三个地方。</span></h2>
+          <p className="lead">同一批提问下，有的商品每次都在，有的从来没出现。先看清差在哪一处，再决定改什么。</p>
         </div>
         <div className="signal-grid">
           <article>

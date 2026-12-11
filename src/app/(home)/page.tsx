@@ -1,5 +1,4 @@
 import ShoppingJourney from "@/components/home/ShoppingJourney";
-import WinCards from "@/components/home/WinCards";
 import ResearchMethods from "@/components/home/ResearchMethods";
 import ResearchLoop from "@/components/home/ResearchLoop";
 import RecommendationSignals from "@/components/home/RecommendationSignals";
@@ -13,12 +12,11 @@ export default function Home() {
   return (
     <main id="home-main">
       <ShoppingJourney />
+      <RecommendationSignals />
+      <Reports />
+      <ProductEntries />
       <ResearchMethods />
       <ResearchLoop />
-      <RecommendationSignals />
-      <ProductEntries />
-      <WinCards />
-      <Reports />
       <Cases />
       <ResearchTeam />
       <Signup />

@@ -39,7 +39,7 @@ export const MENU_ENTRIES: Record<string, MenuEntry> = {
   'resources/aeo': { label: '什么是 AEO', description: 'Alexa 怎么挑商品，为什么是现在' },
   'resources/ai-shopping': { label: 'AI 购物怎么运转', description: '一次提问背后的四步' },
   'resources/geo-seo-aeo': { label: 'GEO、SEO 与 AEO', description: '三种引擎，三套判断标准' },
-  'resources/cases': { label: '案例', description: '四个品类的完整过程' },
+  'resources/cases': { label: '案例', description: '从测到改的完整记录' },
   'resources/faq': { label: '常见问题', description: '授权、数据、计费与边界' }
 };
 
@@ -213,7 +213,7 @@ export const PAGES = {
   'resources/cases': {
     kind: 'editorial', label: '案例库',
     title: "先测，再改，再复测。",
-    intro: "四个品类，四份记录，都带样本量与边界。"
+    intro: "每一份记录都带样本量与边界。"
   },
   'resources/faq': {
     kind: 'editorial', label: '常见问题',
@@ -231,14 +231,19 @@ export const PAGES = {
     intro: "在售 98 个商品页面，投放 84 个，只有 1 个出现在 Alexa 的回答里。先确认在不在回答里，再谈改文案。"
   },
   'resources/cases/fan': {
-    kind: 'editorial', label: '吊扇与适用条件',
+    kind: 'editorial', label: '案例 03 · 家装电器',
     title: "标题说能装在户外，商品信息说只能装室内。",
     intro: "买家关心的词几乎都在页面上，整组问答里却只出现过一次。不是词不够，是两处说法互相打架。"
   },
   'resources/cases/gun': {
-    kind: 'editorial', label: '电动水枪与规格缺口',
+    kind: 'editorial', label: '案例 04 · 玩具',
     title: "卖得好，四个问题答不出来。",
     intro: "广告转化率高于同类，退货率低于同类。整组问答里它只出现过一次——买家最常追问的四个规格，页面上一条可核实的答案都没有。"
+  },
+  'resources/cases/hotpot': {
+    kind: 'editorial', label: '案例 05 · 厨房电器',
+    title: "广告在转化，300 条回答里只有 1 条提到它。",
+    intro: "2.6 qt 电热锅，店铺主力款之一，广告还在稳定出单。300 条问答里 292 条只提竞品，唯一提到它的是一句泛词提问。"
   },
   'about': {
     kind: 'editorial', label: '关于我们', eyebrow: '公司',

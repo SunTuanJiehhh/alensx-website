@@ -3,8 +3,8 @@ export default function ResearchLoop() {
     <section className="home-section home-loop" id="loop" aria-labelledby="loop-title">
       <div className="wrap">
         <div className="head">
-          <h2 id="loop-title"><span className="title-phrase">把 AI 可见性</span><span className="title-phrase">做成一条流水线。</span></h2>
-          <p className="lead">转化不是一次调出来的，是一轮轮改动叠出来的。每一步都留下可核对的数字。</p>
+          <h2 id="loop-title"><span className="title-phrase">不是查一次，</span><span className="title-phrase">是每改一处，都复测一次。</span></h2>
+          <p className="lead">转化不是一次调出来的，是一轮轮改动叠出来的。测试、诊断、修复、验证，每一步都留下可核对的数字。</p>
         </div>
         <ol className="loop-steps">
           <li>

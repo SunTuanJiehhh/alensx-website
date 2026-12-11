@@ -6,7 +6,7 @@ export default function Cases() {
     <section className="home-section home-cases" id="cases" aria-labelledby="cases-title">
       <div className="wrap">
         <div className="head">
-          <h2 id="cases-title">四个案例，先看两个。</h2>
+          <h2 id="cases-title">案例，先看两个。</h2>
           <p className="lead">一个进场了没赢，一个根本没进场。样本量、边界写在卡上，其余案例在案例库。</p>
           <SiteLink className="button secondary" href="/resources/cases">看全部案例</SiteLink>
         </div>
