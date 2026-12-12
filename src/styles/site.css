@@ -1641,6 +1641,7 @@ details[open] > summary .expand-icon::after { transform: rotate(0); }
     & .agent-send:hover { background: #0058a8; }
     & .agent-send img { width: 18px; height: 18px; filter: brightness(0) invert(1); }
   }
+  :root:not([data-preview-theme="dark"]) #signals > .home-edge-fade::after { content: none; }
   :root:not([data-preview-theme="dark"]) .home-page .home-story {
     --story-surface: #fff;
     padding-block-start: 0;
