@@ -6,9 +6,26 @@ function ShoppingStory({ children }: { children: ReactNode }) {
   return createElement("alens-shopping-story", null, children);
 }
 
+function LightArtworkFilters() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute", pointerEvents: "none" }}>
+      <defs>
+        <filter id="shopping-paper-orb" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feColorMatrix values="
+            -.11 -.29 -.13 0 1    -.065 -.17 -.075 0 1    -.025 -.068 -.029 0 1    0 0 0 1 0" />
+        </filter>
+        <filter id="shopping-paper-dust" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feColorMatrix values="0 0 0 0 .34    0 0 0 0 .52    0 0 0 0 .70    0 0 0 1 0" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
+
 export default function ShoppingJourney() {
   return (
     <div className="journey" id="top">
+      <LightArtworkFilters />
       <div className="art-stage" aria-hidden="true">
         <div className="art-origin">
         </div>

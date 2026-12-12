@@ -91,13 +91,15 @@
   function watchTrialAppearance(form, entry) {
     form.querySelector('.agent-prompts > span').textContent = form.querySelector('input').placeholder;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const heroLightScheme = form.id === 'trialForm' ? matchMedia('(prefers-color-scheme: light)') : null;
     let setRimActive;
     let visible = !window.IntersectionObserver;
     let settled = !entry;
     function sync() {
       const active = visible && settled && !document.hidden && !form.closest('[inert]');
       form.toggleAttribute('data-cycle-prompts', active);
-      const animate = active && !reduced.matches;
+      const plainRim = heroLightScheme?.matches && document.documentElement.dataset.previewTheme !== 'dark';
+      const animate = active && !reduced.matches && !plainRim;
       if (animate && !setRimActive) {
         if (window.AlensSpecularInput) {
           setRimActive = window.AlensSpecularInput(form);
@@ -124,6 +126,7 @@
     }
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
+    heroLightScheme?.addEventListener('change', sync);
     sync();
     return sync;
   }
