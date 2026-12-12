@@ -7,9 +7,24 @@
   let heroArt = artStage.querySelector('.hero-art');
   let lightArtwork = heroArt.querySelector('.hero-image');
   const exposure = document.createElement('optical-exposure');
-  function syncExposureGrain() {
+  if (document.documentElement.hasAttribute('data-light-drawing')) {
+    exposure.drawEpoch = window.alensDrawingStart;
+    const touch = e => {
+      if (!e.target.closest('a,button,input,form') && e.clientY > innerHeight*.45) exposure.tracingTouch = true;
+    };
+    journey.addEventListener('pointerdown', touch, { passive: true });
+    setTimeout(() => journey.removeEventListener('pointerdown', touch), 3000);
+  }
+  function syncExposureTheme() {
     const light = lightScheme.matches && document.documentElement.dataset.previewTheme !== 'dark';
-    exposure.setSettings({ grain: light ? .45 : 1 });
+    if (light !== exposure.hasAttribute('light-paper')) {
+      exposure.remove();
+      exposure.toggleAttribute('light-paper', light);
+      delete exposure.dataset.ready;
+    }
+    exposure.setInteraction?.({ mode: 'split' });
+    const grain = light ? .45 : 1;
+    if (exposure.settings && exposure.settings.grain !== grain) exposure.setSettings({ grain });
   }
   const origin = artStage.querySelector('.art-origin');
   const story = journey.querySelector('#shopping');
@@ -38,7 +53,6 @@
   let heroMask;
   let appliedMask;
   let coveredBottom = 0;
-  let maskEntry;
   let syncTrialAppearance;
 
   const clamp = value => Math.max(0, Math.min(value, 1));
@@ -55,22 +69,13 @@
   }
 
   function startIntro() {
-    const root = document.documentElement;
-    const pending = root.hasAttribute('data-intro-pending');
-    root.removeAttribute('data-intro-pending');
-    if (!pending || reduced.matches || scrollY >= innerHeight || (location.hash && location.hash !== '#top')) return;
-    const lift = { translate: ['0 24px', '0 0'] };
-    function enter(element, order, movement = lift) {
-      const timing = { ...entryTiming, delay: order * 250 };
-      element.animate({ opacity: [0, 1] }, { ...timing, easing: 'linear' });
-      if (movement) return element.animate(movement, { ...timing, easing: 'cubic-bezier(.25, .46, .4, 1)' });
-    }
-    const heroStep = 3;
-    maskEntry = enter(heroArt, heroStep, { '--home-mask-offset': ['24px', '0px'] });
-    const clearMaskEntry = () => { maskEntry = null; };
-    maskEntry.finished.then(clearMaskEntry, clearMaskEntry);
-    const queryEntry = enter(trial.querySelector('form'), 4);
-    return queryEntry;
+    if (!document.documentElement.hasAttribute('data-light-drawing')) return;
+    const entry = trialForm.getAnimations().find(animation => animation.animationName === 'alensFormEntry');
+    if (!entry) return;
+    const complete = () => { if (entry.playState !== 'finished') entry.finish(); };
+    if (trialForm.matches(':focus-within') || scrollY > 8 || reduced.matches) complete();
+    else trialForm.addEventListener('focusin', complete, { once: true });
+    return entry;
   }
 
   function startScrollNavigation() {
@@ -354,8 +359,10 @@
   exposure.getDrawInsets = () => {
     if (!heroMask) return null;
     applyHeroMask();
-    const shift = maskEntry ? parseFloat(getComputedStyle(heroArt).getPropertyValue('--home-mask-offset')) || 0 : 0;
-    return { left: heroMask.side, right: heroMask.side, top: heroMask.top + shift, bottom: Math.max(heroMask.bottom - shift, coveredBottom) };
+    if (exposure.hasAttribute('light-paper') || exposure.drawEpoch != null) {
+      return { left: heroMask.side - 4, right: heroMask.side - 4, top: heroMask.top - 4, bottom: Math.max(0, heroMask.bottom - 4) };
+    }
+    return { left: heroMask.side, right: heroMask.side, top: heroMask.top, bottom: Math.max(heroMask.bottom, coveredBottom) };
   };
 
   function paintHero() {
@@ -372,11 +379,12 @@
     const h = heroLayout;
     const scrolled = Math.max(0, -hero.getBoundingClientRect().top);
     coveredBottom = Math.max(0, Math.min(h.height, h.height - (h.storyStart - scrolled + h.storyRadius)));
-    exposure.setOccluded?.(coveredBottom >= h.height);
+    const paper = exposure.hasAttribute('light-paper');
+    if (!paper) exposure.setOccluded?.(coveredBottom >= h.height);
     const entered = scrolled >= h.introStart;
     const departure = easeBetween(h.fadeOutStart, h.fadeOutEnd, scrolled);
     const lead = h.height * (exposure.foregroundPixelBudget ? .4 : .25);
-    exposure.foregroundPixelBudget = scrolled >= h.introStart - lead && departure < 1 ? 700000 : 0;
+    exposure.foregroundPixelBudget = scrolled >= h.introStart - lead && (paper || departure < 1) ? 700000 : 0;
     if (entered && departure < 1 && !marketIntro.hasAttribute('data-numbers-shown')) enterMarket();
     const opacity = entered ? 1 - departure : 0;
     if (opacity !== lastIntroProgress) {
@@ -396,9 +404,13 @@
     const bottom = h.bottom * (1 - easeBetween(0, 1, p));
     const frameHeight = Math.max(0, h.height - top - bottom);
     positionTrial(scrolled, p, top, frameHeight);
-    if (p === lastHeroProgress) return;
+    if (p === lastHeroProgress) {
+      if (paper) exposure.setOccluded?.(coveredBottom >= h.height);
+      return;
+    }
     lastHeroProgress = p;
     heroMask = { side, top, bottom, radius: h.radius * (1 - p) };
+    if (paper) exposure.setOccluded?.(coveredBottom >= h.height);
     if (!exposure.canRun?.()) {
       applyHeroMask();
       if (exposure.isVisible?.()) exposure.render();
@@ -609,10 +621,11 @@
       }
     }
   });
+  syncExposureTheme();
   customElements.whenDefined('optical-exposure').then(() => {
     customElements.upgrade(exposure);
-    syncExposureGrain();
-    lightScheme.addEventListener('change', syncExposureGrain);
+    syncExposureTheme();
+    lightScheme.addEventListener('change', syncExposureTheme);
   });
   document.fonts.ready.then(() => requestFrame(true));
   frame();

@@ -40,12 +40,12 @@ export default function SiteMotion({ home }: { home: boolean }) {
     let mounted = true;
 
     const base = ["/vendor/lenis-2.0.0-dev.5/lenis.min.js", "/vendor/specular-input.js"];
-    const motion = ["/motion/desktop-scroll.js", "/motion/trial.js?v=20261130c"];
+    const motion = ["/motion/desktop-scroll.js", "/motion/trial.js?v=20261213"];
     const homeOnly = [
-      "/motion/shopping-story.js",
-      "/vendor/optical-exposure-03.8/alensx-optical-exposure.js",
-      "/motion/home.js",
-    ].map(src => src + "?v=20261130c");
+      "/motion/shopping-story.js?v=20261213",
+      "/vendor/optical-exposure-03.8/alensx-optical-exposure.js?v=20261213",
+      "/motion/home.js?v=20261213",
+    ];
 
     // 先把所有脚本的下载并行发起，避免逐层串行下载（每条串行一次网络往返）。
     for (const src of [...base, ...motion, ...(home ? homeOnly : [])]) preload(src);
@@ -59,7 +59,7 @@ export default function SiteMotion({ home }: { home: boolean }) {
     }
 
     boot().catch(error => {
-      document.documentElement.removeAttribute("data-intro-pending");
+      document.documentElement.removeAttribute("data-light-drawing");
       console.error(error);
     });
     return () => { mounted = false; };

@@ -64,7 +64,7 @@ const structuredData = {
 
 export const siteViewport: Viewport = {
   width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "dark light",
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fbfaf7" }, { color: "#000000" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { color: "#000000" }],
 };
 
 const previewTheme = `
@@ -74,16 +74,18 @@ const previewTheme = `
 `;
 
 const homeIntro = `
-  if (Element.prototype.animate && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    document.documentElement.setAttribute("data-intro-pending", "");
-    setTimeout(() => document.documentElement.removeAttribute("data-intro-pending"), 1200);
-  }
   const lightArtwork = !document.documentElement.dataset.previewTheme && matchMedia("(prefers-color-scheme: light)").matches;
+  if (Element.prototype.animate && matchMedia("(prefers-reduced-motion: no-preference)").matches &&
+      (!location.hash || location.hash === '#top') && !scrollY && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+    document.documentElement.setAttribute('data-light-drawing','');
+    window.alensDrawingStart = document.timeline.currentTime ?? performance.now();
+    setTimeout(() => document.documentElement.removeAttribute('data-light-drawing'), 3100);
+  }
   const artwork = document.createElement("link");
   artwork.rel = "preload";
   artwork.as = "image";
   artwork.fetchPriority = "high";
-  artwork.href = lightArtwork ? "/assets/hero-light.webp" : "/vendor/optical-exposure-03.8/phase-01.png";
+  artwork.href = lightArtwork ? "/assets/hero-light.webp?v=20261203c" : "/vendor/optical-exposure-03.8/phase-01.png";
   document.head.append(artwork);
 `;
 
