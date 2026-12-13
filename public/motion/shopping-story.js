@@ -514,6 +514,44 @@ void main() {
       reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const collectionEnd = 0.46;
     const collectionTravel = 0.76;
+    const scheme = matchMedia('(prefers-color-scheme: light)');
+    const isLight = () => scheme.matches && document.documentElement.dataset.previewTheme !== 'dark';
+    let autoFloor = collectionEnd;
+    let timer = 0, idle = 0, warmTimer = 0;
+    function cancelWarm() {
+      clearTimeout(timer);
+      timer = 0;
+      clearTimeout(warmTimer);
+      warmTimer = 0;
+      if (idle) window.cancelIdleCallback?.(idle);
+      idle = 0;
+    }
+    function prepareVisuals() {
+      cancelWarm();
+      if (orb || failed || signal.aborted || !pageActive || document.hidden) return;
+      if (!active && (!isLight() || reduced.matches)) return;
+      try {
+        orb = initOrb();
+        orb.resize();
+        dust = initDust();
+        dust.resize();
+      } catch {
+        staticResult();
+      }
+    }
+    function scheduleWarm(delay) {
+      if (orb || failed || signal.aborted || reduced.matches || !isLight() || !pageActive || document.hidden || idle || warmTimer) return;
+      if (delay && timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      if (delay) {
+        timer = setTimeout(() => scheduleWarm(0), delay);
+      } else if (window.requestIdleCallback) {
+        idle = requestIdleCallback(prepareVisuals, {timeout: 450});
+      } else {
+        warmTimer = setTimeout(prepareVisuals, 32);
+      }
+    }
     let scrollHold = null;
     let previousOffset = null;
     let entered = false,
@@ -986,12 +1024,13 @@ void main() {
         } catch {}
         if (!gl) return null;
         const vertex = `attribute vec2 position; varying vec2 vUv; void main(){vUv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
+        const parallel = isLight() && gl.getExtension('KHR_parallel_shader_compile');
         function compile(type, source) {
           const sh = gl.createShader(type);
           shaders.push(sh);
           gl.shaderSource(sh, source);
           gl.compileShader(sh);
-          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+          if (!parallel && !gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
           return sh;
         }
         const shaders = [];
@@ -1001,6 +1040,39 @@ void main() {
           gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
           gl.attachShader(program, compile(gl.FRAGMENT_SHADER, ORB_FRAGMENT));
           gl.linkProgram(program);
+          if (parallel) {
+            let frame;
+            function dispose() {
+              cancelAnimationFrame(frame);
+              if (!gl.isContextLost()) {
+                for (const sh of shaders) gl.deleteShader(sh);
+                gl.deleteProgram(program);
+                gl.getExtension('WEBGL_lose_context')?.loseContext();
+              }
+            }
+            function poll() {
+              if (signal.aborted) return;
+              if (!gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+                frame = requestAnimationFrame(poll);
+                return;
+              }
+              try {
+                if (!gl.isContextLost() && gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                  renderer = attach();
+                } else {
+                  dispose();
+                  renderer = cpuRenderer();
+                }
+                if (!renderer) { staticResult(); return; }
+                renderer.resize();
+                wake();
+              } catch {
+                staticResult();
+              }
+            }
+            frame = requestAnimationFrame(poll);
+            return { resize() {}, draw() {}, destroy: dispose };
+          }
           if (!gl.getProgramParameter(program, gl.LINK_STATUS))
             throw new Error(gl.getProgramInfoLog(program));
         } catch (e) {
@@ -1010,79 +1082,83 @@ void main() {
           gl.getExtension('WEBGL_lose_context')?.loseContext();
           return null;
         }
-        gl.useProgram(program);
-        const buffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        const pos = gl.getAttribLocation(program, 'position');
-        gl.enableVertexAttribArray(pos);
-        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-        const u = {};
-        [
-          'iTime',
-          'iResolution',
-          'hue',
-          'rot',
-          'backgroundColor',
-          'uReach',
-          'uNear',
-          'uAwake',
-          'uOrbit',
-          'uSwirl',
-          'uPulse',
-          'uEcho',
-        ].forEach((n) => (u[n] = gl.getUniformLocation(program, n)));
-        gl.uniform1f(u.hue, 0);
-        gl.uniform3f(u.backgroundColor, 0, 0, 0);
-        function draw() {
-          if (gl.isContextLost()) return;
-          gl.uniform1f(u.iTime, state.time);
-          gl.uniform1f(u.rot, state.rotation);
-          gl.uniform2f(u.uReach, state.reachX, state.reachY);
-          gl.uniform1f(u.uNear, state.near);
-          gl.uniform1f(u.uAwake, state.hover * strength * 0.18);
-          gl.uniform1f(u.uOrbit, state.orbit);
-          gl.uniform1f(u.uSwirl, state.swirl);
-          gl.uniform1f(u.uPulse, state.pulse);
-          gl.uniform2f(u.uEcho, state.echo * 0.55, (1 - state.echo) * (1 - state.echo));
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        return attach();
+
+        function attach() {
+          gl.useProgram(program);
+          const buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+          const pos = gl.getAttribLocation(program, 'position');
+          gl.enableVertexAttribArray(pos);
+          gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+          const u = {};
+          [
+            'iTime',
+            'iResolution',
+            'hue',
+            'rot',
+            'backgroundColor',
+            'uReach',
+            'uNear',
+            'uAwake',
+            'uOrbit',
+            'uSwirl',
+            'uPulse',
+            'uEcho',
+          ].forEach((n) => (u[n] = gl.getUniformLocation(program, n)));
+          gl.uniform1f(u.hue, 0);
+          gl.uniform3f(u.backgroundColor, 0, 0, 0);
+          function draw() {
+            if (gl.isContextLost()) return;
+            gl.uniform1f(u.iTime, state.time);
+            gl.uniform1f(u.rot, state.rotation);
+            gl.uniform2f(u.uReach, state.reachX, state.reachY);
+            gl.uniform1f(u.uNear, state.near);
+            gl.uniform1f(u.uAwake, state.hover * strength * 0.18);
+            gl.uniform1f(u.uOrbit, state.orbit);
+            gl.uniform1f(u.uSwirl, state.swirl);
+            gl.uniform1f(u.uPulse, state.pulse);
+            gl.uniform2f(u.uEcho, state.echo * 0.55, (1 - state.echo) * (1 - state.echo));
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+          }
+          function resize() {
+            const dpr = Math.min(devicePixelRatio || 1, 1.6);
+            canvas.width = Math.max(1, Math.round(art.clientWidth * dpr));
+            canvas.height = Math.max(1, Math.round(art.clientHeight * dpr));
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform3f(u.iResolution, canvas.width, canvas.height, canvas.width / canvas.height);
+            draw();
+          }
+          listen(
+            canvas,
+            'webglcontextlost',
+            (e) => {
+              e.preventDefault();
+              if (signal.aborted) return;
+              renderer = cpuRenderer();
+              if (renderer) {
+                renderer.resize();
+                wake();
+              } else {
+                staticResult();
+              }
+            },
+            { passive: false, once: true },
+          );
+          art.replaceChildren(canvas);
+          art.dataset.renderer = 'orb-webgl';
+          function destroy() {
+            gl.useProgram(null);
+            gl.bindBuffer(gl.ARRAY_BUFFER, null);
+            gl.deleteBuffer(buffer);
+            gl.deleteProgram(program);
+            for (const sh of shaders) gl.deleteShader(sh);
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+            canvas.width = canvas.height = 1;
+          }
+          return { draw, resize, destroy };
         }
-        function resize() {
-          const dpr = Math.min(devicePixelRatio || 1, 1.6);
-          canvas.width = Math.max(1, Math.round(art.clientWidth * dpr));
-          canvas.height = Math.max(1, Math.round(art.clientHeight * dpr));
-          gl.viewport(0, 0, canvas.width, canvas.height);
-          gl.uniform3f(u.iResolution, canvas.width, canvas.height, canvas.width / canvas.height);
-          draw();
-        }
-        listen(
-          canvas,
-          'webglcontextlost',
-          (e) => {
-            e.preventDefault();
-            if (signal.aborted) return;
-            renderer = cpuRenderer();
-            if (renderer) {
-              renderer.resize();
-              wake();
-            } else {
-              staticResult();
-            }
-          },
-          { passive: false, once: true },
-        );
-        art.replaceChildren(canvas);
-        art.dataset.renderer = 'orb-webgl';
-        function destroy() {
-          gl.useProgram(null);
-          gl.bindBuffer(gl.ARRAY_BUFFER, null);
-          gl.deleteBuffer(buffer);
-          gl.deleteProgram(program);
-          for (const sh of shaders) gl.deleteShader(sh);
-          gl.getExtension('WEBGL_lose_context')?.loseContext();
-          canvas.width = canvas.height = 1;
-        }
-        return { draw, resize, destroy };
       }
       function cpuRenderer() {
         const canvas = document.createElement('canvas');
@@ -1372,7 +1448,7 @@ void main() {
       scrollHold = null;
     }
     function holdAtCollectionEnd() {
-      if (scrollHold) return;
+      if (isLight() || scrollHold) return;
       scrollHold = new AbortController();
       const capture = { capture: true, passive: false, signal: scrollHold.signal };
       const atLimit = () => -track.getBoundingClientRect().top >= travel * collectionTravel - 1;
@@ -1402,7 +1478,21 @@ void main() {
       if (!active || p !== collectionEnd || recommendationFrame) return;
       holdAtCollectionEnd();
       const started = performance.now();
+      let previous = started;
+      const lightRun = isLight();
       function advance(now) {
+        if (lightRun) {
+          const step = Math.max(0, now - previous) / 1800;
+          previous = Math.max(now, previous);
+          const next = Math.max(autoFloor, p + (1 - collectionEnd) * step);
+          if (next >= 1 || now >= started + 1800) {
+            finishRecommendation();
+            return;
+          }
+          if (p !== next) render(next);
+          recommendationFrame = requestAnimationFrame(advance);
+          return;
+        }
         const elapsed = clamp((now - started) / 1800);
         if (elapsed === 1) {
           finishRecommendation();
@@ -1417,7 +1507,9 @@ void main() {
       if (p === 1 && !force) return;
       const bounds = track.getBoundingClientRect();
       const offset = -bounds.top;
-      const limit = travel * collectionTravel;
+      const light = isLight();
+      if (light && !orb && !idle && !entered && window.scrollY >= innerHeight && offset > -innerHeight * 3.9) scheduleWarm(0);
+      const limit = travel * (light ? .60 : collectionTravel);
       const crossed = previousOffset !== null && previousOffset >= -screen.offsetHeight &&
         previousOffset < limit && offset >= limit;
       previousOffset = offset;
@@ -1428,6 +1520,18 @@ void main() {
       }
       if (!entered) {
         if (force) render(0, true);
+        return;
+      }
+      if (light) {
+        if (scrollHold) releaseScroll();
+        if (failed || reduced.matches || offset >= travel * .95 || bounds.bottom <= 0 || (p >= collectionEnd && bounds.top >= innerHeight)) {
+          finishRecommendation(force);
+          return;
+        }
+        autoFloor = lerp(collectionEnd, 1, clamp((offset - limit) / (travel * .35)));
+        const target = p >= collectionEnd ? p : collectionEnd * clamp(offset / limit);
+        if (force || target !== p) render(target, force);
+        startRecommendation();
         return;
       }
       if (!failed && !reduced.matches && pageActive && !document.hidden) {
@@ -1466,16 +1570,8 @@ void main() {
       if (signal.aborted) return;
       active = entered && inView && pageActive && !document.hidden && !failed;
       root.toggleAttribute('data-active', active);
-      if (active && !orb) {
-        try {
-          orb = initOrb();
-          orb.resize();
-          dust = initDust();
-          dust.resize();
-        } catch {
-          staticResult();
-        }
-      }
+      if (active && !orb) prepareVisuals();
+      else if (!orb && !active && !failed && !entered) scheduleWarm(2050);
       orb?.refresh();
       dust?.refresh();
       if (!active && (recommendationFrame || (scrollHold && (!pageActive || document.hidden)))) finishRecommendation();
@@ -1513,6 +1609,12 @@ void main() {
       measure();
       refresh();
     });
+    listen(scheme, 'change', () => {
+      if (isLight()) releaseScroll();
+      else cancelWarm();
+      measure();
+      refresh();
+    });
     listen(document, 'visibilitychange', refresh);
     if (window.AlensScroll?.onScroll) {
       window.AlensScroll.onScroll(syncScroll, signal);
@@ -1533,6 +1635,7 @@ void main() {
       'abort',
       () => {
         releaseScroll();
+        cancelWarm();
         cancelAnimationFrame(measureFrame);
         cancelAnimationFrame(recommendationFrame);
         sizes.disconnect();

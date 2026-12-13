@@ -1231,8 +1231,9 @@ void expose(vec2 film, vec2 bounds[6], float masks[6], vec4 convergence,
 `;
 
 (() => {
-const buildFragment = (fieldSource,split=false) => `#version 300 es
+const buildFragment = (fieldSource,split=false,paper=false) => `#version 300 es
 ${split ? "#define SPLIT_LAYERS" : ""}
+${paper ? "#define LIGHT_PAPER" : ""}
 precision highp float;
 precision highp int;
 uniform vec2 uResolution, uOffset;
@@ -1599,11 +1600,19 @@ void main() {
   if (uSolo==4) c=transmittedLight;
   if (uSolo==5) c=focus;
   if (uSolo==6) c=vec3(.31)+detail*1.65;
+#ifdef LIGHT_PAPER
+  float energy = max(0.,dot(c,vec3(.12,.43,.45))-.033);
+  float density = energy*(1.11+.17*smoothstep(.09,.54,energy));
+  vec3 paper = exp(-vec3(1.36,.72,.20)*density);
+  fragment = vec4(paper,1.);
+#else
   fragment=vec4(clamp(c,0.,1.),1.);
+#endif
 }`;
 window.OpticalFragment=buildFragment(window.OpticalRippleField);
 window.OpticalElasticFragment=buildFragment(window.OpticalElasticField);
 window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
+window.makeOpticalPaperFragment=(split=false) => buildFragment(window.OpticalElasticField,split,true);
 })();
 
 (() => {
@@ -2773,7 +2782,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
     vec2 pos = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
     gl_Position = vec4(pos*2.-1., 0., 1.);
   }`;
-  function program(gl, fragment) {
+  function program(gl, fragment, synchronous=true) {
     const compiled = [];
     const result = gl.createProgram();
     try {
@@ -2782,11 +2791,11 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
         compiled.push(shader);
         gl.shaderSource(shader, source);
         gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+        if (synchronous && !gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
         gl.attachShader(result, shader);
       }
       gl.linkProgram(result);
-      if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result));
+      if (synchronous && !gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result));
       return result;
     } catch (error) {
       gl.deleteProgram(result);
@@ -2951,8 +2960,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
   function limited(value, max, previous) {
     return Number.isFinite(value) ? Math.max(0, Math.min(max, value)) : previous;
   }
-  function createPipeline(gl, fragment) {
-    const shaderProgram = program(gl, fragment);
+  function linkedPipeline(gl, shaderProgram) {
     const uniforms = {};
     const count = gl.getProgramParameter(shaderProgram,gl.ACTIVE_UNIFORMS);
     for (let i=0; i<count; i++) {
@@ -2961,6 +2969,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
     }
     return {program:shaderProgram, uniforms, settingsVersion:-1, motionVersion:-1, interactionVersion:-1, width:0, height:0};
   }
+  const createPipeline = (gl, fragment) => linkedPipeline(gl, program(gl, fragment));
 
   class OpticalExposure extends HTMLElement {
     constructor() {
@@ -3026,6 +3035,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       this.inView = false;
       listen(this.canvas,'webglcontextlost',event => {
         event.preventDefault();
+        this.cancelPaperCompile();
         this.releasePointer();
         this.stopLoop();
         this.pipelines = null;
@@ -3058,6 +3068,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       this.events = null;
       this.sizeObserver?.disconnect();
       this.viewObserver?.disconnect();
+      if (this.hasAttribute('light-paper')) delete this.dataset.ready;
       this.releasePrograms();
     }
     releasePointer() {
@@ -3080,7 +3091,13 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       if (this.pointer?.constructor!==Driver) {
         this.releasePointer();
         if (this.interaction.mode==='split' && !this.pipelines.split) {
-          this.pipelines.split=createPipeline(this.gl,window.OpticalSplitFragment);
+          try {
+            const fragment=this.hasAttribute('light-paper') ? window.makeOpticalPaperFragment(true) : window.OpticalSplitFragment;
+            this.pipelines.split=createPipeline(this.gl,fragment);
+          } catch {
+            this.updateInteraction({mode:'envelope'});
+            return this.syncPointer();
+          }
         }
         this.pointer=new Driver(this,this.onPointerInput);
       }
@@ -3090,7 +3107,16 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       }
       this.pointer.resize?.(this.cssWidth,this.cssHeight);
     }
+    cancelPaperCompile() {
+      if (this.paperPoll) cancelAnimationFrame(this.paperPoll);
+      if (this.paperProgram && !this.gl.isContextLost()) this.gl.deleteProgram(this.paperProgram);
+      if (this.paperSplit && !this.gl.isContextLost()) this.gl.deleteProgram(this.paperSplit);
+      this.paperSplit=null;
+      this.paperPoll=null;
+      this.paperProgram=null;
+    }
     releasePrograms() {
+      this.cancelPaperCompile();
       if (this.pipelines) {
         for (const pipeline of new Set(Object.values(this.pipelines))) this.gl.deleteProgram(pipeline.program);
       }
@@ -3101,7 +3127,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       this.pipelines = null;
     }
     showFallback() {
-      if (!this.fallback.hasAttribute('src')) this.fallback.src = fallbackURL;
+      if (!this.hasAttribute('light-paper') && !this.fallback.hasAttribute('src')) this.fallback.src = fallbackURL;
       this.fallback.hidden = false;
       this.canvas.hidden = true;
       this.dataset.ready = 'fallback';
@@ -3113,11 +3139,42 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
           alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'high-performance'
         });
         if (!gl || gl.isContextLost()) { this.showFallback(); return; }
-        const live = createPipeline(gl,window.OpticalPhase03Fragment);
-        this.pipelines = {live, still:live};
-        if (window.OpticalStaticFragment) this.pipelines.still = createPipeline(gl,window.OpticalStaticFragment);
-        this.pipelines.ripple=createPipeline(gl,window.OpticalFragment);
-        this.pipelines.elastic=createPipeline(gl,window.OpticalElasticFragment);
+        if (this.hasAttribute('light-paper') || this.drawEpoch != null) {
+          this.tracePreparing ??= performance.now();
+          const introFragment=(split=false)=>this.hasAttribute('light-paper') ? window.makeOpticalPaperFragment(split) : (split ? window.OpticalSplitFragment : window.OpticalElasticFragment);
+          const parallel=gl.getExtension('KHR_parallel_shader_compile');
+          if (parallel) {
+            this.paperProgram ??= program(gl,introFragment(),false);
+            if (this.interaction.mode==='split' && this.interaction.enabled && this.finePointer.matches && !this.prefersStatic.matches) {
+              this.paperSplit ??= program(gl,introFragment(true),false);
+            }
+            if (!gl.getProgramParameter(this.paperProgram,parallel.COMPLETION_STATUS_KHR) ||
+                (this.paperSplit && !gl.getProgramParameter(this.paperSplit,parallel.COMPLETION_STATUS_KHR))) {
+              if (!this.paperPoll) this.paperPoll=requestAnimationFrame(() => { this.paperPoll=null; this.start(); });
+              return;
+            }
+            if (!gl.getProgramParameter(this.paperProgram,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(this.paperProgram));
+            this.pipelines={paper:linkedPipeline(gl,this.paperProgram)};
+            this.paperProgram=null;
+            if (this.paperSplit) {
+              if (gl.getProgramParameter(this.paperSplit,gl.LINK_STATUS)) {
+                this.pipelines.split=linkedPipeline(gl,this.paperSplit);
+              } else {
+                gl.deleteProgram(this.paperSplit);
+                this.updateInteraction({mode:'envelope'});
+              }
+              this.paperSplit=null;
+            }
+          } else {
+            this.pipelines={paper:createPipeline(gl,introFragment())};
+          }
+        } else {
+          const live = createPipeline(gl,window.OpticalPhase03Fragment);
+          this.pipelines = {live, still:live};
+          if (window.OpticalStaticFragment) this.pipelines.still = createPipeline(gl,window.OpticalStaticFragment);
+          this.pipelines.ripple=createPipeline(gl,window.OpticalFragment);
+          this.pipelines.elastic=createPipeline(gl,window.OpticalElasticFragment);
+        }
         this.gridTexture=gl.createTexture();
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D,this.gridTexture);
@@ -3132,7 +3189,7 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
         this.uploadGeometry();
         this.canvas.hidden = false;
         this.fallback.hidden = true;
-        this.dataset.ready = 'true';
+        if (!this.pipelines.paper) this.dataset.ready = 'true';
         this.refresh();
       } catch (error) {
         this.releasePrograms();
@@ -3565,9 +3622,9 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       this.needsPointerRelease=interacting;
       const ripple=interacting && this.interaction.mode!=='legacy';
       const flow=ripple && this.interaction.mode==='flow';
-      const pipeline=grid ? this.pipelines.elastic : (ripple ? this.pipelines.ripple :
-        (live || interacting ? this.pipelines.live : this.pipelines.still));
-      const adaptive=live && m.playing && m.speed>0;
+      const pipeline=this.pipelines.paper || (grid ? this.pipelines.elastic : (ripple ? this.pipelines.ripple :
+        (live || interacting ? this.pipelines.live : this.pipelines.still)));
+      const adaptive=(live || (this.pipelines.paper && this.autonomousPlaying() && !this.prefersStatic.matches)) && m.playing && m.speed>0;
       const mobile=this.coarsePointer.matches && !this.finePointer.matches;
       const budget=mobile ? 1600000 : 5200000;
       const area=this.cssWidth*this.cssHeight;
@@ -3593,6 +3650,12 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
         gl.scissor(left,bottom,w,h);
         gl.drawArrays(gl.TRIANGLES,0,3);
       };
+      if (this.drawEpoch != null && !this.introDrawn && this.canRun()) {
+        const elapsed=performance.now()-this.drawEpoch;
+        if (this.coldTrace == null) this.coldTrace = elapsed>485 || performance.now()-this.tracePreparing>178;
+        if (this.coldTrace && elapsed < 1670 && scrollY < 12 && !this.tracingTouch) return;
+      }
+      this.introDrawn=true;
       const frame={width,height,grid,wake,interacting,live,ripple,flow};
       if (grid) this.uploadGrid(grid);
       if (live) window.OpticalGeometry.sampleMotion(m.time,this.sampleLayers,this.pulse,this.light,m.onset);
@@ -3625,12 +3688,13 @@ window.OpticalSplitFragment=buildFragment(window.OpticalElasticField,true);
       }
       if (scissored) gl.disable(gl.SCISSOR_TEST);
       ++this.framesDrawn;
+      if (this.pipelines.paper && this.dataset.ready!=='true') this.dataset.ready='true';
     }
     bindPipeline(pipeline,{width,height,grid,wake,interacting,live,ripple,flow}) {
       const gl=this.gl, u=pipeline.uniforms, m=this.motion;
       gl.useProgram(pipeline.program);
-      if (grid) {
-        gl.uniform1i(u.uElasticMoving,Number(grid.deformed));
+      if (grid || this.pipelines.paper) {
+        gl.uniform1i(u.uElasticMoving,Number(Boolean(grid?.deformed)));
         if (u.uSplitReach) gl.uniform1f(u.uSplitReach,grid.brushRadius());
       }
       if (pipeline.width!==width || pipeline.height!==height) {
