@@ -4,8 +4,7 @@
   const header = document.querySelector('.site-header');
   const buttons = hero.querySelector('.hero-actions');
   const artStage = journey.querySelector('.art-stage');
-  let heroArt = artStage.querySelector('.hero-art');
-  let lightArtwork = heroArt.querySelector('.hero-image');
+  const heroArt = artStage.querySelector('.hero-art');
   const exposure = document.createElement('optical-exposure');
   if (document.documentElement.hasAttribute('data-light-drawing')) {
     exposure.drawEpoch = window.alensDrawingStart;
@@ -22,7 +21,6 @@
       exposure.toggleAttribute('light-paper', light);
       delete exposure.dataset.ready;
     }
-    exposure.setInteraction?.({ mode: 'split' });
     const grain = light ? .45 : 1;
     if (exposure.settings && exposure.settings.grain !== grain) exposure.setSettings({ grain });
   }
@@ -30,30 +28,21 @@
   const story = journey.querySelector('#shopping');
   const trial = hero.querySelector('.trial');
   const trialForm = trial.querySelector('form');
-  const result = trial.querySelector('.trial-out');
   const shopping = journey.querySelector('.shopping');
   const marketIntro = shopping.querySelector('.market-intro');
-  const signalsPanel = document.querySelector('#signals .signals-panel');
-  const signalParts = [...signalsPanel.querySelectorAll('.head > *, .signal-grid > article')];
-  const stack = document.querySelector('.home-reports .matrix');
-  const layers = [...stack.querySelectorAll('.mx')];
   const mobile = matchMedia('(max-width: 900px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const lightScheme = matchMedia('(prefers-color-scheme: light)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   let heroLayout;
-  let stackLayout;
   let requestedFrame = 0;
   let measureRequested = true;
   let lastHeroProgress = -1;
   let lastIntroProgress = -1;
   let lastLineProgress = -1;
-  let lastSignalsProgress = -1;
-  let signalsContentThreshold = 1;
   let heroMask;
   let appliedMask;
   let coveredBottom = 0;
-  let syncTrialAppearance;
 
   const clamp = value => Math.max(0, Math.min(value, 1));
   const px = n => n.toFixed(2) + 'px';
@@ -82,11 +71,13 @@
     const space = hero.querySelector('[data-header-space]');
     const menu = header.querySelector('.main-nav');
 
-    let height, maxScroll, pivot;
+    let height, maxScroll, pivot, storyTop, storyBottom;
     function measure() {
       height = header.offsetHeight;
-      space.style.height = height + 'px';
+      storyTop = story.getBoundingClientRect().top + scrollY;
+      storyBottom = storyTop + story.offsetHeight;
       maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      space.style.height = height + 'px';
     }
     function position() {
       return Math.max(0, Math.min(scrollY, maxScroll));
@@ -106,11 +97,8 @@
     // 购物场景整段是吸附式滚动，上滑几像素就弹出顶栏会盖住大标题，
     // 因此在这一段区间内保持隐藏，回到段落上方再恢复。
     function inPinnedStory() {
-      const scene = document.getElementById('shopping');
-      if (!scene) return false;
-      const top = scene.getBoundingClientRect().top + window.scrollY;
       const y = position();
-      return y > top - 2 && y < top + scene.offsetHeight;
+      return y > storyTop - 2 && y < storyBottom;
     }
     function update() {
       const y = position();
@@ -136,6 +124,7 @@
     reset();
     const sizes = new ResizeObserver(measure);
     sizes.observe(header);
+    sizes.observe(journey);
     sizes.observe(document.body);
     header.addEventListener('focusin', () => {
       finishHeaderEntry();
@@ -149,8 +138,8 @@
   function observeContent() {
     if (!Element.prototype.animate || !window.IntersectionObserver) return;
     const selector = [
-      '.home-section:not(.home-signals) .head', '.home-story .split > *',
-      '.loop-steps > li', '.home-entries .mx', '.home-reports .mx',
+      '.home-section .head', '.home-story .split > *',
+      '.home-entries .mx', '.capabilities > a',
       '.home-cases .case', '.home-team .split > *', '.home-team .stat', '.home-section > .wrap > .row',
       '.home-signup .cta-panel > *', '.site-footer .footer-grid > div'
     ].join(', ');
@@ -207,13 +196,9 @@
     return t * t * (3 - 2 * t);
   }
 
-  // 浅色模式同样交给 WebGL 渲染，静态底图只作首帧与减弱动效时的兜底
-  function measureLightPhoto() {
-    return null;
-  }
-
+  let restoreTimer;
+  let lastY = -1;
   function measureHero() {
-    journey.toggleAttribute('data-scroll', !reduced.matches);
     const canvas = artStage.getBoundingClientRect();
     const frame = origin.getBoundingClientRect();
     const { width, height } = canvas;
@@ -223,7 +208,7 @@
     const top = Math.max(frame.top - canvas.top, buttonBottom + clearance);
     const bottom = Math.max(0, height - top - frame.height);
     const radius = parseFloat(getComputedStyle(origin).borderRadius);
-    const lightPhoto = measureLightPhoto(width, height, frame);
+    const startY = hero.getBoundingClientRect().top + scrollY;
     const travel = Math.ceil(Math.max(height * 1.5, buttonBottom + clearance));
     const introStart = travel;
     const introHeight = marketIntro.offsetHeight;
@@ -231,15 +216,16 @@
     const inset = Math.max(16, Math.round(Math.min(preferredInset, height - introHeight - 24)));
     const fadeOutStart = introStart + Math.max(height * 2.52, introHeight);
     const fadeOutEnd = fadeOutStart + height * .18;
+    const storyStart = story.getBoundingClientRect().top + scrollY - startY;
+    const storyStyle = getComputedStyle(story);
+    const storyRadius = Math.max(parseFloat(storyStyle.borderTopLeftRadius), parseFloat(storyStyle.borderTopRightRadius));
+    heroLayout = { width, height, side, top, bottom, buttonBottom, clearance, radius, startY, travel, introStart, fadeOutStart, fadeOutEnd, storyStart, storyRadius };
+    journey.toggleAttribute('data-scroll', !reduced.matches);
     journey.style.setProperty('--opening-height', px(introStart + inset));
     journey.style.setProperty('--market-inset', px(inset));
     journey.style.setProperty('--market-height', px(Math.max(introHeight, fadeOutStart - introStart + height - inset - 40)));
     journey.style.setProperty('--still-art-top', px(top));
-    const storyStart = story.getBoundingClientRect().top - hero.getBoundingClientRect().top;
-    const storyStyle = getComputedStyle(story);
-    const storyRadius = Math.max(parseFloat(storyStyle.borderTopLeftRadius), parseFloat(storyStyle.borderTopRightRadius));
-    heroLayout = { width, height, side, top, bottom, buttonBottom, clearance, radius, lightPhoto, travel, introStart, fadeOutStart, fadeOutEnd, storyStart, storyRadius };
-    if (lightPhoto || reduced.matches) {
+    if (reduced.matches || navigator.hardwareConcurrency <= 4 || exposure.dataset.ready === 'fallback') {
       if (exposure.isConnected) exposure.remove();
     } else if (!exposure.isConnected) {
       heroArt.append(exposure);
@@ -256,7 +242,6 @@
     const hidden = opacity < .002;
     if (trial.inert !== hidden) {
       trial.inert = hidden;
-      syncTrialAppearance?.();
     }
     if (hidden) return;
     const start = heroLayout;
@@ -265,19 +250,6 @@
       : scrolled + frameTop + frameHeight * .475;
     trial.style.setProperty('--query-center', px(center));
     trial.style.setProperty('--query-opacity', opacity.toFixed(4));
-  }
-
-  function fitTrialResult() {
-    const card = result.firstElementChild;
-    if (!card || trial.inert) return;
-    const rect = trial.getBoundingClientRect();
-    const view = window.visualViewport;
-    const viewTop = view?.offsetTop ?? 0;
-    const above = rect.top - viewTop - 16;
-    const below = viewTop + (view?.height ?? innerHeight) - rect.bottom - 16;
-    const opensAbove = card.offsetHeight > below && above > below;
-    result.toggleAttribute('data-above', opensAbove);
-    result.style.setProperty('--result-room', px(Math.max(0, opensAbove ? above : below)));
   }
 
   function rollMarketNumber(value, startTime) {
@@ -358,7 +330,6 @@
 
   exposure.getDrawInsets = () => {
     if (!heroMask) return null;
-    applyHeroMask();
     if (exposure.hasAttribute('light-paper') || exposure.drawEpoch != null) {
       return { left: heroMask.side - 4, right: heroMask.side - 4, top: heroMask.top - 4, bottom: Math.max(0, heroMask.bottom - 4) };
     }
@@ -370,21 +341,25 @@
       exposure.foregroundPixelBudget = 0;
       if (trial.inert) {
         trial.inert = false;
-        syncTrialAppearance?.();
       }
       trial.style.removeProperty('--query-center');
       trial.style.removeProperty('--query-opacity');
       return;
     }
     const h = heroLayout;
-    const scrolled = Math.max(0, -hero.getBoundingClientRect().top);
+    const scrolled = Math.max(0, window.scrollY - h.startY);
+    const p = clamp(scrolled / h.travel);
+    if (scrolled !== lastY && (p > 0 && p < 1 || exposure.foregroundPixelBudget)) {
+      exposure.foregroundPixelBudget = 900000;
+      clearTimeout(restoreTimer);
+      restoreTimer = setTimeout(() => { exposure.foregroundPixelBudget = 0; }, 200);
+    }
+    lastY = scrolled;
     coveredBottom = Math.max(0, Math.min(h.height, h.height - (h.storyStart - scrolled + h.storyRadius)));
     const paper = exposure.hasAttribute('light-paper');
     if (!paper) exposure.setOccluded?.(coveredBottom >= h.height);
     const entered = scrolled >= h.introStart;
     const departure = easeBetween(h.fadeOutStart, h.fadeOutEnd, scrolled);
-    const lead = h.height * (exposure.foregroundPixelBudget ? .4 : .25);
-    exposure.foregroundPixelBudget = scrolled >= h.introStart - lead && (paper || departure < 1) ? 700000 : 0;
     if (entered && departure < 1 && !marketIntro.hasAttribute('data-numbers-shown')) enterMarket();
     const opacity = entered ? 1 - departure : 0;
     if (opacity !== lastIntroProgress) {
@@ -396,7 +371,6 @@
       marketIntro.style.setProperty('--market-line-clip', (100 * (1 - lineProgress)).toFixed(3) + '%');
       lastLineProgress = lineProgress;
     }
-    const p = clamp(scrolled / h.travel);
     // 光带随滚动向四周展开，直到铺满首屏
     const side = h.side * (1 - easeBetween(0, .97, p));
     const preferredTop = h.top * (1 - easeBetween(.06, 1, p));
@@ -411,85 +385,8 @@
     lastHeroProgress = p;
     heroMask = { side, top, bottom, radius: h.radius * (1 - p) };
     if (paper) exposure.setOccluded?.(coveredBottom >= h.height);
-    if (!exposure.canRun?.()) {
-      applyHeroMask();
-      if (exposure.isVisible?.()) exposure.render();
-    }
-    if (h.lightPhoto) {
-      const { startWidth, endWidth, ratio } = h.lightPhoto;
-      const frameWidth = h.width - 2 * side;
-      const photoWidth = Math.max(startWidth + (endWidth - startWidth) * p, frameWidth, frameHeight * ratio);
-      lightArtwork.style.setProperty('--img-x', px(side + (frameWidth - photoWidth) / 2));
-      lightArtwork.style.setProperty('--img-y', px(top + (frameHeight - photoWidth / ratio) / 2));
-      lightArtwork.style.setProperty('--img-scale', (photoWidth / h.width).toFixed(6));
-    }
-  }
-
-  function measureSignals() {
-    const panel = signalsPanel.getBoundingClientRect();
-    const center = panel.left + panel.width / 2;
-    const extent = Math.max(...signalParts.map(part => {
-      const bounds = part.getBoundingClientRect();
-      return Math.max(center - bounds.left, bounds.right - center);
-    }));
-    signalsContentThreshold = clamp((2 * extent + 2) / Math.max(1, panel.width));
-  }
-
-  function showSignalsContent(fits) {
-    const state = fits ? 'shown' : 'waiting';
-    if (signalsPanel.dataset.contentState === state) return;
-    signalsPanel.dataset.contentState = state;
-    if (reduced.matches || !signalsPanel.animate) return;
-    if (!fits) {
-      for (const animation of signalsPanel.getAnimations({ subtree: true })) {
-        if (animation.id === entryTiming.id) animation.cancel();
-      }
-      return;
-    }
-    const frames = { ...riseFrames, translate: ['0 var(--signal-entry-rise, 100px)', '0 0'] };
-    signalParts.forEach((part, index) => {
-      part.animate(frames, { ...entryTiming, delay: index * 80, easing: riseEase });
-    });
-  }
-
-  function paintSignals() {
-    const height = Math.max(1, document.documentElement.clientHeight);
-    const start = height * .94;
-    const end = height * .24;
-    const progress = reduced.matches ? 1 : clamp((start - signalsPanel.getBoundingClientRect().top) / (start - end));
-    showSignalsContent(progress >= signalsContentThreshold);
-    if (progress === lastSignalsProgress) return;
-    lastSignalsProgress = progress;
-    signalsPanel.style.clipPath = progress === 1 ? '' :
-      `inset(0 ${((1 - progress) * 50).toFixed(3)}% round var(--signal-panel-radius))`;
-  }
-
-  function measureStack() {
-    const inset = Math.max(24, Math.min(96, innerHeight * .09));
-    const peek = 10 + Math.max(...layers.map(layer =>
-      parseFloat(getComputedStyle(layer).paddingTop) + layer.querySelector('h3').offsetHeight
-    ));
-    const fits = layers.every((layer, index) => inset + index * peek + layer.offsetHeight + 12 <= innerHeight);
-    const enabled = fits && !reduced.matches;
-    stack.toggleAttribute('data-stack', enabled);
-    if (!enabled) { stackLayout = null; return; }
-    const stops = layers.map((layer, index) => layer.offsetTop - index * peek);
-    const hold = parseFloat(getComputedStyle(stack).paddingBottom);
-    stackLayout = { inset, stops, release: stops[stops.length - 1] + hold, progress: null };
-  }
-
-  function paintStack() {
-    if (!stackLayout) return;
-    const { inset, stops, release } = stackLayout;
-    const progress = Math.max(0, Math.min(release, inset - stack.getBoundingClientRect().top));
-    if (stackLayout.progress === progress) return;
-    stackLayout.progress = progress;
-    let depth = 0;
-    for (let i = layers.length - 1; i >= 0; i--) {
-      layers[i].style.setProperty('--stack-y', px(Math.max(0, progress - stops[i])));
-      layers[i].style.setProperty('--stack-scale', (1 - depth * .032).toFixed(4));
-      if (i > 0) depth += easeBetween(stops[i - 1], stops[i], progress);
-    }
+    applyHeroMask();
+    heroArt.style.setProperty('--art-scale', String(1 + .075 * p));
   }
 
   function frame() {
@@ -497,13 +394,8 @@
     if (measureRequested) {
       measureRequested = false;
       measureHero();
-      measureSignals();
-      measureStack();
     }
     paintHero();
-    fitTrialResult();
-    paintSignals();
-    paintStack();
   }
 
   function requestFrame(measure = false) {
@@ -577,13 +469,6 @@
 
   startScrollNavigation();
   bindResearchCards();
-  for (const surface of document.querySelectorAll('.home-story-demo, .home-story > .wrap, main > .home-section, .home-page > footer')) {
-    const fade = document.createElement('div');
-    fade.className = 'home-edge-fade';
-    fade.setAttribute('aria-hidden', 'true');
-    surface.append(fade);
-  }
-  window.AlensTrial.bindTrial(trialForm, result, fitTrialResult);
   startHeadlines();
   journey.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0 || !exposure.isConnected) return;
@@ -591,26 +476,15 @@
       event.preventDefault();
     }
   });
-  stack.addEventListener('focusin', event => {
-    const index = layers.indexOf(event.target);
-    if (!stackLayout || index < 0 || index === layers.length - 1 || !event.target.matches(':focus-visible')) return;
-    if (layers[index + 1].getBoundingClientRect().top < layers[index].getBoundingClientRect().bottom) {
-      const top = scrollY + stack.getBoundingClientRect().top + stackLayout.stops[index] - stackLayout.inset;
-      window.AlensScroll.jumpTo(top);
-    }
-  });
-  window.AlensScroll.onScroll(() => {
-    if (requestedFrame) cancelAnimationFrame(requestedFrame);
-    frame();
-  });
-  addEventListener('pageshow', paintSignals);
+  window.AlensScroll.onScroll(() => requestFrame());
+  addEventListener('pageshow', () => requestFrame(true));
   addEventListener('resize', () => requestFrame(true), { passive: true });
   window.visualViewport?.addEventListener('resize', () => requestFrame(true), { passive: true });
   window.visualViewport?.addEventListener('scroll', () => requestFrame(), { passive: true });
   const sizes = new ResizeObserver(() => requestFrame(true));
-  sizes.observe(signalsPanel);
+  sizes.observe(journey);
 
-  for (const node of [artStage, hero.querySelector('.hero-copy'), marketIntro, ...layers]) sizes.observe(node);
+  for (const node of [artStage, hero.querySelector('.hero-copy'), marketIntro, story]) sizes.observe(node);
   for (const query of [mobile, reduced, lightScheme]) {
     query.addEventListener('change', () => requestFrame(true));
   }
@@ -629,6 +503,6 @@
   });
   document.fonts.ready.then(() => requestFrame(true));
   frame();
-  syncTrialAppearance = window.AlensTrial.watchTrialAppearance(trialForm, startIntro());
+  startIntro();
   observeContent();
 })();

@@ -1,15 +1,13 @@
 @font-face {
   font-family: "Alens Nav Han";
-  src: url("/fonts/alens-han-2.woff2") format("woff2"),
-       url("/fonts/alens-han-2.otf") format("opentype");
+  src: url("/fonts/alens-han-2.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Alens Nav Han";
-  src: url("/fonts/alens-han-3.woff2") format("woff2"),
-       url("/fonts/alens-han-3.otf") format("opentype");
+  src: url("/fonts/alens-han-3.woff2") format("woff2");
   font-weight: 500 600;
   font-display: swap;
   line-gap-override: 0%;
@@ -274,3 +272,9 @@
   .ax-site-nav .ax-menu-group p span { color: CanvasText; }
   .ax-site-nav .ax-chevron, .ax-site-nav .ax-menu-icon { background: ButtonText; }
 }
+.ax-menu-panel .menu-more {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 12px;
+  padding: 14px 12px 4px; border-top: 1px solid var(--line); font-size: 14px;
+}
+.ax-menu-panel .menu-more:hover { text-decoration: underline; }
+.ax-entry-name small { margin-left: 8px; color: var(--muted); font-size: 11px; }

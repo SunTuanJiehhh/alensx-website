@@ -1,21 +1,19 @@
 import { Fragment } from "react";
 import SiteLink from "@/components/SiteLink";
-import { CONTACT_FORM_URL, LOGIN_URL, hrefFor, pageFor } from "@/content/site";
+import { CONTACT_FORM_URL, LOGIN_URL, hrefFor } from "@/content/site";
 
 export function Arrow() {
   return <span className="ax-arrow" aria-hidden="true">↗</span>;
 }
 
 export function Action({ action: [label, destination], primary = false }) {
+  const style = primary || destination === LOGIN_URL ? "primary" : "secondary";
   if (/^https?:/.test(destination)) {
-    return <a className={"button compact " + (primary ? "primary" : "secondary")}
+    return <a className={"button compact " + style}
       href={destination} target="_blank" rel="noopener noreferrer">{label}</a>;
   }
-  if (destination === LOGIN_URL) {
-    return <a className="button primary compact" href={LOGIN_URL} target="_blank" rel="noopener noreferrer">{label}</a>;
-  }
   return <SiteLink href={hrefFor(destination)} data-page={destination}
-    className={"button compact " + (primary ? "primary" : "secondary")}>{label}</SiteLink>;
+    className={"button compact " + style}>{label}</SiteLink>;
 }
 
 export function HeadingPhrases({ text, hang = false }) {
@@ -81,13 +79,13 @@ export function Paragraphs({ items = [] }) {
 }
 
 export function ReportField({ title }) {
-  const report = pageFor("products/workspace").overview;
+  const report = { asin: "美国站 · 2026 年 11 月", metrics: [["444", "回答总数"], ["303", "仅竞品"], ["44", "提及卖家"], ["97", "无商品"]], scenes: [["同台胜出", 44, 347], ["文案可修正", 2, 93]], note: "厨房电器实测 · 同台胜率 12.7%，单次采样。" };
   return <div className="ed-report"><div className="ax-field ws-report">
     <figure className="ws-sheet" aria-label={title + "示例"}>
       <figcaption className="ws-sheet-head"><span className="ui-logo" role="img" aria-label="AlensX" /><span>{title}</span><code>{report.asin}</code></figcaption>
       <dl className="ws-metrics">{report.metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <div className="ws-scenes"><table aria-label="购买场景的提及记录">
-        <thead><tr><th scope="col">购买场景</th><th scope="col" colSpan={2}>提及 / 提问</th></tr></thead>
+        <thead><tr><th scope="col">购买场景</th><th scope="col" colSpan={2}>数量 / 总数</th></tr></thead>
         <tbody>{report.scenes.map(([name, hit, total]) => <tr key={name}><th scope="row">{name}</th>
           <td><span className="ws-track" aria-hidden="true"><i style={{ width: (total ? Math.round(hit / total * 100) : 0) + "%" }} /></span></td>
           <td>{hit}/{total}</td></tr>)}</tbody>

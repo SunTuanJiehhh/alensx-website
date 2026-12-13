@@ -107,3 +107,19 @@
     border-inline-start: 0;
   }
 }
+@media (max-width: 580px) {
+  :is(#home-main .trial, #platform-main .quick-probe) .agent-field input::placeholder { opacity: 0; }
+  .agent-field input:placeholder-shown:not(:focus) + .short-prompt {
+    display: block; pointer-events: none; position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: min(4vw, 15px); white-space: nowrap; color: var(--query-ink);
+  }
+}
+#home-main .hero-copy h1 { font-size: clamp(30px, 9.5vw, 44px); }
+#home-main .trial-samples p, #platform-main .trial-samples p { font-size: 12px; line-height: 1.55; }
+#home-main .trial-samples p + p { font-size: 11px; }
+#platform-main .ed-page.ed-product h1 { font-size: clamp(24px, 6.8vw, 36px); line-height: 1.35; }
+#platform-main .ed-product .ed-comparison-section .ed-shift { min-width: 0; table-layout: fixed; }
+#platform-main .ed-product .ed-comparison-section :is(th, td) { font-size: 13px; padding: 12px 6px; overflow-wrap: anywhere; }
+#platform-main .ed-product .ed-comparison-section th { width: auto; }
+#platform-main .ed-product .ed-comparison-section th:first-child:empty { width: 22%; }
+#platform-main .case-tabs button { font-size: 12px; padding: 8px; }

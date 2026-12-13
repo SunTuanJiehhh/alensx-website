@@ -23,9 +23,12 @@ type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: string };
 
 export default function SiteLink({ href, ...props }: Props) {
   const dark = useContext(PreviewTheme);
+  const current = useSyncExternalStore(subscribe, () => href === "" ? location.pathname + location.search + location.hash : "", () => "");
+  if (!href) return <Link href={current || "#"} {...props} onClick={e => e.preventDefault()} />;
   if (dark && href.startsWith("/")) {
     const [page, anchor] = href.split("#");
-    href = page + (page.includes("?") ? "&" : "?") + "theme=dark" + (anchor ? "#" + anchor : "");
+    const themed = page + (page.includes("?") ? "&" : "?") + "theme=dark" + (anchor ? "#" + anchor : "");
+    return <Link href={themed} {...props} />;
   }
   return <Link href={href} {...props} />;
 }

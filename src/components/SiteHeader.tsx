@@ -2,16 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CONTACT_FORM_URL, LOGIN_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { LOGIN_URL, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import { mountNavigation } from "./navigation-interactions";
 
 function Contact({ className }: { className: string }) {
-  return <a className={className} href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a>;
+  return <SiteLink className={className} href="/contact">联系我们</SiteLink>;
 }
 
 function TrialLink({ className }: { className: string }) {
-  return <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={className}>注册使用</a>;
+  return <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer" className={className}>开始使用</a>;
 }
 
 export default function SiteHeader() {
@@ -48,11 +48,12 @@ export default function SiteHeader() {
                         const item = entryFor(page);
                         return <SiteLink key={page} className={"ax-menu-entry" + (item.dim ? " ax-entry-upcoming" : "")}
                           data-page={page} href={hrefFor(page)} aria-current={path === page ? "page" : undefined}>
-                          <span className="ax-entry-name">{item.label}</span><span className="ax-entry-description">{item.description}</span>
+                          <span className="ax-entry-name">{item.label}{item.dim && <small>即将上架</small>}</span><span className="ax-entry-description">{item.description}</span>
                         </SiteLink>;
                       })}</div>
                     </div>
                   )}</div>
+                  <SiteLink className="menu-more" href={hrefFor(menu.page)}>{menu.page === "products" ? "查看全部产品概览" : "进入资源中心"} <span>→</span></SiteLink>
                 </div>
               </div>;
             })}

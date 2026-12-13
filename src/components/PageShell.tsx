@@ -1,18 +1,20 @@
-import { notFound, permanentRedirect } from "next/navigation";
-import { hrefFor, pageFor } from "@/content/site";
+import { notFound } from "next/navigation";
+import { pageFor } from "@/content/site";
 import EditorialPage from "./platform/EditorialPage";
-import { McpPage, PluginPage, WorkspacePage } from "./platform/ProductPages";
+import SandboxMiniCaseDetail from "./platform/SandboxMiniCaseDetail";
+import LegalPage from "./platform/LegalPage";
+import LegacyLink from "./LegacyLink";
 
 export default function PageShell({ slug }: { slug: string }) {
   const page = pageFor(slug);
   if (!page) notFound();
-  if ("redirect" in page) permanentRedirect(hrefFor(page.redirect, page.section));
-  let body;
-  switch (page.kind) {
-    case "workspace": body = <WorkspacePage page={page} />; break;
-    case "plugin": body = <PluginPage page={page} />; break;
-    case "mcp": body = <McpPage page={page} />; break;
-    default: body = <EditorialPage page={page} path={slug} />;
+  if ("redirect" in page) {
+    const href = "/" + page.redirect + "/" + (page.section ? "#" + page.section : "");
+    return <LegacyLink href={href} label={page.label} />;
   }
-  return <main id="platform-main" tabIndex={-1}>{body}</main>;
+  return <main id="platform-main" tabIndex={-1}>
+    {page.kind === "sandboxCase" ? <SandboxMiniCaseDetail path={slug} />
+      : page.kind === "legal" ? <LegalPage path={slug} title={page.title} />
+      : <EditorialPage page={page} path={slug} />}
+  </main>;
 }

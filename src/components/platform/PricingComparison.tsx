@@ -38,13 +38,13 @@ export default function PricingComparison({ table }: { table: Table }) {
   const active = mobile ? selected : (hover ?? selected);
   const cellState = (i: number) => ({
     "data-plan-col": i,
+    onClick: () => select(i),
     "data-highlight": i === active ? "" : undefined,
     "data-pinned": i === selected ? "" : undefined
   });
   function select(index: number) {
     const target = new URL(location.href);
-    if (index === 0) target.searchParams.delete("plan");
-    else target.searchParams.set("plan", String(index));
+    target.searchParams.set("plan", String(index));
     history.replaceState(history.state, "", target);
     window.dispatchEvent(new Event(change));
   }
@@ -55,7 +55,9 @@ export default function PricingComparison({ table }: { table: Table }) {
     </div>
     <table className="ax-plan-table" onMouseLeave={() => setHover(null)}><caption className="sr-only">{table.title}</caption>
       <thead><tr><th scope="col">权益</th>{table.columns.map((name, i) =>
-        <th scope="col" key={name} {...cellState(i)} onMouseEnter={() => setHover(i)}>{name}</th>)}</tr></thead>
+        <th scope="col" key={name} {...cellState(i)} onMouseEnter={() => setHover(i)}>
+              <button type="button" aria-pressed={i === selected}>{name}</button>
+            </th>)}</tr></thead>
       {table.groups.map(group => <tbody key={group.title}><tr className="ax-plan-group">
         <th scope="rowgroup" colSpan={mobile ? 2 : table.columns.length + 1}>{group.title}</th></tr>
         {group.rows.map(([name, ...values]) => <tr key={name}><th scope="row">{wrapPhrases(name)}</th>
@@ -66,12 +68,14 @@ export default function PricingComparison({ table }: { table: Table }) {
     {table.disclosure && <details className="ax-plan-more" open>
       <summary>{table.disclosure.summary}<i aria-hidden="true" /></summary>
       <div className="ax-comparison ax-plan-more-body">
-        <table className="ax-plan-table"><caption className="sr-only">{table.disclosure.summary}</caption>
+        <table className="ax-plan-table" onMouseLeave={() => setHover(null)}><caption className="sr-only">{table.disclosure.summary}</caption>
           <thead><tr><th scope="col">权益</th>{table.disclosure.columns.map((name, i) =>
-            <th scope="col" key={name} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{name}</th>)}</tr></thead>
+            <th scope="col" key={name} {...cellState(i)} onMouseEnter={() => setHover(i)}>
+              <button type="button" aria-pressed={i === selected}>{name}</button>
+            </th>)}</tr></thead>
           <tbody>{table.disclosure.rows.map(([name, ...values]) => <tr key={name}>
             <th scope="row">{wrapPhrases(name)}</th>
-            {values.map((value, i) => <td key={i} data-plan-col={i} data-highlight={i === selected ? "" : undefined}>{wrapPhrases(value)}</td>)}</tr>)}</tbody>
+            {values.map((value, i) => <td key={i} {...cellState(i)} onMouseEnter={() => setHover(i)}>{wrapPhrases(value)}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </details>}

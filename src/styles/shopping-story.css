@@ -161,7 +161,7 @@ alens-shopping-story .focus-field {
   pointer-events: none;
 }
 alens-shopping-story .node {
-  position: absolute;
+  position: absolute; left: 0; top: 0;
   width: 25px;
   height: 25px;
   transform: translate(-50%, -50%);
@@ -686,8 +686,7 @@ alens-shopping-story:not([data-active]) .node-label {
 
     &:is(:not(:defined), :has(> .story-head)) { padding-block-start: var(--story-stage-top); }
     & :is(.track, .screen, .story-stage) { background: var(--story-surface); }
-    & .art { filter: url(#shopping-paper-orb); mix-blend-mode: multiply; }
-    & .dust { filter: url(#shopping-paper-dust); mix-blend-mode: multiply; }
+    & .art, & .dust { mix-blend-mode: normal; }
     & .focus-field { border-color: #9ab2cb55; background: radial-gradient(circle, #dce8f30a, transparent 71%); }
     & :is(.query span, .metrics .num, .status) { color: var(--story-ink); }
     & :is(.query, .metrics .unit, .caption, .tooltip .reason, .tooltip .tag) { color: var(--story-muted); }

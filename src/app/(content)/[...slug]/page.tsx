@@ -5,13 +5,13 @@ import PageShell from "@/components/PageShell";
 type Props = { params: Promise<{ slug: string[] }> };
 
 export function generateStaticParams() {
-  return Object.keys(PAGES).filter(key => !("redirect" in PAGES[key as keyof typeof PAGES])).map(key => ({ slug: key.split("/") }));
+  return Object.keys(PAGES).map(key => ({ slug: key.split("/") }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug.join("/");
   const page = pageFor(slug);
-  if (!page || !("intro" in page)) return {};
+  if (!page || !("intro" in page)) return { robots: { index: false } };
   return {
     title: page.label,
     description: page.intro,
