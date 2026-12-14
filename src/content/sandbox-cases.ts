@@ -2,6 +2,7 @@ export const sandboxIndex = "/resources/cases?type=sandbox#sandbox-cases";
 
 const cases = [
   {
+    steps: ["确定容量","比较材质","核对评论"], limit: undefined,
     slug: "price-band", topic: "价格带", title: "多花 $5.50，买的是更大、更能蒸",
     summary: "+$5.50 → 容量 +0.4L / 材质未升级",
     background: "目标价 $45.99，高出主销带一档。两档主流内胆都是不粘材质，凭什么多收 $5.50？",
@@ -12,6 +13,7 @@ const cases = [
     note: "Top 50 样本；$40–50 只有 6 个 ASIN，功率还缺失；价格是 listing price，不是支付意愿。它告诉我们“货架上在卖什么”，不告诉我们“消费者一定愿意付多少”。"
   },
   {
+    steps: ["先看主销款","跟踪具体商品","单独评估大锅"], limit: undefined,
     slug: "brand-share", topic: "品牌集中度", title: "DEZIN 的王牌是 1.5–2L，不是 6L",
     summary: "6L 仅占 9.4% / Top 5 三款是 1.5L",
     background: "DEZIN 拿下类目 29.7% 的销售额。最显眼的是 $79.99 的 6L 旗舰，跟着它做就能走量吗？",
@@ -22,6 +24,7 @@ const cases = [
     note: "品牌份额是 TTM，ASIN 层是月度；DEZIN 新 2L ASIN 可能是同型号新 ASIN/变体，不能直接当“全新产品成功案例”。"
   },
   {
+    steps: ["确定首发价","选择差异化方向","调整首发顺序"], limit: undefined,
     slug: "new-launches", topic: "新品快车道", title: "新品快车道：2L 不粘 $32–40",
     summary: "6L dual 仅 +5% / 2L 最高 +1,525%",
     background: "2026 年 4–7 月追踪到 38 个新品。大容量双区锅看起来功能更多，实际增长最快的是哪一档？",
@@ -32,6 +35,7 @@ const cases = [
     note: "first_date_available 是追踪首见日，不是精确首发日；2026-04 有 coverage break；价格是 listing price；增长是描述性，不是因果。"
   },
   {
+    steps: ["补足实证","排除不实描述","复测回答"], limit: 45,
     slug: "ai-visibility", topic: "AI 可见度", title: "AI 只看见你的容量，没看见你的本事",
     summary: "品类 0/45 vs 2.6 Qt 属性 6/12",
     background: "问电火锅品类时，45 条回答没有一次提到目标品牌。限定 2.6 Qt 后，12 条回答中有 6 条出现。助手记住了哪些卖点？",
@@ -42,6 +46,7 @@ const cases = [
     note: "样本小；target 是 pre-ASIN 概念；live ASIN 身份待确认；评论 29–121 vs 1.1k–4.4k；AI 提及 ≠ 推荐 ≠ 购买。"
   },
   {
+    steps: ["拆分竞品","分析推荐理由","核对备货计划"], limit: 45,
     slug: "ai-only", topic: "AI-Only", title: "AI 的热度，不一定是货架的需求",
     summary: "Aroma AI 24/45，JS 仅 1.7%",
     background: "Aroma 和 VEGAS 频繁出现。新品团队要不要照着它们的配置备货？",
@@ -52,6 +57,7 @@ const cases = [
     note: "45 条品类答案；AI 提及是文本计数，不是推荐率；JS 是 TTM 份额；Aroma / VEGAS 的提及可能来自旧内容或个别 query。"
   },
   {
+    steps: ["筛选高风险品牌","检查页面证据","重复测试"], limit: 45,
     slug: "shelf-only", topic: "Shelf-Only", title: "货架卖得好，不等于 AI 看得见",
     summary: "Audecook JS 4.4%，AI 0/45",
     background: "货架上的畅销品牌，换到 AI 购物入口还会领先吗？Audecook 占 4.4%，在 45 条品类回答里却完全缺席。",

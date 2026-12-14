@@ -1,15 +1,36 @@
 import { CONTACT_FORM_URL, LOGIN_URL } from "./site";
-import { capabilities, entries } from "./offerings";
+import { sandboxCases, sandboxIndex } from "./sandbox-cases";
 
 const access = "通过亚马逊官方 OAuth 只读授权，不写入卖家后台。租户数据逻辑隔离，仅用于生成本账号的分析，撤销授权即停止读取。";
 const tier = "免授权输入 ASIN 可查看前 30% 的核心基础发现，精度低于授权版。通过 SP-API 与 Ads API 官方只读双授权后，解锁完整报告、四象限和五层修复闭环。新品立项或老品调价可预约品类沙盒。";
-const entry = ([title, path, intro]) => ({ title, route: "products/" + path, intro, action: "查看详情", status: path === "llm-plugin" ? "即将上架" : undefined });
-const workshop = ["在 AlensX 工作台内直接发起与使用", "products/workspace"];
 const sandboxBooking = ["预约品类沙盒", CONTACT_FORM_URL];
-const closure = {
-  layout: "closing", title: "把诊断结果带回工作台复测。", intro: "每条建议都能回到对应商品，跟踪字段修改和前后两轮的探测结果。",
-  actions: [["开始使用", LOGIN_URL], workshop]
+const reportClosing = {
+  layout: "closing",
+  intro: "只需在工作台发起分析，报告生成后即可直接查看。",
+  actions: [["开始使用", LOGIN_URL], ["查看套餐", "pricing"]]
 };
+
+function sandboxStory(item, index) {
+  const next = sandboxCases[index + 1];
+  const previous = sandboxCases[index - 1];
+  return [
+    { layout: "categoryPhoto", photo: "sandbox-" + item.slug + ".svg", alt: "电火锅 · " + item.topic },
+    { layout: "caseStory", items: [
+      ["起始条件", "Cullinsss 准备以 $45.99 推出一款 2.6 Qt 电火锅，带蒸屉、蜂窝不粘内胆和 350/800W 双档功率。"],
+      ["发现的缺口", item.summary], ["原因", item.reading], ["下一步", item.decision]
+    ] },
+    { layout: "caseChart", title: item.unit, items: item.bars, maximum: item.limit,
+      note: item.note },
+    { layout: "notes", title: "上市前的三个动作", items: item.actions.map((text, i) => [item.steps[i], text]) },
+    { layout: "closing", title: "用你的品类跑一次沙盒推演。", intro: "对照货架表现和 AI 推荐，验证上新规格与价格带。",
+      actions: [sandboxBooking, next ? ["下一篇 · " + next.topic, next.route] : ["查看电热锅单品诊断", "resources/cases/hotpot"]],
+      links: [
+        ...(previous ? [["上一篇 · " + previous.topic, "/" + previous.route]] : []),
+        ["返回沙盒案例", sandboxIndex], ["了解 AlensX 沙盒", "/products/test-drive"]
+      ]
+    }
+  ];
+}
 
 export const plans = [
   {
@@ -56,46 +77,9 @@ export const plans = [
 ];
 
 export const editorial = {
-  products: [
-    { layout: "directory", title: "在哪里用", intro: "四个入口共享探测结果，小透常驻工作台左侧。", items: entries.map(entry) },
-    { layout: "directory", title: "工作台内提供什么", items: capabilities.map(([name, path, , intro]) => entry([name, path, intro])) },
-    { layout: "definitions", id: "method", title: "探测方法与只读边界", items: [
-      ["洁净探针池", "动态轮换全新亚马逊账号，减少历史浏览和购买偏好带来的干扰。"],
-      ["锁定问题集", "按场景分组，锁定实验与对照问题，改动前后使用同一套问法。"],
-      ["区间估计", "重复采样，分别记录曝光与同台胜率，给出随样本变化的置信区间。"],
-      ["接入方式", tier], ["数据使用", access]
-    ], actions: [["输入 ASIN 快测", "products/probe"], ["查看套餐", "pricing"]] }
-  ],
-  "products/workspace": [
-    { layout: "shot", title: "五层修复闭环：从定位问题，到验证改动生效。", photo: "workspace",
-      intro: "在「修复闭环」与「竞品评估」间切换。选中一个 ASIN，从竞争位置追到字段，再对照同一组探针的历史结果。",
-      steps: ["象限定位 · 确认竞争位置", "Gap 诊断 · 评估缺口严重度", "修复方案 · 确认策略", "操作建议 · 修改具体字段", "执行验证 · 探针对比前后表现"] },
-    { layout: "quadrants", title: "整店上百个 ASIN，一眼圈出最该先修的那几个。", intro: "横轴是 AI 可见性，纵轴是声明准确性与证据强度，气泡越大代表 GMV 越高。四象限为示意，选择象限查看处理建议。",
-      items: [
-        ["潜力商品", "证据充分、GMV 大但 AI 很少提到。优先补齐缺席场景，争取更高的投入回报。"],
-        ["优势领跑", "证据充分，可见性领先。跟踪竞品变化，守住现有推荐位。"],
-        ["重点改善", "证据薄弱、可见性低。先补核心参数与有实证的买家评论。"],
-        ["高声量偏差", "AI 提到了商品，但描述和实物有出入。优先纠偏，降低退货和差评风险。"]
-      ] },
-    { layout: "shot", title: "在诊断总览里批量复测", photo: "overview",
-      intro: "核对总条目、Gap 总数、高严重度 Gap（> 0.8）、待执行方案与数据新鲜度。筛选过期条目后，可批量自动重跑。" },
-    { layout: "tabs", title: "把 AI 表现放回生意大盘里看，避免给快断货的商品空烧曝光。", items: [
-      ["销量", "同时看销量、销售额、订单、退货与取消率，追查履约风险、结算异常和销量高风险波动。", "sales"],
-      ["库存", "覆盖 AFN（FBA）与 MFN。按动销速度和可售天数列出「暂停投放」「增加投放」建议。日销 3.6 件、只够卖 1 天时，先暂停投放。", "stock"],
-      ["广告", "拆开 SP、SB、SD 花费构成，核对 ACOS、ROAS 和高回报活动榜。", "ads"],
-      ["AI 可见性", "在经营洞察打开完整 AI 可见性报告，检查哪些提问只出现竞品。", "visibility", "visibility-report"],
-      ["AI 诊断", "打开卖家转化报告，用 GMV 上限排出本周行动清单。", "conversion", "conversion-report"]
-    ] },
-    { layout: "shot", id: "assistant", title: "常驻左侧的 AI 助手「小透」，读得懂你全店的真实数据。", photo: "assistant",
-      intro: "小透结合当前页面、广告、销量、库存、评论和诊断缺口回答追问。独立页支持中英切换，覆盖广告投放、关键词与搜索词、AI 渠道与反馈、AI 就绪度审计、诊断缺口与修复、诊断知识库。" },
-    { layout: "definitions", title: "店铺授权与数据边界", items: [
-      ["如何开始", tier], ["谁来修改", access + "商品与广告由你自行操作。"],
-      ["覆盖站点", "美国、加拿大、德国、英国。多品牌团队可从单品或新品小范围试点。"]
-    ], actions: [["了解探测引擎", "products/probe"], ["查看沙盒推演", "products/test-drive"]] },
-    { layout: "closing", title: "从一个 ASIN 开始诊断。", intro: "先看单品表现，接入店铺后再排全店修复顺序。" }
-  ],
+  ...Object.fromEntries(sandboxCases.map((item, i) => [item.route, sandboxStory(item, i)])),
   "products/probe": [
-    { layout: "comparison", title: "为什么不能只用自己的账号问 Alexa？", columns: ["个人账号或纯 Prompt 工具", "AlensX 洁净探针池"], items: [
+    { layout: "comparison", id: "method", title: "为什么不能只用自己的账号问 Alexa？", columns: ["个人账号或纯 Prompt 工具", "AlensX 洁净探针池"], items: [
       ["个人偏好", "浏览与购买历史影响推荐。", "持续补充全新亚马逊真实账号、定期淘汰旧号，每轮从零历史上下文开始。"],
       ["回答来源", "纯 Prompt 模拟没有实时询问亚马逊购物助手。", "按相同条件与 Alexa 实际交互，保留原始问答。"],
       ["复现结果", "少量提问的偶然性大。", "多轮采样得到分布与置信区间，可复算、可横向比较竞品。"]
@@ -105,35 +89,18 @@ export const editorial = {
       ["设立对照", "同时布设实验问题与安慰剂对照问题，减少提示词造成的偏差。"],
       ["重复采样", "以指数为例，估计区间可能为 [99, 101]。保留区间，随着复测逐步缩小不确定性。"]
     ] },
-    { layout: "shot", title: "在任务控制台分别追踪曝光与转化", photo: "probe",
-      intro: "曝光探测（Impression）查有没有被提到、哪些场景缺席。转化探测（Conversion）查同台位次与胜率。手动新建关键词或竞品任务可实时看进度，自动定期复测沿用同一套问题集。" },
+    { layout: "definitions", title: "在任务控制台分别追踪曝光与转化", items: [
+      ["曝光探测", "Impression 记录哪些回答提到了商品，哪些场景缺席。"],
+      ["转化探测", "Conversion 记录商品与竞品同台时的位次与胜率。"],
+      ["即时探测", "手动新建关键词或竞品任务，实时查看进度。"],
+      ["定期复测", "锁定同一套问题集，自动核对改动前后的差异。"]
+    ] },
     { layout: "comparison", title: "单品快测与双授权深度实测", columns: ["「无中生有」零授权快测", "SP-API + Ads API 深度探测"], items: [
       ["准入门槛", "无需授权店铺，输入一个 ASIN。", "亚马逊官方 OAuth 只读双授权，不写入卖家后台。"],
       ["提问依据", "公开商品页与品类通用买家问法。", "结合真实流量入口、转化路径与客群画像定制提问。"],
       ["精度与用途", "查看前 30% 的核心基础发现，精度低于授权版，适合初次摸底或快查竞品。", "归因到具体字段，联动 GMV 行动榜、全店四象限和五层修复闭环。"]
-    ] }, closure
-  ],
-  "products/plugin": [
-    { layout: "tabs", title: "在商品页左侧完成四项操作", items: [
-      ["实时 5 问", "AlensX for probing 一键用该品类 5 条典型买家问法实测 Alexa。也可以自由输入，查看实时回答。", "question"],
-      ["标记竞品", "打开任意竞品 ASIN，选择「作为竞品分析」，一键加入工作台竞品对比池。", "rival"],
-      ["Customer Say", "读取亚马逊 Customer Say 与评论，按星级统计正负面倾向，提取最有内容的好评与差评。", "customer"],
-      ["小透与本地 OCR", "和工作台小透共享会话。Ctrl+V 粘贴截图后，插件在浏览器本地识别文字，只发文字，不上传原图。", "ocr"]
     ] },
-    { layout: "steps", title: "在 Chrome 加载浏览器插件", intro: "插件暂未上架 Chrome 应用商店，通过安装包加载。", items: [
-      ["获取安装包", "在工作台「插件」入口下载，或联系我们获取。解压到固定文件夹，保留该文件夹。"],
-      ["加载扩展", "打开 chrome://extensions，开启「开发者模式」，点「加载已解压的扩展程序」，选中解压后的文件夹。"],
-      ["登录并刷新", "用工作台账号登录。回到任意亚马逊商品页刷新一次，左侧面板自动出现。"]
-    ] },
-    { layout: "closing", title: "打开竞品页，实测 Alexa 怎么回答。", actions: [["获取插件", LOGIN_URL], ["联系我们", "contact"]] }
-  ],
-  "products/llm-plugin": [
-    { layout: "notes", title: "边写 Listing，边核对买家提问。", items: [
-      ["查场景", "在 AI Agent 里问「这件商品在小户型场景下被提到了吗」，对照提及比例与缺席场景。"],
-      ["查原话", "写标题时核对助手原句，找出顾客真正关心的尺寸或安装条件。"],
-      ["查证据", "改五点时调出报告与买家评论，逐项确认卖点。"]
-    ] },
-    { layout: "closing", title: "ChatGPT 插件即将上架。", intro: "当前可以在工作台查看报告与探测记录。", actions: [["了解工作台", "products/workspace"]] }
+    { ...reportClosing, title: "用一个 ASIN 开始探测。", intro: "从工作台查看原始回答与探测记录。" }
   ],
   "products/visibility-report": [
     { layout: "metrics", title: "107 个 ASIN 里，哪些真正被看见？", intro: "2026 年 11 月 24 日美国站脱敏样本。107 个在册 ASIN 中有 65 个投放，单次快照中有 12 个被提及，53 个缺席。", items: [["18.5%", "单次提及率 · 12/65"], ["2.0%", "竞争声量 · 18/909"], ["20.0%", "7 天曝光率 · 13/65"], ["30.8%", "14 天曝光率 · 20/65"]] },
@@ -145,11 +112,16 @@ export const editorial = {
     { layout: "shot", title: "按细分类目与象限对照头号竞品", photo: "top-asins", intro: "从曝光 TOP ASIN 缩略图进入商品。示例中，配饰类自有商品最高曝光 9 次，头号对手也是 9 次，差距为 0。基准不足 10 次，置信度较低。再按象限筛选，找出证据充分却没被提到的潜力商品。" },
     { layout: "quote", title: "没有 Alexa 线索，从五星好评提取已证实卖点", intro: "15 个缺少 Alexa 线索的 ASIN 仍有买家证据。毕业绳买家明确提到实物颜色与图片一致，可据此核对图片与色号。耐久性有相反反馈时，保留待核实状态。",
       text: "The purple color matched the picture very well", by: "毕业绳 · 五星评论原文节选" },
-    { ...closure, intro: "提及、缺席与评论证据同步进入五层修复闭环。继续看同台竞争结果，或回到探测引擎验证改动。", actions: [["卖家转化报告", "products/conversion-report"], ["探测引擎", "products/probe"], workshop] }
+    { ...reportClosing, title: "使用 AlensX 提升 AI 可见性" }
   ],
   "products/conversion-report": [
     { layout: "ranking", title: "按 GMV 上限排列行动优先级", intro: "107 个 ASIN 的脱敏报告，节选四类动作。上限为涉及商品的历史 GMV，多个动作可能覆盖同一商品，金额不可相加，也不代表预计增收。",
-      items: [["可见性 · 结构覆盖", 94465, 47], ["理解度 · 语义补齐", 66225, 33], ["竞争优势 · 头部对决", 49490, 34], ["竞争门槛 · 评价补足", 37616, 35]] },
+      items: [
+        ["可见性 · 结构覆盖", 94465, 47, "补齐缺失的商品属性和使用场景。"],
+        ["理解度 · 语义补齐", 66225, 33, "用买家的问法说明参数与使用条件。"],
+        ["竞争优势 · 头部对决", 49490, 34, "对照排名靠前的竞品，核实落后原因。"],
+        ["竞争门槛 · 评价补足", 37616, 35, "检查关键卖点有没有买家评价支持。"]
+      ] },
     { layout: "definitions", title: "与直接竞品同台比较，落后的原因归谁处理？", intro: "Head-to-Head 对照把责任分到四处。", items: [
       ["详情页", "事实已经核实，由运营改标题、五点、图片和 A+。"], ["交易条件", "比较价格、评分与库存，核查交易条件。"],
       ["产品本身", "核对规格和材质，交给产品团队评估改款。"], ["实物核查", "追查包装清单或实测记录，确认具备再写。"]
@@ -164,7 +136,7 @@ export const editorial = {
       ["相似未触达", "与同类规格相近却没进回答的商品，检查场景和属性覆盖。"],
       ["竞品定向", "联查 SP-API 与 Ads API，优先筛出高净营收、高 ACOS、覆盖度低且持续投放的 ASIN，先修文案再加预算。"]
     ] },
-    { ...closure, intro: "AI 可见性报告检查能否进推荐名单，卖家转化报告追踪入选后能否胜出。两份结果同步进入五层修复闭环。", actions: [["AI 可见性报告", "products/visibility-report"], workshop] }
+    { ...reportClosing, title: "使用 AlensX 分析卖家转化" }
   ],
   "products/test-drive": [
     { layout: "notes", title: "新老商品各跑一轮，决策前先核对两套数据。", items: [
@@ -179,9 +151,9 @@ export const editorial = {
       ["ASIN 级 GMV 趋势情景与固定问题集复测", "代改后台或超出样本范围的确定性结论"]
     ] },
     { layout: "notes", title: "哪些团队适合做品类推演？", items: [
-      ["头部大卖共创", "换季前按业务体量定制品类验证。"], ["精品新品立项", "备货前测试配置与首发价。"], ["多品牌横向对标", "用同一口径比较货架与 AI 渠道。"]
+      ["品牌共创", "换季前验证主力品类的需求变化。"], ["精品新品立项", "备货前测试配置与首发价。"], ["多品牌横向对标", "用同一口径比较货架与 AI 渠道。"]
     ] },
-    { layout: "closing", title: "预约一次品类沙盒演示。", intro: "当前可预约共创，工作台集成后可直接发起推演。", actions: [sandboxBooking, ["集成后" + workshop[0], workshop[1]]] }
+    { layout: "closing", title: "预约一次品类沙盒演示。", intro: "当前可预约共创，工作台集成后可直接发起推演。", actions: [sandboxBooking, ["查看套餐", "pricing"]] }
   ],
   resources: [
     {
@@ -928,11 +900,6 @@ export const editorial = {
       note: "以上为月付原价，含税。年付按十个月计费。"
     },
     {
-      layout: "reading", title: "头部品牌 / 年销 $10M+ 大卖专属通道", id: "enterprise",
-      paragraphs: ["按业务体量、站点与品类定制方案，支持专属洁净探针池。可以从单品类或新品试点开始，再决定覆盖哪些 SKU。"],
-      actions: [["预约大卖方案", CONTACT_FORM_URL], ["了解品类沙盒", "products/test-drive"]]
-    },
-    {
       layout: "pricingTable",
       title: "功能对比",
       id: "compare",
@@ -995,7 +962,7 @@ export const editorial = {
         ["年付有优惠吗", "有。年付按十个月计费，具体方案联系我们。"]
       ],
       actions: [
-        ["咨询年付与大客户方案", CONTACT_FORM_URL]
+        ["咨询年付方案", CONTACT_FORM_URL]
       ]
     },
     {

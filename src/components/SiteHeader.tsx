@@ -53,7 +53,7 @@ export default function SiteHeader() {
                       })}</div>
                     </div>
                   )}</div>
-                  <SiteLink className="menu-more" href={hrefFor(menu.page)}>{menu.page === "products" ? "查看全部产品概览" : "进入资源中心"} <span>→</span></SiteLink>
+                  {menu.page === "resources" && <SiteLink className="menu-more" href="/resources">进入资源中心 <span>→</span></SiteLink>}
                 </div>
               </div>;
             })}

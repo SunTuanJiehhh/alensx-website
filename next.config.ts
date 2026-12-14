@@ -16,7 +16,8 @@ const nextConfig: NextConfig = {
           return [
             { source: "/index.html", destination: "/", permanent: true },
             { source: "/platform/index.html", destination: "/platform", permanent: true },
-            { source: "/resources/method", destination: "/products#method", permanent: true },
+            { source: "/products", destination: "/products/workspace", permanent: true },
+            { source: "/resources/method", destination: "/products/probe#method", permanent: true },
             { source: "/products/sandbox", destination: "/products/test-drive", permanent: true },
             { source: "/products/mcp", destination: "/products/llm-plugin", permanent: true },
           ];

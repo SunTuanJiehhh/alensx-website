@@ -8,7 +8,7 @@ export default function ProductEntries() {
       <div className="wrap">
         <div className="head">
           <h2 id="value-title">四个入口，<span className="title-phrase">一套智能内核。</span></h2>
-          <p className="lead">工作台承载完整的经营洞察、探测、报告、沙盒与五层闭环。AI 助手小透、浏览器插件与大模型插件，让你在写文案、看竞品、复盘数据时直接调用同一套数据。</p>
+          <p className="lead">工作台汇集经营洞察、探测、报告与五层修复闭环。AI 助手小透、浏览器插件与大模型插件，让你在写文案、看竞品、复盘数据时直接调用同一套数据。</p>
         </div>
         <div className="matrix matrix-4">
           {entries.map(([name, route, description]) =>

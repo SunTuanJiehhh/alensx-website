@@ -1,13 +1,13 @@
+import { Fragment } from "react";
 import Image from "next/image";
-import { NAVIGATION, hrefFor } from "@/content/site";
+import { CONTACT_FORM_URL, NAVIGATION, hrefFor } from "@/content/site";
 import { editorial } from "@/content/editorial";
 import SiteLink from "@/components/SiteLink";
 import { Action, Arrow, ClosingPanel, Definitions, Metrics, PageHero, Paragraphs, ReportField, SectionHead } from "./PageElements";
 import CaseFilter from "./CaseFilter";
 import SandboxMiniCaseOverview from "./SandboxMiniCaseOverview";
 import TrialForm from "../TrialForm";
-import { ProductTabs, Quadrants } from "./ProductControls";
-import { CONTACT_FORM_URL } from "@/content/site";
+import { ProductShowcase, ReportLinks } from "./ProductShowcase";
 import PricingComparison from "./PricingComparison";
 
 function EntryLink({ item }) {
@@ -93,18 +93,17 @@ function ContentBlock({ section: s }) {
       return <figure className="ed-quote"><blockquote>{s.text}</blockquote><figcaption>{s.by}</figcaption></figure>;
     case "sandbox":
       return <SandboxMiniCaseOverview />;
-    case "tabs":
-      return <ProductTabs items={s.items} />;
-    case "quadrants":
-      return <Quadrants items={s.items} />;
+    case "caseChart":
+      return <><figure className="ranking">{s.items.map(([label, value]) =>
+        <div key={label} className="chart-row"><span>{label}</span>
+          <i><b style={{ width: value / (s.maximum || Math.max(...s.items.map(row => row[1]))) * 100 + "%" }} /></i>
+          <strong>{value.toLocaleString("en-US")}</strong>
+        </div>)}</figure><p className="ed-footnote">{s.note}</p></>;
     case "shot":
-      return <><figure className="product-image"><Image unoptimized src={"/assets/" + s.photo + ".webp"} alt={s.title + "（脱敏实机）"} width={1750} height={550} /></figure>
-        {s.steps && <ol className="repair-steps">{s.steps.map(step => <li key={step}>{step}</li>)}</ol>}</>;
+      return <figure className="product-image"><Image unoptimized src={"/assets/" + s.photo + ".webp"} alt={s.title + "（脱敏实机）"} width={1660} height={328} /></figure>;
     case "ranking":
-      return <div className="ranking">{s.items.map(([label, amount, count]) =>
-        <div key={label} className="chart-row"><span>{label} <small>{count} ASIN</small></span>
-          <i><b style={{ width: amount / s.items[0][1] * 100 + "%" }} /></i>
-          <strong>${amount.toLocaleString("en-US")}</strong></div>)}</div>;
+      return <Definitions items={s.items.map(([label, amount, count, next]) =>
+        [label, `${amount.toLocaleString("en-US")} · ${count} 个 ASIN。${next}`])} />;
     case "listing": {
       const L = s.listing;
       return <>
@@ -182,7 +181,7 @@ function ContentBlock({ section: s }) {
 }
 
 function EditorialSection({ section }) {
-  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} actions={section.actions} note={section.note} />;
+  if (section.layout === "closing") return <ClosingPanel title={section.title} intro={section.intro} actions={section.actions} note={section.note} links={section.links} />;
   const heading = section.title && section.layout !== "lab" && <SectionHead title={section.title} description={section.intro} />;
   const actions = section.actions && <div className="ax-buttons">{section.actions.map((action, i) =>
     <Action key={action[0]} action={action} primary={i === 0} />)}</div>;
@@ -195,11 +194,11 @@ function EditorialSection({ section }) {
 }
 
 export default function EditorialPage({ page, path }) {
-  const primary = ["products", "resources", "about", "pricing"].includes(path);
+  const primary = ["resources", "about", "pricing"].includes(path);
   const category = path.startsWith("products/") ? "ed-product" : primary ? "ed-primary" : "ed-reader";
   const sandbox = path === "products/test-drive";
   const probe = path === "products/probe";
-  const inside = sandbox || probe || path.endsWith("-report");
+  const report = path.endsWith("-report");
   const faq = editorial[path].find(section => section.layout === "faq");
   return <article className={"ed-page " + category} data-route={path}>
     {faq && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -208,13 +207,12 @@ export default function EditorialPage({ page, path }) {
       }))
     }).replaceAll("<", "\\u003c") }} />}
     <PageHero page={page} hang={!primary && category !== "ed-product"} />
-    {inside && <div className="wrap membership">
-      {probe && <p>驱动 AlensX 工作台、浏览器插件与免授权单品快测的底层实测引擎</p>}
-      <SiteLink href="/products/workspace">{sandbox && "集成后"}在 AlensX 工作台内直接发起与使用 →</SiteLink>
-      {probe && <div className="quick-probe"><TrialForm samples /></div>}
-      {sandbox && <div className="ax-buttons"><Action action={["预约品类沙盒", CONTACT_FORM_URL]} primary />
-        <a className="button secondary compact" href="#sandbox-cases">看 6 个实战迷你案例 ↓</a></div>}
-    </div>}
-    {editorial[path].map((section, i) => <EditorialSection key={section.id || i} section={section} />)}
+    {category === "ed-product" && <ProductShowcase path={path} sections={editorial[path]} />}
+    {probe && <div className="quick-probe wrap"><TrialForm /></div>}
+    {sandbox && <div className="wrap ax-buttons sandbox-actions"><Action action={["预约品类沙盒", CONTACT_FORM_URL]} primary />
+      <a className="button secondary compact" href="#sandbox-cases">看 6 个实战迷你案例 ↓</a></div>}
+    {editorial[path].map((section, i) => section.layout === "closing" && report
+      ? <Fragment key="closing"><ReportLinks path={path} /><EditorialSection section={section} /></Fragment>
+      : <EditorialSection key={section.id || i} section={section} />)}
   </article>;
 }

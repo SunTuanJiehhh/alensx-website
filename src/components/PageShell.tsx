@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { pageFor } from "@/content/site";
 import EditorialPage from "./platform/EditorialPage";
-import SandboxMiniCaseDetail from "./platform/SandboxMiniCaseDetail";
+import { WorkspacePage, PluginPage, McpPage } from "./platform/ProductPages";
 import LegalPage from "./platform/LegalPage";
 import LegacyLink from "./LegacyLink";
 
@@ -13,7 +13,9 @@ export default function PageShell({ slug }: { slug: string }) {
     return <LegacyLink href={href} label={page.label} />;
   }
   return <main id="platform-main" tabIndex={-1}>
-    {page.kind === "sandboxCase" ? <SandboxMiniCaseDetail path={slug} />
+    {page.kind === "workspace" ? <WorkspacePage page={page} />
+      : page.kind === "plugin" ? <PluginPage page={page} />
+      : page.kind === "mcp" ? <McpPage page={page} />
       : page.kind === "legal" ? <LegalPage path={slug} title={page.title} />
       : <EditorialPage page={page} path={slug} />}
   </main>;

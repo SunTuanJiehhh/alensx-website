@@ -14,7 +14,7 @@ export default function SiteFooter() {
           <div key={menu.page} className="foot-branch"><div className="foot-groups" id={"foot-" + menu.page}>
             {menu.groups?.map(group =>
               <section key={group.title} className="foot-group">
-                <h2 className="foot-subhead"><span className="foot-prefix"><SiteLink href={hrefFor(menu.page)} data-page={menu.page}>{menu.label}</SiteLink> · </span>{group.title}</h2>
+                <h2 className="foot-subhead"><span className="foot-prefix">{menu.page === "products" ? menu.label : <SiteLink href={hrefFor(menu.page)} data-page={menu.page}>{menu.label}</SiteLink>} · </span>{group.title}</h2>
                 <ul className="foot-links">{group.pages.map(page =>
                   <li key={page}><SiteLink href={hrefFor(page)} data-page={page}>{entryFor(page).label}</SiteLink></li>)}</ul>
               </section>)}

@@ -77,49 +77,30 @@
   max-inline-size: 100%;
 }
 
-#platform-main :is(.ws-report, .ed-field, .mcp-field) {
-  aspect-ratio: auto;
-  min-block-size: calc((100vw - 2 * var(--gutter)) * 9 / 16);
-  grid-template-rows: auto;
-  padding-block: 12px;
-}
+
 
 #platform-main .ws-assistant li > div {
   grid-template-columns: fit-content(40%) minmax(0, 1fr);
 }
 
-#home-main .rp,
-#platform-main .ws-sheet {
-  container: mobile-report / inline-size;
-}
-
-@container mobile-report (max-width: 19rem) {
-  #home-main .rp-metrics,
-  #platform-main .ws-metrics {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
-  }
-
-  #home-main .rp-metrics {
-    row-gap: .75rem;
-  }
-
-  #platform-main .ws-metrics > div {
-    border-inline-start: 0;
-  }
-}
-@media (max-width: 580px) {
-  :is(#home-main .trial, #platform-main .quick-probe) .agent-field input::placeholder { opacity: 0; }
-  .agent-field input:placeholder-shown:not(:focus) + .short-prompt {
-    display: block; pointer-events: none; position: absolute; top: 50%; transform: translateY(-50%);
-    font-size: min(4vw, 15px); white-space: nowrap; color: var(--query-ink);
-  }
-}
+#platform-main .ws-report .ws-metrics dd, #home-main .ws-report .ws-metrics dd { font-size: 4.5cqw; }
+:is(#home-main, #platform-main) .ws-report .ws-metrics dt,
+:is(#home-main, #platform-main) .ws-report .ws-scenes :is(th, td),
+:is(#home-main, #platform-main) .ws-report .ws-finding,
+:is(#home-main, #platform-main) .ws-report .ws-sheet-head,
+:is(#home-main, #platform-main) .ws-report .ws-sheet-head code { font-size: min(3.05cqw,12px); line-height: 1.25; }
+:is(#home-main, #platform-main) .ws-report .ws-sheet { width: 94%; }
+:is(#home-main, #platform-main) .ws-report .ws-scenes { padding: 1.4cqw 2cqw; }
 #home-main .hero-copy h1 { font-size: clamp(30px, 9.5vw, 44px); }
-#home-main .trial-samples p, #platform-main .trial-samples p { font-size: 12px; line-height: 1.55; }
-#home-main .trial-samples p + p { font-size: 11px; }
 #platform-main .ed-page.ed-product h1 { font-size: clamp(24px, 6.8vw, 36px); line-height: 1.35; }
 #platform-main .ed-product .ed-comparison-section .ed-shift { min-width: 0; table-layout: fixed; }
 #platform-main .ed-product .ed-comparison-section :is(th, td) { font-size: 13px; padding: 12px 6px; overflow-wrap: anywhere; }
 #platform-main .ed-product .ed-comparison-section th { width: auto; }
 #platform-main .ed-product .ed-comparison-section th:first-child:empty { width: 22%; }
 #platform-main .case-tabs button { font-size: 12px; padding: 8px; }
+#platform-main .mcp-panel :is(dt, dd) { font-size: clamp(11px, 3.6cqw, 14px); line-height: 1.38; }
+#platform-main .ws-matrix-plot { width: 100%; min-width: 0; min-height: 260px; }
+#platform-main .ws-matrix-plot .ws-dot { max-width: 3.4vw; max-height: 3.4vw; }
+#platform-main [data-route="resources/aeo"] .ed-shift { min-width: 0; table-layout: fixed; }
+#platform-main [data-route="resources/aeo"] .ed-shift :is(td,th) { width: auto; padding: 14px 8px; }
+#platform-main .ws-report .ws-scenes table td:last-child { width: 5.3em; }

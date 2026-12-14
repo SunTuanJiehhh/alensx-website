@@ -1,3 +1,4 @@
+import { ReportField } from "@/components/platform/PageElements";
 import SiteLink from "@/components/SiteLink";
 import TrialForm from "@/components/TrialForm";
 import { createElement, type ReactNode } from "react";
@@ -89,12 +90,7 @@ export default function ShoppingJourney() {
                 <SiteLink className="link-arrow" href="/resources/aeo">什么是 AEO<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></SiteLink>
               </div>
-              <SiteLink className="market-report" href="/resources/cases/cooker">
-                <h3>厨房电器 · 444 条真实回答</h3>
-                {([["只有竞品", 303], ["没有出现商品", 97], ["提及卖家", 44]] as const).map(([label, count]) =>
-                  <div key={label}>{label}<b>{count}</b><i style={{width: count / 444 * 100 + "%"}} /></div>)}
-                <span>查看 2026 年 11 月实测案例 ↗</span>
-              </SiteLink>
+              <ReportField title="AI 可见性报告" />
             </div>
           </div>
         </section>

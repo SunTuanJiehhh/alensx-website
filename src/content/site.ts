@@ -44,25 +44,110 @@ export const MENU_ENTRIES: Record<string, MenuEntry> = {
 };
 
 export const PAGES = {
-  'products': {
-    kind: 'editorial', label: '产品概览',
-    title: '一套洁净探针底座，覆盖 AEO 测量、诊断、修复与品类推演。',
-    intro: '从单个 ASIN 的免授权快测，到整店 200+ 商品的日常修复闭环，再到新品上市与老品调价的品类沙盒。'
-  },
+  'products': { label: '工作台', redirect: 'products/workspace', section: '' },
   'products/workspace': {
-    kind: 'editorial', label: '工作台', eyebrow: '工作台',
-    title: '全店 AI 可见性、经营底盘与修复动作，收进同一个工作台。',
-    intro: '把销量、库存、广告数据与 Alexa 探测结果放进同一张视图。内置探测引擎、两份决策报告与沙盒推演，找出最值得先修的商品，按五层闭环推进改动并留下复测记录。'
+    kind: 'workspace', label: '工作台', eyebrow: '工作台',
+    title: '全店 AI 可见性与经营数据，收进同一个工作台。',
+    intro: '把销量、库存、广告数据与 Alexa 探测结果放进同一张视图。找出最值得先修的商品，按五层闭环推进改动并留下复测记录。',
+    preview: {
+      image: 'workspace-preview.webp',
+      alt: 'AlensX 工作台，左侧为 AI 助手小透，右侧为修复闭环和竞品评估。',
+      caption: '工作台 · 五层修复闭环与竞品评估'
+    },
+    insight: {
+      title: '经营底数和 AI 结果，在同一个入口里。',
+      intro: '接入店铺后，从销量、库存与广告三个维度核对经营风险。两份 AI 报告也在这里直接打开。',
+      tabs: [
+        ['销量', '核对销量、销售额、订单、退货和取消率，追查履约风险、结算异常与销量波动。'],
+        ['库存', '覆盖 AFN（FBA）与 MFN。按可售天数给出暂停或增加投放建议。日销 3.6 件、只剩 1 天库存时，建议暂停投放。'],
+        ['广告', '对照 SP、SB、SD 花费构成、ACOS、ROAS 和高回报活动榜。'],
+        ['AI 可见性', '看 T1/T2/T3 声量份额、缺席场景与五星评论实证。', 'visibility-report'],
+        ['AI 诊断', '按可撬动的 GMV 上限排列行动清单，逐项查竞品对比证据。', 'conversion-report']
+      ],
+      note: '新品定规格或老品调价时，还可以预约品类沙盒，推演货架需求与 AI 推荐表现。'
+    },
+    diagnosis: {
+      title: '商品诊断：全店商品，落在同一张矩阵上。',
+      intro: '横轴是 AI 可见性，纵轴是声明准确性与证据强度，气泡大小代表 GMV。按象限找到优先修复的商品，再查具体缺口。随时切换到竞品评估，对照同类商品。',
+      quadrants: [
+        ['潜力商品', '曝光低，优先补场景', 'potential'],
+        ['优势领跑', '曝光领先，守住推荐位', 'lead'],
+        ['重点改善', '补参数和评论实证', 'improve'],
+        ['高声量偏差', '核对实物，纠正描述', 'noise']
+      ],
+      note: '象限示意。优先检查左上方 GMV 较大的商品，右下方则要核对实物，降低退货与差评风险。'
+    },
+    groupCards: [
+      { icon: 'layers', title: '诊断总览', description: '查看商品总条目、Gap 总数、高严重度 Gap（> 0.8）、待执行方案与数据新鲜度，支持批量自动重跑。' },
+      { icon: 'sort', title: '五层修复闭环', description: '从象限定位到 Gap 诊断，确认修复方案，按操作建议修改具体字段，最后进入执行验证。' },
+      { icon: 'history', title: '改动留痕', description: '把每次改动与真实探针的前后两轮结果放在一起，团队可以回看谁修改了哪个字段。' }
+    ],
+    probe: {
+      title: '探测引擎：把提问变成可重复的实验。',
+      intro: '用持续动态轮换的全新亚马逊账号池，按品类和场景安排多轮真实提问。改动前后沿用同一组问题，分别记录曝光和同台胜率。',
+      items: [
+        ['曝光探测', '查商品出现在哪些回答里，哪些场景只提到竞品。'],
+        ['转化探测', '同一问题重复提问，对照推荐位次与同台胜率。'],
+        ['自动与手动', '新品和竞品可以手动即时探测，改动上线后安排定期复测。'],
+        ['问题集锁定', '提前锁定实验问题与安慰剂对照问题，以置信区间表示回答波动。']
+      ]
+    },
+    assistant: {
+      title: '看完报表，问小透。',
+      intro: '小透常驻工作台左侧，结合当前页面、广告、销量、库存、评论和诊断缺口回答问题。独立页支持中英切换，覆盖广告投放、关键词与搜索词、AI 渠道与反馈、AI 就绪度审计、诊断缺口与修复、诊断知识库。',
+      features: [
+        ['追问原因', '给出那一组问题的原句、助手当时的回答，以及商品描述里缺失的部分。'],
+        ['对比竞品', '对同类里被提到最多的商品，按字段拆开对比。'],
+        ['整理动作', '把自己能改的地方按可撬动的 GMV 上限排序，输出带字段位置的清单。']
+      ],
+      dialogue: [
+        ['这个商品在「搬家 · 新居」的场景里为什么一次都没被提到？', '这一组共 8 个问题，助手推荐的都是带「可折叠」「免安装」字样的商品。你的标题与五点里没有出现这两个词，A+ 里也没有说明折叠后的尺寸。'],
+        ['同类里被提到最多的三个，标题里多写了什么？', '三个商品都在标题前 80 个字符内写了使用场景（小户型、租房、宿舍），并且把折叠尺寸写进了五点第一条。你的标题前 80 个字符全部是材质与容量。']
+      ],
+      note: '助手不替你决定改什么。它把依据摆出来，改不改仍然是你的判断。'
+    },
+    access: [
+      ['需要什么授权', '单品快测无需店铺授权。完整报告与深度诊断需接入亚马逊 SP-API 与 Ads API。'],
+      ['会改我的商品吗', '亚马逊官方 OAuth 只读授权，不写入卖家后台。商品和广告由你自行修改。'],
+      ['支持哪些站点', '美国、加拿大、德国、英国。可以先用单品或新品小范围试点。'],
+      ['数据怎么存', '租户数据逻辑隔离，授权数据仅用于生成本账号的分析。撤销授权即停止读取。']
+    ],
+    closing: { title: '注册后先跑一个商品。', intro: '不用先绑定店铺，看到单品结果后再决定是否接入整店。' }
   },
   'products/plugin': {
-    kind: 'editorial', label: '浏览器插件', eyebrow: '浏览器插件',
+    kind: 'plugin', label: '浏览器插件', eyebrow: '浏览器插件',
     title: '打开任意亚马逊商品页，左侧当场跑一轮 Alexa 实测。',
-    intro: '用五条买家问法查推荐，把当前商品加入竞品池，逐条核对评论。左侧面板里的小透能接着工作台的对话回答问题。'
+    intro: '用五条买家问法查推荐，把当前商品加入竞品池，逐条核对评论。左侧面板里的小透能接着工作台的对话回答问题。',
+    heading: '在商品页左侧，完成四项操作。',
+    featureIntro: '展开任意一项，查看对应的插件操作界面。',
+    features: [
+      ['实时 5 问', 'AlensX for probing 一键用该品类 5 条典型买家问法实测 Alexa，也可自由输入问题，查看实时回答。', 'question'],
+      ['标记竞品', '打开任意竞品 ASIN，选择「作为竞品分析」，一键加入工作台竞品对比池。', 'rival'],
+      ['Customer Say', '读取亚马逊 Customer Say 与评论，按星级统计正负面倾向，提取有实质内容的好评与差评。', 'customer'],
+      ['小透与本地 OCR', '和工作台小透共享会话。Ctrl+V 粘贴截图，插件在浏览器本地识别文字，只发送文字，不上传原图。', 'ocr']
+    ],
+    installation: {
+      title: '安装', intro: '插件暂未上架 Chrome 应用商店，通过安装包加载，三步完成。',
+      steps: [
+        ['获取安装包', '从工作台的「插件」入口下载，或联系我们获取。解压到固定文件夹，之后不要移动或删除。'],
+        ['加载扩展', '在 Chrome 地址栏打开 chrome://extensions，开启「开发者模式」，点「加载已解压的扩展程序」，选中解压后的文件夹。'],
+        ['登录并刷新', '用与工作台相同的账号登录。回到任意亚马逊商品页刷新一次，左侧面板自动出现。']
+      ]
+    },
+    closing: { title: '打开竞品页，实测 Alexa 怎么回答。' }
   },
   'products/llm-plugin': {
-    kind: 'editorial', label: '大模型插件', eyebrow: '大模型插件', status: '即将上架',
+    kind: 'mcp', label: '大模型插件', eyebrow: '大模型插件 · 即将上架',
     title: '在你常用的 AI Agent 里，直接调用 AlensX。',
-    intro: '首个平台为 ChatGPT。插件上架后，写标题、改五点时就能调出真实提问、提及比例与报告结论。'
+    intro: '首个平台为 ChatGPT。插件上架后，写标题、改五点时就能调出真实提问、提及比例与报告结论。',
+    facts: [
+      ['查询场景', '问小户型时，商品出现几次？'],
+      ['核对原话', 'Alexa 提到了哪些安装尺寸？'],
+      ['查看证据', '哪条五星好评支持这句卖点？']
+    ],
+    heading: '边写 Listing，边核对买家提问。',
+    rationale: '在常用的 AI Agent 里对照探测结果。写标题时核对真实提问，改五点时调出助手原话和买家评论，逐项确认卖点。',
+    closing: { title: 'ChatGPT 插件即将上架。', intro: '当前可以在工作台查看报告与探测记录。' }
   },
   'products/probe': {
     kind: 'editorial', label: '探测引擎', eyebrow: '探测引擎',
@@ -85,7 +170,7 @@ export const PAGES = {
     intro: '把同台比较中的落后点拆到详情页、交易条件、产品和实物核查。每一项都能回看 Alexa 的判断与买家原话。'
   },
   ...Object.fromEntries(sandboxCases.map(item => [item.route, {
-    kind: 'sandboxCase', label: item.title, title: item.title, intro: item.background
+    kind: 'editorial', label: item.title, title: item.title, intro: item.background
   }])),
   ...Object.fromEntries(LEGAL_LINKS.map(([title, url]) => [url.slice(1), {
     kind: 'legal', label: title, title, intro: 'AlensX ' + title
@@ -172,7 +257,7 @@ export const PAGES = {
     title: "预约沙盒演示，或联系产品团队。",
     intro: "产品问题、Test Drive 预约、渠道合作、媒体采访，用同一个入口。"
   },
-  'resources/method': { label: '研究方法', redirect: 'products', section: 'method' }
+  'resources/method': { label: '研究方法', redirect: 'products/probe', section: 'method' }
 };
 
 type Page = (typeof PAGES)[keyof typeof PAGES] | { kind: string; label: string; title: string; intro: string };
