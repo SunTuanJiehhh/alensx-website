@@ -1007,7 +1007,7 @@ export const editorial = {
       layout: "closing",
       title: "加入我们，共创科技未来。",
       actions: [
-        ["加入我们", "https://hkaift.com/cn/career-sc/"]
+        ["Coming Soon", null]
       ]
     }
   ],

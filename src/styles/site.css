@@ -145,6 +145,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .button.secondary { color: var(--muted); background: var(--secondary-button); }
 .button.compact { min-height: 42px; padding: 8px 19px; font-size: 16px; }
 .button:hover { opacity: .82; }
+.button.is-static { cursor: default; opacity: .55; }
+.button.is-static:hover { opacity: .55; }
 .brand { flex: none; display: inline-block; }
 .wordmark { display: block; width: 112px; aspect-ratio: 271 / 54; background: var(--wordmark) center / contain no-repeat; }
 .ui-logo { display: block; flex: none; width: 84px; aspect-ratio: 271 / 54; background: var(--wordmark) center / contain no-repeat; }
