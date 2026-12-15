@@ -1,4 +1,4 @@
-import { CONTACT_FORM_URL, LEGAL_LINKS, NAVIGATION, entryFor, hrefFor } from "@/content/site";
+import { LEGAL_LINKS, NAVIGATION, entryFor, hrefFor } from "@/content/site";
 import SiteLink from "./SiteLink";
 import TrialForm from "./TrialForm";
 
@@ -7,14 +7,14 @@ export default function SiteFooter() {
     <footer className="site-footer wrap" id="page-footer">
       <div className="foot-intro">
         <SiteLink className="brand" href="/" aria-label="AlensX 首页"><span className="wordmark" aria-hidden="true" /></SiteLink>
-        <div className="foot-query"><TrialForm /><div className="foot-query-result" role="status" aria-live="polite" /></div>
+        <div className="foot-query"><TrialForm /></div>
       </div>
       <nav className="footer-grid" aria-label="页脚导航">
         {NAVIGATION.filter(menu => menu.groups).map(menu =>
           <div key={menu.page} className="foot-branch"><div className="foot-groups" id={"foot-" + menu.page}>
             {menu.groups?.map(group =>
               <section key={group.title} className="foot-group">
-                <h2 className="foot-subhead"><span className="foot-prefix"><SiteLink href={hrefFor(menu.page)} data-page={menu.page}>{menu.label}</SiteLink> · </span>{group.title}</h2>
+                <h2 className="foot-subhead"><span className="foot-prefix">{menu.page === "products" ? menu.label : <SiteLink href={hrefFor(menu.page)} data-page={menu.page}>{menu.label}</SiteLink>} · </span>{group.title}</h2>
                 <ul className="foot-links">{group.pages.map(page =>
                   <li key={page}><SiteLink href={hrefFor(page)} data-page={page}>{entryFor(page).label}</SiteLink></li>)}</ul>
               </section>)}
@@ -23,7 +23,7 @@ export default function SiteFooter() {
         <div className="foot-direct"><h2 className="foot-subhead">关于 AlensX</h2>
           <ul className="foot-links">{NAVIGATION.filter(menu => !menu.groups).map(menu =>
             <li key={menu.page}><SiteLink data-page={menu.page} href={hrefFor(menu.page)}>{menu.label}</SiteLink></li>)}
-            <li><a href={CONTACT_FORM_URL} target="_blank" rel="noopener noreferrer">联系我们</a></li>
+            <li><SiteLink href="/contact">联系我们</SiteLink></li>
           </ul>
         </div>
       </nav>
@@ -32,7 +32,7 @@ export default function SiteFooter() {
           <p className="foot-copy">© 2026 Tolo Analytics Limited</p>
           <nav className="foot-terms" aria-label="法律条款">
             {LEGAL_LINKS.map(([label, url]) =>
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+              <SiteLink key={label} href={url}>{label}</SiteLink>)}
           </nav>
         </div>
         <details className="foot-locale">
@@ -44,7 +44,7 @@ export default function SiteFooter() {
             <i aria-hidden="true" />
           </summary>
           <ul>
-            <li><a href="/" aria-current="true">简体中文</a></li>
+            <li><SiteLink href="" aria-current="true">简体中文</SiteLink></li>
             <li><span>English<i className="foot-soon">即将上线</i></span></li>
           </ul>
         </details>

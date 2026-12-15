@@ -1,10 +1,12 @@
+import SiteLink from "@/components/SiteLink";
+
 export default function ResearchMethods() {
   return (
     <section className="home-section home-research" id="research" aria-labelledby="research-title">
       <div className="wrap">
         <div className="head">
-          <h2 id="research-title"><span className="title-phrase">数据、提问、算法，</span><span className="title-phrase">三层都可以核对。</span></h2>
-          <p className="lead">用足够的探针，按真实买家的问法反复提问；再用数学方法归因，提取影响推荐的相关因素，得到可以定量比较的结果。</p>
+          <h2 id="research-title">为什么必须用洁净探针测 Alexa。</h2>
+          <p className="lead">个人账号带着浏览与购买记忆，单次提问充满偶然性。AlensX 用持续动态轮换的全新亚马逊账号池和双盲对照实验，测出接近真实大盘的推荐分布。</p>
         </div>
         <svg className="research-symbols" width="0" height="0" aria-hidden="true" focusable="false">
           <symbol id="method-questions" viewBox="-4 -4 32 32">
@@ -26,32 +28,32 @@ export default function ResearchMethods() {
               <svg className="method-icon"><use href="#method-data"/></svg>
               <span>1</span>
             </div>
-            <h3>底层数据</h3>
-            <p>5 亿条评论、3,000 万件商品，覆盖美国、加拿大、德国、英国四个站点，时间跨度 20 年。只读，不改你的商品和广告。</p>
+            <h3>动态轮换的全新亚马逊账号池</h3>
+            <p>全新亚马逊真实账号与 Alexa 互动，旧账号定期淘汰，持续补充新账号。每轮从零历史上下文开始，排除个人浏览记录造成的推荐偏移。</p>
           </article>
           <article className="research-card">
             <div className="research-mark" aria-hidden="true">
               <svg className="method-icon"><use href="#method-questions"/></svg>
               <span>2</span>
             </div>
-            <h3>提问集是设计出来的</h3>
-            <p>按品类、人群与购买场景分层生成提问，显性条件和隐含偏好都覆盖。提问集在开跑前锁定，改动前后用同一套复测。</p>
+            <h3>类双盲对照提问集</h3>
+            <p>按品类、人群与购买意图锁定问题集，同时布设实验问题和安慰剂对照问题。分别记录被提到的次数（曝光）与同台胜出的次数（转化）。</p>
           </article>
           <article className="research-card">
             <div className="research-mark" aria-hidden="true">
               <svg className="method-icon"><use href="#method-repeat"/></svg>
               <span>3</span>
             </div>
-            <h3>怎么问</h3>
-            <p>同一问题多轮重复提问，记录有没有被提到、排在第几、助手原句怎么描述。重复次数够多，随机波动才能被估出来。</p>
+            <h3>用区间估计推荐表现</h3>
+            <p>AI 回答有波动。用置信区间表示测量的不确定性，例如某项指数估计在 [99, 101] 之间，随着复测积累样本，区间逐步收紧。</p>
           </article>
           <article className="research-card">
             <div className="research-mark" aria-hidden="true">
               <svg className="method-icon"><use href="#method-compare"/></svg>
               <span>4</span>
             </div>
-            <h3>怎么算</h3>
-            <p>样本不够时给区间，不给单点。先控制品类、价格带和季节，再用差分对比，判断某个改动到底带来了什么。</p>
+            <h3>5 亿条评论与 20 年商品数据</h3>
+            <p>覆盖美、加、德、英四个站点、3,000 万件商品与 5 亿条以上历史评论。归因时控制品类、价格带与季节影响，分辨差距来自哪里。</p>
           </article>
         </div>
         <div className="research-controls" hidden>
@@ -62,6 +64,7 @@ export default function ResearchMethods() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
           </button>
         </div>
+        <SiteLink className="link-arrow" href="/products/probe">深入了解 AlensX 探测引擎 →</SiteLink>
       </div>
     </section>
   );

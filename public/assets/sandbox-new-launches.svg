@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" width="520" height="400" role="img" aria-label="小容量新品增长趋势">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="14%" r="78%">
+      <stop offset="0" stop-color="#c9f6ff" stop-opacity=".85"/>
+      <stop offset=".28" stop-color="#4bd6ff" stop-opacity=".55"/>
+      <stop offset=".58" stop-color="#13acff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0a1a2c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a86ff" stop-opacity=".0"/>
+      <stop offset=".35" stop-color="#13acff" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#c9f6ff" stop-opacity=".92"/>
+      <stop offset=".7" stop-color="#13acff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#3a86ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#dbe9f6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8fb6d6" stop-opacity=".45"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="4" fill="#ffffff" opacity=".045"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="line-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+    <g id="pan">
+      <path d="M-81-9v43c0 31 162 31 162 0V-9"/>
+      <ellipse cy="-9" rx="81" ry="19"/>
+      <path d="M-79-14q4-40 79-40t79 40M-38-44q-26 7-29 21M-80 27c9 27 151 27 160 0" opacity=".65"/>
+      <rect x="-19" y="-63" width="38" height="11" rx="5.5"/>
+      <path d="M-82-1h-10q-18 10-2 21h12M82-1h10q18 10 2 21H82M-56 52v8q56 10 112 0v-8"/>
+      <circle cy="22" r="10"/><path d="M0 17v6M-25 21h1M24 21h1"/>
+      <ellipse cy="74" rx="72" ry="10" opacity=".36"/>
+    </g>
+  </defs>
+
+  <rect width="520" height="400" fill="#07080a"/>
+  <rect width="520" height="400" fill="url(#glow)"/>
+  <g filter="url(#soft)" opacity=".9">
+    <rect x="-140" y="150" width="820" height="70" fill="url(#band)" transform="rotate(-24 260 190)"/>
+    <rect x="-140" y="230" width="820" height="26" fill="url(#band)" opacity=".55" transform="rotate(-24 260 250)"/>
+  </g>
+  <rect width="520" height="400" fill="url(#scan)"/>
+  <rect y="300" width="520" height="100" fill="url(#fade)"/>
+
+  <g fill="none" stroke="#e3f4ff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" filter="url(#line-glow)">
+    <g transform="translate(214 224) scale(1.02)"><use href="#pan"/></g>
+    <path d="m111 170 80-66 69 28 128-47m-39-11 39 11-15 38" stroke-width="3"/>
+    <circle cx="191" cy="104" r="6" fill="#101d31"/><circle cx="260" cy="132" r="6" fill="#101d31"/>
+    <path d="M316 275h89M329 258v-42h15v42m10 0v-72h15v72m10 0V143h15v115" opacity=".8"/>
+    <path d="M216 96v-22m-11 11h22M134 112V94m-9 9h18M306 169v-21m-11 10h22" opacity=".85"/>
+  </g>
+  <rect x=".5" y=".5" width="519" height="399" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+</svg>

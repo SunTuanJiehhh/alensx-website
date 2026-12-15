@@ -1,7 +1,7 @@
 import Image from "next/image";
 import SiteLink from "@/components/SiteLink";
 import { LOGIN_URL } from "@/content/site";
-import { Action, Arrow, ClosingPanel, FeatureList, HeadingPhrases, PageHero, SectionHead } from "./PageElements";
+import { Arrow, ClosingPanel, FeatureList, HeadingPhrases, PageHero, SectionHead } from "./PageElements";
 
 const featureIcons = {
   layers: "M12 3 21 8 12 13 3 8Z M3 12l9 5 9-5 M3 16l9 5 9-5",
@@ -10,6 +10,8 @@ const featureIcons = {
 };
 
 const matrixDots = [
+  ['lead', 62, 33, 7], ['lead', 72, 38, 5], ['lead', 85, 32, 9],
+  ['noise', 59, 82, 6], ['noise', 72, 84, 8], ['noise', 88, 79, 4],
   ['potential', 14, 31, 9], ['potential', 19, 33, 7], ['potential', 25, 32, 7], ['potential', 31, 33, 6],
   ['potential', 39, 32, 6], ['potential', 47, 33, 5],
   ['improve', 15, 77, 8], ['improve', 20, 78, 8], ['improve', 26, 78, 7], ['improve', 33, 77, 7],
@@ -40,18 +42,18 @@ export function WorkspacePage({ page }) {
   return <article className="ax-workspace">
     <PageHero page={page} />
     <div className="wrap ws-showcase"><figure className="ws-shot">
-      <div className="ax-field"><Image unoptimized loading="eager" src={"/assets/" + preview.image} alt={preview.alt} width={1600} height={1352} /></div>
+      <div className="ax-field product-media"><Image unoptimized loading="eager" src={"/assets/" + preview.image} alt={preview.alt} width={1600} height={900} /></div>
       <figcaption>{preview.caption}</figcaption>
     </figure></div>
     <section className="wrap ax-section ws-insight" id="insight">
       <SectionHead title={insight.title} description={insight.intro} />
-      <ol className="ws-tabs">{insight.tabs.map(([name, description, isReport], i) => <li key={name}
-        data-report={isReport ? "true" : undefined}>
+      <ol className="ws-tabs">{insight.tabs.map(([name, description, report], i) => <li key={name}
+        data-report={report ? "true" : undefined}>
         <small>0{i + 1}</small>
-        <h3>{name}{isReport && <em>报告</em>}</h3>
+        <h3>{report ? <SiteLink href={"/products/" + report}>{name} <em>报告 ↗</em></SiteLink> : name}</h3>
         <p>{description}</p>
       </li>)}</ol>
-      <p className="ws-insight-note">{insight.note}</p>
+      <p className="ws-insight-note"><SiteLink href="/products/test-drive">{insight.note} ↗</SiteLink></p>
     </section>
     <section className="wrap ax-section ws-group" id="grouping">
       <SectionHead title={diagnosis.title} description={diagnosis.intro} />
@@ -62,7 +64,7 @@ export function WorkspacePage({ page }) {
         <h3>{title}</h3><p>{description}</p></li>)}</ul>
     </section>
     <section className="wrap ax-section ws-probe" id="probe">
-      <SectionHead title={probe.title} description={probe.intro} /><FeatureList features={probe.items} />
+      <SectionHead title={<SiteLink href="/products/probe">{probe.title} ↗</SiteLink>} description={probe.intro} /><FeatureList features={probe.items} />
     </section>
     <section className="wrap ax-section ws-assistant" id="assistant">
       <div><div className="ax-section-head"><h2><HeadingPhrases text={assistant.title} /></h2><p>{assistant.intro}</p></div>
@@ -80,35 +82,38 @@ export function WorkspacePage({ page }) {
 }
 
 export function PluginPage({ page }) {
-  const shot = "/assets/plugin-1.jpg";
+  const shot = "/assets/plugin-preview.webp";
   return <article className="ax-plugin">
     <PageHero page={page} />
     <div className="wrap plg-showcase"><figure className="plg-preview">
-      <div className="ax-field plg-field"><Image unoptimized src={shot} width={1400} height={797} loading="eager" fetchPriority="high"
+      <div className="ax-field plg-field product-media"><Image unoptimized src={shot} width={1600} height={900} loading="eager" fetchPriority="high"
         alt="亚马逊商品页左侧的 AlensX 面板：一键用 5 条买家问法整体跑一轮。" /></div>
       <figcaption>插件面板 · 用一组买家问法跑一轮<a href={shot} target="_blank" rel="noopener" aria-label="在新标签页放大插件截图">查看大图 <Arrow /></a></figcaption>
     </figure></div>
     <section className="ax-section wrap plg-features"><div className="ax-section-head">
       <h2><HeadingPhrases text={page.heading} /></h2><p>{page.featureIntro}</p>
       <SiteLink className="ax-text-link" href="/products/plugin#installation">查看安装步骤 <span aria-hidden="true">↓</span></SiteLink>
-    </div><dl>{page.features.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl></section>
+    </div><dl>{page.features.map(([title, description, image]) =>
+      <div key={title}><dt>{title}</dt><dd><p>{description}</p>
+        <details name="plugin-shots"><summary>查看操作界面</summary>
+          <Image unoptimized src={"/assets/" + image + ".webp"} width={1100} height={600} alt={title + "操作界面"} />
+        </details></dd></div>)}</dl></section>
     <section className="ax-section wrap plg-install" id="installation">
       <SectionHead title={page.installation.title} description={page.installation.intro} />
       <FeatureList features={page.installation.steps} numbered />
-      <div className="ax-buttons"><Action action={["获取插件", LOGIN_URL]} /></div>
     </section>
-    <ClosingPanel {...page.closing} />
+    <ClosingPanel {...page.closing} actions={[["获取插件", LOGIN_URL], ["联系我们", "contact"]]} />
   </article>;
 }
 
 export function McpPage({ page }) {
   const { eyebrow, title, intro } = page;
   return <article className="ax-mcp"><PageHero page={{ eyebrow, title, intro }} />
-    <div className="wrap mcp-showcase"><div className="ax-field mcp-field"><figure className="mcp-panel">
+    <div className="wrap mcp-showcase"><div className="ax-field mcp-field product-media"><figure className="mcp-panel">
       <figcaption><strong>{page.label}</strong><span className="ui-logo" role="img" aria-label="AlensX" /></figcaption>
       <dl>{page.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </figure></div></div>
     <section className="wrap ax-section mcp-rationale"><SectionHead title={page.heading} description={page.rationale} /></section>
-    <ClosingPanel {...page.closing} />
+    <ClosingPanel {...page.closing} actions={[["了解工作台", "products/workspace"]]} />
   </article>;
 }

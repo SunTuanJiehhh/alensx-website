@@ -4,6 +4,7 @@
 @import "./workspace.css";
 @import "./plugin.css";
 @import "./mcp.css";
+@import "./products.css";
 @import "../../public/vendor/lenis-2.0.0-dev.5/lenis.css";
 @import "./mobile.css" (max-width: 700px);
 @import "./navigation.css";

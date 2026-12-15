@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import SiteLink from "@/components/SiteLink";
-import { CONTACT_FORM_URL, LOGIN_URL, hrefFor, pageFor } from "@/content/site";
+import { CONTACT_FORM_URL, LOGIN_URL, hrefFor } from "@/content/site";
 
 export function Arrow() {
   return <span className="ax-arrow" aria-hidden="true">↗</span>;
@@ -12,14 +12,11 @@ export function Action({ action: [label, destination], primary = false }) {
     return <span className={"button compact " + style + " is-static"} aria-disabled="true">{label}</span>;
   }
   if (/^https?:/.test(destination)) {
-    return <a className={"button compact " + (primary ? "primary" : "secondary")}
+    return <a className={"button compact " + style}
       href={destination} target="_blank" rel="noopener noreferrer">{label}</a>;
   }
-  if (destination === LOGIN_URL) {
-    return <a className="button primary compact" href={LOGIN_URL} target="_blank" rel="noopener noreferrer">{label}</a>;
-  }
   return <SiteLink href={hrefFor(destination)} data-page={destination}
-    className={"button compact " + (primary ? "primary" : "secondary")}>{label}</SiteLink>;
+    className={"button compact " + style}>{label}</SiteLink>;
 }
 
 export function HeadingPhrases({ text, hang = false }) {
@@ -51,13 +48,15 @@ export function SectionHead({ title, description = "" }) {
   return <div className="ax-section-head"><h2>{title}</h2>{description && <p>{description}</p>}</div>;
 }
 
-export function ClosingPanel({ title, intro, actions, note }) {
+export function ClosingPanel({ title, intro, actions, note, links }) {
   const buttons = actions?.length
     ? actions.map((action, i) => <Action key={action[0]} action={action} primary={i === 0} />)
     : [<Action key="trial" action={["立即注册", LOGIN_URL]} />, <Action key="contact" action={["联系我们", CONTACT_FORM_URL]} />];
   return <section className="wrap cta-section"><div className="cta-panel">
     <SectionHead title={title} description={intro} />
     <div className="ax-buttons">{buttons}</div>
+    {links && <nav className="case-related" aria-label="案例导航">{links.map(([label, href]) =>
+      <SiteLink key={href} href={href}>{label}</SiteLink>)}</nav>}
     {note && <p className="ed-closing-note">{note}</p>}
   </div></section>;
 }
@@ -84,14 +83,18 @@ export function Paragraphs({ items = [] }) {
   return items.map(text => <p key={text} className="ed-paragraph">{text}</p>);
 }
 
-export function ReportField({ title }) {
-  const report = pageFor("products/workspace").overview;
-  return <div className="ed-report"><div className="ax-field ws-report">
+export function ReportField({ title, report = {
+  asin: "场景示例",
+  metrics: [["44.2%", "提及比例"], ["11", "覆盖场景"], ["6", "缺席场景"], ["±6.1", "区间宽度"]],
+  scenes: [["送礼 · 节日", 12, 24], ["厨房小家电", 9, 12], ["搬家 · 新居", 0, 8], ["一人食", 5, 8]],
+  note: "「搬家 · 新居」8 个问题里一次都没有被提到"
+} }) {
+  return <div className="ed-report"><div className="ax-field ws-report product-media">
     <figure className="ws-sheet" aria-label={title + "示例"}>
       <figcaption className="ws-sheet-head"><span className="ui-logo" role="img" aria-label="AlensX" /><span>{title}</span><code>{report.asin}</code></figcaption>
       <dl className="ws-metrics">{report.metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       <div className="ws-scenes"><table aria-label="购买场景的提及记录">
-        <thead><tr><th scope="col">购买场景</th><th scope="col" colSpan={2}>提及 / 提问</th></tr></thead>
+        <thead><tr><th scope="col">{report.dimension || "购买场景"}</th><th scope="col" colSpan={2}>{report.unit || "提及 / 提问"}</th></tr></thead>
         <tbody>{report.scenes.map(([name, hit, total]) => <tr key={name}><th scope="row">{name}</th>
           <td><span className="ws-track" aria-hidden="true"><i style={{ width: (total ? Math.round(hit / total * 100) : 0) + "%" }} /></span></td>
           <td>{hit}/{total}</td></tr>)}</tbody>

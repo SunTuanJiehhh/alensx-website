@@ -5,7 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteMotion from "@/components/SiteMotion";
 import { PreviewLinks } from "@/components/SiteLink";
 
-const SITE_URL = "https://suntuanjiehhh.github.io";
+import { SITE_URL } from "@/content/urls";
+import { plans } from "@/content/editorial";
 const SITE_NAME = "AlensX";
 const SITE_DESCRIPTION = "AlensX 面向跨境卖家做 AEO（Agentic Engine Optimization）。持续向亚马逊购物助手提问，测出商品在哪些购买需求下被提到、在哪些场景缺席，并给出可执行的修改清单。";
 
@@ -57,7 +58,11 @@ const structuredData = {
       name: "AlensX",
       description: SITE_DESCRIPTION,
       brand: { "@type": "Brand", name: "AlensX" },
-      category: "Agentic Engine Optimization"
+      category: "Agentic Engine Optimization",
+      offers: plans.map(plan => ({
+        "@type": "Offer", name: plan.name + plan.unit, priceCurrency: "CNY",
+        price: plan.fee.replace(/[^0-9.]/g, ""), url: SITE_URL + "/pricing/#plans"
+      }))
     }
   ]
 };
@@ -85,7 +90,7 @@ const homeIntro = `
   artwork.rel = "preload";
   artwork.as = "image";
   artwork.fetchPriority = "high";
-  artwork.href = lightArtwork ? "/assets/hero-light.webp?v=20261203c" : "/vendor/optical-exposure-03.8/phase-01.png";
+  artwork.href = lightArtwork ? "/assets/hero-light.webp?v=20261203c" : "/vendor/optical-exposure-03.8/phase-01.webp";
   document.head.append(artwork);
 `;
 
@@ -94,6 +99,7 @@ export default function SiteDocument({ home = false, children }: { home?: boolea
     <head>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <link rel="preload" href="/fonts/alens-inter-1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/alens-han-2.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <link rel="preload" href="/fonts/alens-han-3.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <script dangerouslySetInnerHTML={{ __html: previewTheme + (home ? homeIntro : "") }} />
     </head>

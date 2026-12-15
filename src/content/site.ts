@@ -1,13 +1,12 @@
-export const LOGIN_URL = "https://a-lens.com/login";
+import { sandboxCases } from "./sandbox-cases";
 
-// 四份法律文件暂统一指向登录页（文件在登录页底部挂出），
-// 拿到各自的直链后逐条替换即可。
+export const LOGIN_URL = "https://a-lens.com/login";
 export const LEGAL_LINKS = [
-  ['平台服务协议', LOGIN_URL],
-  ['资料隐私声明', LOGIN_URL],
-  ['免责声明及隐私政策', LOGIN_URL],
-  ['电商卖家客户授权书', LOGIN_URL]
-] as [string, string][];
+  ['平台服务协议', '/legal/terms'],
+  ['资料隐私声明', '/legal/privacy'],
+  ['免责声明及隐私政策', '/legal/disclaimer'],
+  ['电商卖家客户授权书', '/legal/authorization']
+] as const;
 export const CONTACT_FORM_URL = "https://ucnwnz2zh77a.feishu.cn/share/base/shrcnXb9EyYRnxtqNNKR1LPdN6d";
 
 export type NavGroup = { title: string; pages: string[] };
@@ -17,7 +16,7 @@ type MenuEntry = { label: string; description: string; dim?: boolean };
 export const NAVIGATION: NavMenu[] = [
   { label: '产品', page: 'products', groups: [
     { title: '在哪里用', pages: ['products/workspace', 'products/plugin', 'products/llm-plugin'] },
-    { title: '提供什么', pages: ['products/visibility-report', 'products/conversion-report', 'products/test-drive'] }
+    { title: '提供什么', pages: ['products/visibility-report', 'products/conversion-report', 'products/probe', 'products/test-drive'] }
   ] },
   { label: '探索', page: 'resources', groups: [
     { title: '开始使用', pages: ['resources/getting-started', 'resources/glossary'] },
@@ -28,12 +27,13 @@ export const NAVIGATION: NavMenu[] = [
 ];
 
 export const MENU_ENTRIES: Record<string, MenuEntry> = {
-  'products/workspace': { label: '工作台', description: '含 AI 助手，批量分析与改动跟踪' },
-  'products/plugin': { label: '浏览器插件', description: '在商品页直接看 AI 推荐表现' },
-  'products/llm-plugin': { label: '大模型插件', description: '在常用的 AI Agent 里直接调用，即将上架', dim: true },
-  'products/visibility-report': { label: 'AI 可见性报告', description: '买家提问下的提及与缺席' },
-  'products/conversion-report': { label: '卖家转化报告', description: '商品页与评论里的转化障碍' },
-  'products/test-drive': { label: 'Test Drive', description: '一个品类的整轮试驾，结论可复算' },
+  'products/workspace': { label: '工作台', description: '含 AI 助手小透、经营洞察、四象限与五层修复闭环' },
+  'products/plugin': { label: '浏览器插件', description: '在商品页左侧问 Alexa、加竞品、读评论' },
+  'products/llm-plugin': { label: '大模型插件', description: '在常用 AI Agent 里调用 AlensX 数据', dim: true },
+  'products/visibility-report': { label: 'AI 可见性报告', description: 'T1/T2/T3 声量、缺席场景与五星评论实证' },
+  'products/conversion-report': { label: '卖家转化报告', description: '按 GMV 上限排行动清单，核对竞品证据' },
+  'products/probe': { label: '探测引擎', description: '动态轮换全新账号池，双盲实测与免授权快测' },
+  'products/test-drive': { label: '沙盒（Test Drive）', description: '新品定规格、老品调价，市场与 AI 双重推演' },
   'resources/getting-started': { label: '入门指南', description: '从授权到第一份报告' },
   'resources/glossary': { label: '术语表', description: 'AEO、提及比例、话题集' },
   'resources/aeo': { label: '什么是 AEO', description: 'Alexa 怎么挑商品，为什么是现在' },
@@ -44,71 +44,61 @@ export const MENU_ENTRIES: Record<string, MenuEntry> = {
 };
 
 export const PAGES = {
-  'products': {
-    kind: 'editorial', label: '产品概览',
-    title: "把 AEO 放进每天的运营里。",
-    intro: "每天要查的，用工作台、插件或大模型插件；要拿去汇报的，用两份报告或 Test Drive。底层是同一套提问集、判断标准与数据。"
-  },
+  'products': { label: '工作台', redirect: 'products/workspace', section: '' },
   'products/workspace': {
-    kind: 'workspace', breadcrumb: false, label: '工作台', eyebrow: '工作台', title: '把 AI 可见性，交给整个团队。',
-    intro: '整店商品进同一张表，按子账号分工：谁先修、差在哪个字段、改完有没有用，都在同一处记录。',
-    short: '批量分析商品，跟踪提及、建议与复测记录。',
+    kind: 'workspace', label: '工作台', eyebrow: '工作台',
+    title: '全店 AI 可见性与经营数据，收进同一个工作台。',
+    intro: '把销量、库存、广告数据与 Alexa 探测结果放进同一张视图。找出最值得先修的商品，按五层闭环推进改动并留下复测记录。',
     preview: {
-      image: 'workspace.jpg',
-      alt: 'AlensX 工作台界面：左侧 AI 助手，右侧五层修复闭环与象限定位。',
-      caption: '工作台 · 五层修复闭环'
-    },
-    probe: {
-      title: '探针引擎（Probe）：把提问变成可重复的实验。',
-      intro: '探针引擎替你把任务跑掉：按品类与场景生成买家提问，每个问题多轮真实提问，分别记录「有没有被提到」与「排在什么位置」。两种结果分开统计，才看得出是没被提到，还是被提到后没被选中；样本不足时给区间，不给单点。',
-      items: [
-        ['转化探测', '关注商品在被推荐时是否进入前列。同一问题重复提问，看位次分布，而不是只看一次结果。'],
-        ['提及探测', '关注商品是否出现在助手的回答里。没被提到的问题，往往是你完全缺席的场景。'],
-        ['自动与手动', '新品、改动上线后的复测可以自动执行；临时想查一个场景，手动跑一轮就够。'],
-        ['问题集锁定', '问题在开跑前锁定，改动前后用同一套问题复测。没有同一把尺子，前后对比没有意义。']
-      ]
-    },
-    overview: {
-      title: '工作台 · 话题集总览', asin: 'B0B9F41M7X',
-      metrics: [['44.2%', '提及比例'], ['11', '覆盖场景'], ['6', '缺席场景'], ['±6.1', '区间宽度']],
-      scenes: [['送礼 · 节日', 12, 24], ['厨房小家电', 9, 12], ['搬家 · 新居', 0, 8], ['一人食', 5, 8]],
-      note: '「搬家 · 新居」8 个问题里一次没有被提到'
+      image: 'workspace-preview.webp',
+      alt: 'AlensX 工作台，左侧为 AI 助手小透，右侧为修复闭环和竞品评估。',
+      caption: '工作台 · 五层修复闭环与竞品评估'
     },
     insight: {
       title: '经营底数和 AI 结果，在同一个入口里。',
-      intro: '授权店铺之后，商品和经营的大盘都在这里：销量、库存、广告，哪一项在冒风险，打开就能看到。两份 AI 报告也在这里打开。',
+      intro: '接入店铺后，从销量、库存与广告三个维度核对经营风险。两份 AI 报告也在这里直接打开。',
       tabs: [
-        ['销量', '销量、销售额、订单量，退货与履约风险单独标记。趋势之外，拆开环比变化是哪个环节在动。', false],
-        ['库存', '总库存、库存价值、平均周转天数与预计可售天数，配投放建议：哪些该暂停，哪些可以加。', false],
-        ['广告', '展示、点击、花费与 ROAS，按广告活动排开，高投入低回报的先处理。', false],
-        ['AI 可见性', 'AI 可见性报告在这里看：哪些提问被提到、哪些场景缺席。', true],
-        ['AI 诊断', '卖家转化报告在这里看：商品页上哪一句话没说服人，落到要改的字段。', true]
+        ['销量', '核对销量、销售额、订单、退货和取消率，追查履约风险、结算异常与销量波动。'],
+        ['库存', '覆盖 AFN（FBA）与 MFN。按可售天数给出暂停或增加投放建议。日销 3.6 件、只剩 1 天库存时，建议暂停投放。'],
+        ['广告', '对照 SP、SB、SD 花费构成、ACOS、ROAS 和高回报活动榜。'],
+        ['AI 可见性', '看 T1/T2/T3 声量份额、缺席场景与五星评论实证。', 'visibility-report'],
+        ['AI 诊断', '按可撬动的 GMV 上限排列行动清单，逐项查竞品对比证据。', 'conversion-report']
       ],
-      note: '两份报告不用另外找入口，就在「AI 可见性」与「AI 诊断」两个标签里打开。'
+      note: '新品定规格或老品调价时，还可以预约品类沙盒，推演货架需求与 AI 推荐表现。'
     },
     diagnosis: {
       title: '商品诊断：全店商品，落在同一张矩阵上。',
-      intro: '跑完一轮，哪些商品有问题、严重到什么程度，都落在这张图上：横轴 AI 可见性，纵轴声明准确性，气泡大小是 GMV。建议采不采纳、先改哪一件，由你决定。之后按五层修复闭环一步步走：象限定位、Gap 诊断、修复方案、操作建议、执行验证，改一处、复测一处，结果回到原图。',
+      intro: '横轴是 AI 可见性，纵轴是声明准确性与证据强度，气泡大小代表 GMV。按象限找到优先修复的商品，再查具体缺口。随时切换到竞品评估，对照同类商品。',
       quadrants: [
-        ['潜力商品', '证据充分 · 可见性偏低', 'potential'],
-        ['优势领跑', '证据充分 · 可见性领先', 'lead'],
-        ['重点改善', '证据偏弱 · 可见性偏低', 'improve'],
-        ['高声量偏差', '可见性较高 · 声明待纠偏', 'noise']
+        ['潜力商品', '曝光低，优先补场景', 'potential'],
+        ['优势领跑', '曝光领先，守住推荐位', 'lead'],
+        ['重点改善', '补参数和评论实证', 'improve'],
+        ['高声量偏差', '核对实物，纠正描述', 'noise']
       ],
-      note: '气泡大小代表 GMV。点开任意商品，能看到它的 Gap 记录与下一步动作。'
+      note: '象限示意。优先检查左上方 GMV 较大的商品，右下方则要核对实物，降低退货与差评风险。'
     },
     groupCards: [
-      { icon: 'layers', title: '诊断矩阵', description: '全店商品在同一张图上比较：AI 可见性、声明准确性、GMV 三个维度，先修影响最大的那几个。' },
-      { icon: 'sort', title: 'Gap 诊断', description: '每个 ASIN 的差距按影响排序：缺哪个场景、差哪个字段、严重到什么程度。' },
-      { icon: 'history', title: '改动留痕', description: '在系统里登记一次改动，复测前后就能对上：改了哪个字段、改完有没有用。换人接手也能接上。' }
+      { icon: 'layers', title: '诊断总览', description: '查看商品总条目、Gap 总数、高严重度 Gap（> 0.8）、待执行方案与数据新鲜度，支持批量自动重跑。' },
+      { icon: 'sort', title: '五层修复闭环', description: '从象限定位到 Gap 诊断，确认修复方案，按操作建议修改具体字段，最后进入执行验证。' },
+      { icon: 'history', title: '改动留痕', description: '把每次改动与真实探针的前后两轮结果放在一起，团队可以回看谁修改了哪个字段。' }
     ],
+    probe: {
+      title: '探测引擎：把提问变成可重复的实验。',
+      intro: '用持续动态轮换的全新亚马逊账号池，按品类和场景安排多轮真实提问。改动前后沿用同一组问题，分别记录曝光和同台胜率。',
+      items: [
+        ['曝光探测', '查商品出现在哪些回答里，哪些场景只提到竞品。'],
+        ['转化探测', '同一问题重复提问，对照推荐位次与同台胜率。'],
+        ['自动与手动', '新品和竞品可以手动即时探测，改动上线后安排定期复测。'],
+        ['问题集锁定', '提前锁定实验问题与安慰剂对照问题，以置信区间表示回答波动。']
+      ]
+    },
     assistant: {
       title: '看完报表，问小透。',
-      intro: '小透在每个功能的左侧，看到哪问到哪；也可以单独打开助手页面，直接提问或发起一次分析。它读的是你自己账号下的数据：诊断结果、广告、销量与买家评论，能回答为什么，也能把下一步动作排成清单。',
+      intro: '小透常驻工作台左侧，结合当前页面、广告、销量、库存、评论和诊断缺口回答问题。独立页支持中英切换，覆盖广告投放、关键词与搜索词、AI 渠道与反馈、AI 就绪度审计、诊断缺口与修复、诊断知识库。',
       features: [
         ['追问原因', '给出那一组问题的原句、助手当时的回答，以及商品描述里缺失的部分。'],
         ['对比竞品', '对同类里被提到最多的商品，按字段拆开对比。'],
-        ['整理动作', '把自己能改的地方按影响排序，输出带字段位置的清单。']
+        ['整理动作', '把自己能改的地方按可撬动的 GMV 上限排序，输出带字段位置的清单。']
       ],
       dialogue: [
         ['这个商品在「搬家 · 新居」的场景里为什么一次都没被提到？', '这一组共 8 个问题，助手推荐的都是带「可折叠」「免安装」字样的商品。你的标题与五点里没有出现这两个词，A+ 里也没有说明折叠后的尺寸。'],
@@ -117,78 +107,85 @@ export const PAGES = {
       note: '助手不替你决定改什么。它把依据摆出来，改不改仍然是你的判断。'
     },
     access: [
-      ['需要什么授权', '完整分析需要 SP-API 与 Ads API 双授权，走亚马逊官方页面完成。插件在未授权时也能看单页的基础结果。'],
-      ['会改我的商品吗', '不会。产品只读，所有修改由你自己在卖家后台执行。'],
-      ['支持哪些站点', '美国、加拿大、德国、英国。其他站点会根据用户需求陆续开放。'],
-      ['数据怎么存', '授权数据仅用于生成你的分析报告，不与其他卖家共享。撤销授权后停止读取。']
+      ['需要什么授权', '单品快测无需店铺授权。完整报告与深度诊断需接入亚马逊 SP-API 与 Ads API。'],
+      ['会改我的商品吗', '亚马逊官方 OAuth 只读授权，不写入卖家后台。商品和广告由你自行修改。'],
+      ['支持哪些站点', '美国、加拿大、德国、英国。可以先用单品或新品小范围试点。'],
+      ['数据怎么存', '租户数据逻辑隔离，授权数据仅用于生成本账号的分析。撤销授权即停止读取。']
     ],
-    closing: { title: '注册后先跑一个商品。', intro: '不用先绑定店铺，第一个商品出结果后再决定要不要接整店。' }
+    closing: { title: '注册后先跑一个商品。', intro: '不用先绑定店铺，看到单品结果后再决定是否接入整店。' }
   },
   'products/plugin': {
-    kind: 'plugin', breadcrumb: false, label: '浏览器插件', eyebrow: '浏览器插件', title: '看竞品，不用等报告。',
-    introPhrases: ['打开任何一个亚马逊商品页，', '左侧面板', '直接跑一轮真实提问：', '这件商品', '会不会被推荐、', '被怎么描述，', '当场看到。'],
-    get intro() { return this.introPhrases.join(''); },
-    short: '在浏览商品时查看单页分析。',
-    heading: '一件商品，当场跑完一轮提问。',
-    featureIntro: '看竞品、看自己、看榜单上突然起来的商品。不用等下一份报告，看到差距就能改，先修影响成交的那几件。',
+    kind: 'plugin', label: '浏览器插件', eyebrow: '浏览器插件',
+    title: '打开任意亚马逊商品页，左侧当场跑一轮 Alexa 实测。',
+    intro: '用五条买家问法查推荐，把当前商品加入竞品池，逐条核对评论。左侧面板里的小透能接着工作台的对话回答问题。',
+    heading: '在商品页左侧，完成四项操作。',
+    featureIntro: '展开任意一项，查看对应的插件操作界面。',
     features: [
-      ['一键探查', '用这个品类常见的一组买家问法，交给探针引擎跑一轮，逐条看 Alexa 会不会推荐这件商品。'],
-      ['竞品分析', '当前页面的商品直接标记为竞品，与自己的 ASIN 并排比对。'],
-      ['页面侧边实时 Alexa', '不离开商品页，就能看到助手对这件商品的判断与措辞。'],
-      ['Customer Say 与评论', '读取页面上的买家评论，按好评与差评各抓一条实质评论，统计正负面比例。'],
-      ['AI 助手', '与工作台同一个助手小透、同一份上下文，随时接着追问。']
+      ['实时 5 问', 'AlensX for probing 一键用该品类 5 条典型买家问法实测 Alexa，也可自由输入问题，查看实时回答。', 'question'],
+      ['标记竞品', '打开任意竞品 ASIN，选择「作为竞品分析」，一键加入工作台竞品对比池。', 'rival'],
+      ['Customer Say', '读取亚马逊 Customer Say 与评论，按星级统计正负面倾向，提取有实质内容的好评与差评。', 'customer'],
+      ['小透与本地 OCR', '和工作台小透共享会话。Ctrl+V 粘贴截图，插件在浏览器本地识别文字，只发送文字，不上传原图。', 'ocr']
     ],
     installation: {
       title: '安装', intro: '插件暂未上架 Chrome 应用商店，通过安装包加载，三步完成。',
       steps: [
-        ['获取安装包', '从工作台的「插件」入口下载，或联系我们获取。下载后解压到一个固定文件夹，之后不要移动或删除。'],
-        ['加载扩展', '在 Chrome 地址栏打开 chrome://extensions，打开右上角的「开发者模式」，点「加载已解压的扩展程序」，选中解压出的文件夹。'],
-        ['登录并刷新', '用与工作台相同的账号登录。回到任意亚马逊商品页刷新一次，右侧面板自动出现。']
+        ['获取安装包', '从工作台的「插件」入口下载，或联系我们获取。解压到固定文件夹，之后不要移动或删除。'],
+        ['加载扩展', '在 Chrome 地址栏打开 chrome://extensions，开启「开发者模式」，点「加载已解压的扩展程序」，选中解压后的文件夹。'],
+        ['登录并刷新', '用与工作台相同的账号登录。回到任意亚马逊商品页刷新一次，左侧面板自动出现。']
       ]
     },
-    closing: { title: '装好之后，先看一个竞品。', intro: '用自己的商品和三个竞品对照，比单看一份报告更快看出差距。' }
+    closing: { title: '打开竞品页，实测 Alexa 怎么回答。' }
   },
   'products/llm-plugin': {
-    kind: 'mcp', breadcrumb: false, label: '大模型插件', eyebrow: '大模型插件', status: '即将上架',
-    title: '把 AI 可见性，装进你常用的 AI Agent。',
-    intro: 'AlensX 以插件形式上架大模型的插件商城。首个平台为 ChatGPT，其他平台确定后另行公布。装好之后，在你常用的 AI Agent 里直接调用，问一句「这件商品在小户型场景下被提到了吗」，当场拿到结论。',
-    short: '在常用的 AI Agent 里直接调用 AlensX。',
+    kind: 'mcp', label: '大模型插件', eyebrow: '大模型插件 · 即将上架',
+    title: '在你常用的 AI Agent 里，直接调用 AlensX。',
+    intro: '首个平台为 ChatGPT。插件上架后，写标题、改五点时就能调出真实提问、提及比例与报告结论。',
     facts: [
-      ['当前状态', '开发中，ChatGPT 插件即将上架。'],
-      ['上架节奏', '首个平台为 ChatGPT，其他平台以官方公布为准。'],
-      ['能用什么', '查询提及比例与缺席场景、读取报告结论、按商品追问。']
+      ['查询场景', '问小户型时，商品出现几次？'],
+      ['核对原话', 'Alexa 提到了哪些安装尺寸？'],
+      ['查看证据', '哪条五星好评支持这句卖点？']
     ],
-    heading: '报告是给人看的，插件是给流程用的。',
-    rationale: '装上之后，运营写标题、写五点的时候可以边写边核对：这句话能不能对上买家的提问。团队在各自常用的 AI Agent 里查，不用来回切页面，也不用等下一次复测才知道改得对不对。标题和五点先对上提问，商品先进入回答，才谈得上流量与转化。',
-    closing: {
-      title: '先注册，上架时通知你。',
-      intro: '上架时间未定，注册后我们会在账号内通知。'
-    }
+    heading: '边写 Listing，边核对买家提问。',
+    rationale: '在常用的 AI Agent 里对照探测结果。写标题时核对真实提问，改五点时调出助手原话和买家评论，逐项确认卖点。',
+    closing: { title: 'ChatGPT 插件即将上架。', intro: '当前可以在工作台查看报告与探测记录。' }
+  },
+  'products/probe': {
+    kind: 'editorial', label: '探测引擎', eyebrow: '探测引擎',
+    title: '用动态轮换的全新亚马逊账号池，还原 Alexa 的真实推荐。',
+    intro: 'AlensX 探测引擎由成百上千个持续动态轮换的全新亚马逊账号构成，在零历史上下文干扰的状态下执行多轮双盲探测，把商品在 AI 购物助手里的真实曝光与转化位次量出来。'
   },
   'products/test-drive': {
-    kind: 'editorial', label: 'Test Drive', eyebrow: 'Test Drive',
-    title: "上新之前，先做一次试驾。",
-    intro: "Test Drive 是 AlensX 的沙盒产品：在一个品类里跑完整一轮真实提问，拿到可复算的结论，再决定要不要投入。"
+    kind: 'editorial', label: '沙盒（Test Drive）', eyebrow: 'AlensX 品类级决策沙盒',
+    title: '上新定规格，老品调价格，先在沙盒里跑完市场与 AI 双重推演。',
+    intro: '结合真实货架数据与 Alexa 探测结果，在备货、改版或调价之前，摸清价格带、头部对手弱点与 AI 推荐逻辑。'
   },
   'products/visibility-report': {
-    kind: 'editorial', label: 'AI 可见性报告', eyebrow: 'AI 可见性报告',
-    title: "可见性，是可以量出来的。",
-    intro: "按人群与购买需求生成提问，逐个问购物助手，把「被提到几次、排在第几、被怎么描述」算成三个可以复算的数字。"
+    kind: 'editorial', label: 'AI 可见性报告', eyebrow: '经营洞察 → AI 可见性',
+    title: '买家问 Alexa 时，你的商品排第几，还是根本不在场。',
+    intro: '从提及率和声量份额，追到具体缺席的场景。找不到 Alexa 线索时，回到买家五星评论核对卖点。'
   },
   'products/conversion-report': {
-    kind: 'editorial', label: '卖家转化报告', eyebrow: '卖家转化报告',
-    title: "商品页上，哪一句话没说服人。",
-    intro: "把标题、五点、图片、价格与评论放在一起比对，找出买家在下单前犹豫的原因，按影响排好序，落到具体要改的字段。"
+    kind: 'editorial', label: '卖家转化报告', eyebrow: '经营洞察 → AI 诊断',
+    title: '按可撬动的 GMV 上限，排好这一周先改哪一行。',
+    intro: '把同台比较中的落后点拆到详情页、交易条件、产品和实物核查。每一项都能回看 Alexa 的判断与买家原话。'
   },
+  ...Object.fromEntries(sandboxCases.map(item => [item.route, {
+    kind: 'editorial', label: item.title, title: item.title, intro: item.background
+  }])),
+  ...Object.fromEntries(LEGAL_LINKS.map(([title, url]) => [url.slice(1), {
+    kind: 'legal', label: title, title, intro: 'AlensX ' + title
+  }])),
+  'products/mcp': { label: '大模型插件', redirect: 'products/llm-plugin', section: '' },
+  'products/sandbox': { label: '沙盒', redirect: 'products/test-drive', section: '' },
   'resources': {
     kind: 'editorial', label: '资源中心',
-    title: "先把概念理清，再决定怎么用。",
+    title: "从买家提问到商品诊断。",
     intro: "AEO 是什么、授权怎么走、报告怎么读、哪些事这套方法做不到。七个页面，读完你就能自己判断。"
   },
   'resources/getting-started': {
     kind: 'editorial', label: '入门指南',
     title: "先从一件商品开始。",
-    intro: "填一个 ASIN，十五分钟左右看到它在真实买家提问里的位置。"
+    intro: "输入 ASIN 免授权快测。接入店铺后可做深度诊断，也可预约品类沙盒。"
   },
   'resources/glossary': {
     kind: 'editorial', label: '术语表',
@@ -212,18 +209,18 @@ export const PAGES = {
   },
   'resources/cases': {
     kind: 'editorial', label: '案例库',
-    title: "先测，再改，再复测。",
+    title: "从品类推演到单品诊断。",
     intro: "每一份记录都带样本量与边界。"
   },
   'resources/faq': {
     kind: 'editorial', label: '常见问题',
-    title: "先把这些问清楚。",
+    title: "关于探测、授权与效果的常见问题。",
     intro: "概念、测量、授权、协作与边界。没找到答案的，直接问我们。"
   },
   'resources/cases/cooker': {
     kind: 'editorial', label: '案例 01 · 厨房电器',
-    title: "被看见，不等于被选中。",
-    intro: "投放 15 个商品，10 个至少出现过一次。444 条回答里 303 条只有竞品，同台 347 次比较只赢 44 次——不是没进场，是进场后没赢。"
+    title: "同台比较 347 次，厨房电器赢了 44 次。",
+    intro: "投放 15 个商品，10 个至少出现过一次。444 条回答里 303 条只有竞品，同台 347 次比较只赢 44 次。"
   },
   'resources/cases/storage': {
     kind: 'editorial', label: '案例 02 · 家居',
@@ -253,17 +250,19 @@ export const PAGES = {
   'pricing': {
     kind: 'editorial', label: '定价', eyebrow: 'AlensX',
     title: "定价",
-    intro: "你有增长目标。我们有对应的档位。"
+    intro: "按店铺、站点和需要持续诊断的商品数选择月度套餐。"
   },
   'contact': {
     kind: 'editorial', label: '联系我们',
-    title: "想聊什么，都可以。",
+    title: "预约沙盒演示，或联系产品团队。",
     intro: "产品问题、Test Drive 预约、渠道合作、媒体采访，用同一个入口。"
   },
-  'resources/method': { label: '研究方法', redirect: 'products', section: 'method' }
+  'resources/method': { label: '研究方法', redirect: 'products/probe', section: 'method' }
 };
 
-export function pageFor(path: string) {
+type Page = (typeof PAGES)[keyof typeof PAGES] | { kind: string; label: string; title: string; intro: string };
+
+export function pageFor(path: string): Page | undefined {
   return Object.hasOwn(PAGES, path) ? PAGES[path as keyof typeof PAGES] : undefined;
 }
 

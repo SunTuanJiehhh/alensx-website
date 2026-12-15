@@ -30,7 +30,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     let p = 0,
       isMobile = false,
       lastCount = -1;
-      N = 15000;
+    const N = 15000;
     let rs = 1337;
     const random = () => {
       rs = (rs + 0x6d2b79f5) >>> 0;
@@ -69,6 +69,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         vy: 0,
       });
     }
+    let paper = false;
     const particleColors = ['#3b82f6', '#70a8ff', '#f5fbff'];
 
     let w = 1,
@@ -97,7 +98,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       prevY: 0,
       stamp: 0,
     };
-    function resize(width, height, ratio, mobileView) {
+    function resize(width, height, ratio, mobileView, light) {
+      paper = light;
       w = Math.max(1, width);
       h = Math.max(1, height);
       dpr = Math.min(ratio || 1, 3);
@@ -158,7 +160,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         sx = Math.sin(turnY),
         cxx = Math.cos(turnY);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = paper ? 'source-over' : 'lighter';
       const pixelX = canvas.width / w,
         pixelY = canvas.height / h;
       for (let i = 0; i < amount; i++) {
@@ -229,7 +231,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (q.tone > 0.93) alpha *= 1.75;
         const twinkle = 1 + 0.62 * Math.sin(t * 3.1 + q.phase * 31) * (q.tone > 0.7 ? 0.52 : 0.22); // No shadow or resampled sprite: one hard-edged square per particle, aligned to the backing-store pixels.
         ctx.globalAlpha = clamp(alpha * twinkle * 0.9, 0, 0.93);
-        ctx.fillStyle = particleColors[q.tone > 0.93 ? 2 : q.tone > 0.55 ? 1 : 0];
+        ctx.fillStyle = paper ? "#5785b3" : particleColors[q.tone > 0.93 ? 2 : q.tone > 0.55 ? 1 : 0];
         const side = Math.max(1, Math.round(size * (q.size > 0.82 ? 0.95 : 0.79) * dpr));
         ctx.fillRect(Math.round(px * pixelX - side * 0.5), Math.round(py * pixelY - side * 0.5), side, side);
       }
@@ -300,6 +302,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
   const ORB_FRAGMENT = `precision highp float;
 uniform float iTime;
+uniform bool uPaper;
 uniform vec3 iResolution;
 uniform float hue;
 uniform float rot;
@@ -436,6 +439,7 @@ void main() {
  vec2 grainUV=floor(vUv*vec2(1440.0,760.0));
  float grain=fract(sin(dot(grainUV,vec2(12.9898,78.233)))*43758.5453);
  vec3 rgb=col.rgb*col.a*(0.90+0.20*grain);
+ if (uPaper) rgb = vec3(1.)-vec3(dot(rgb,vec3(.11,.29,.13)),dot(rgb,vec3(.065,.17,.075)),dot(rgb,vec3(.025,.068,.029)));
  gl_FragColor=vec4(rgb,1.0);
 }
 `;
@@ -445,7 +449,7 @@ void main() {
       <div class="screen">
         <div class="story-stage">
           <div class="story-head">
-            <h2 id="shopping-title"><span>搜索给的是选项，</span><span>回答给的是结论</span></h2>
+            <h2 id="shopping-title"><span>40 件同类商品，</span><span>Alexa 只回 3 件。</span></h2>
             <div class="shopping-question">
               <div class="querylabel">买家提问</div>
               <p class="query">“刚搬进<span>小户型</span>，预算 <span>200 美元</span>，有哪些<span>不用安装</span>的厨房小家电？”</p>
@@ -529,7 +533,7 @@ void main() {
     function prepareVisuals() {
       cancelWarm();
       if (orb || failed || signal.aborted || !pageActive || document.hidden) return;
-      if (!active && (!isLight() || reduced.matches)) return;
+      if (reduced.matches) return;
       try {
         orb = initOrb();
         orb.resize();
@@ -540,7 +544,7 @@ void main() {
       }
     }
     function scheduleWarm(delay) {
-      if (orb || failed || signal.aborted || reduced.matches || !isLight() || !pageActive || document.hidden || idle || warmTimer) return;
+      if (orb || failed || signal.aborted || reduced.matches || !pageActive || document.hidden || idle || warmTimer) return;
       if (delay && timer) return;
       clearTimeout(timer);
       timer = 0;
@@ -553,7 +557,7 @@ void main() {
       }
     }
     let scrollHold = null;
-    let previousOffset = null;
+    let previousOffset = null, trackTop = 0, shellTop = 0, screenHeight = 0, trackHeight = 0;
     let entered = false,
       recommendationFrame = 0,
       inView = false,
@@ -810,8 +814,6 @@ void main() {
       copyUnit.style.opacity = oldAlpha;
       result.style.opacity = newAlpha;
       resultUnit.style.opacity = newAlpha;
-      copyCount.style.filter = `blur(${(1 - oldAlpha) * 3}px)`;
-      result.style.filter = `blur(${(1 - newAlpha) * 2}px)`;
       copyCount.style.transform = `translateY(${-(1 - oldAlpha) * 7}px)`;
       result.style.transform = `translateY(${(1 - newAlpha) * 7}px)`;
       status.style.opacity = show;
@@ -841,8 +843,7 @@ void main() {
             ? lerp(372, n.end[1], itemProgress)
             : n.start[1];
         const [x, y] = xy(sx, sy);
-        n.el.style.left = x + '%';
-        n.el.style.top = y + '%';
+        n.el.style.transform = `translate3d(${sceneWidth * x / 100}px, ${sceneHeight * y / 100}px, 0) translate(-50%, -50%)`;
         const visible = rec ? itemProgress : seller ? itemProgress : 0;
         n.el.style.opacity = String(visible);
         n.el.style.setProperty('--size', size + 'px');
@@ -850,10 +851,6 @@ void main() {
         n.el.style.setProperty(
           '--dotopacity',
           rec ? lerp(0.0, 1, itemProgress) : seller ? lerp(0, 1, itemProgress) : 0,
-        );
-        n.el.style.setProperty(
-          '--blur',
-          rec ? `${lerp(10, 0.18, itemProgress)}px` : seller ? `${lerp(8, 0.25, itemProgress)}px` : `0px`,
         );
         n.el.style.setProperty(
           '--labelopacity',
@@ -1024,7 +1021,7 @@ void main() {
         } catch {}
         if (!gl) return null;
         const vertex = `attribute vec2 position; varying vec2 vUv; void main(){vUv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
-        const parallel = isLight() && gl.getExtension('KHR_parallel_shader_compile');
+        const parallel = gl.getExtension('KHR_parallel_shader_compile');
         function compile(type, source) {
           const sh = gl.createShader(type);
           shaders.push(sh);
@@ -1094,7 +1091,7 @@ void main() {
           gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
           const u = {};
           [
-            'iTime',
+            'iTime', 'uPaper',
             'iResolution',
             'hue',
             'rot',
@@ -1111,6 +1108,7 @@ void main() {
           gl.uniform3f(u.backgroundColor, 0, 0, 0);
           function draw() {
             if (gl.isContextLost()) return;
+            gl.uniform1i(u.uPaper, Number(isLight()));
             gl.uniform1f(u.iTime, state.time);
             gl.uniform1f(u.rot, state.rotation);
             gl.uniform2f(u.uReach, state.reachX, state.reachY);
@@ -1208,7 +1206,7 @@ void main() {
                 xx = ((x + 0.5 - w * 0.5) * 2) / side,
                 yy = (((h * 372) / 760 - y - 0.5) * 2) / side,
                 len = Math.hypot(xx, yy);
-              out[i] = 0xff000000;
+              out[i] = isLight() ? 0xffffffff : 0xff000000;
               if (len < 1.27 && len > 0.35) {
                 indices[i] = Math.min(A - 1, Math.floor(((Math.atan2(yy, xx) + Math.PI) / TAU) * A));
                 radial[i] = Math.round((len * (R - 1)) / maxR);
@@ -1273,11 +1271,12 @@ void main() {
             }
           }
           const scale = 1 / (1 + state.pulse);
+          const paper = isLight();
           for (let k = 0; k < active.length; k++) {
             const i = active[k],
               r = Math.round(radial[i] * scale);
             if (r >= R) {
-              out[i] = 0xff000000;
+              out[i] = isLight() ? 0xffffffff : 0xff000000;
               continue;
             }
             const a = (((indices[i] + rot) % A) + A) % A,
@@ -1288,6 +1287,11 @@ void main() {
               (Math.min(255, ((v >>> 16) & 255) * g) << 16) |
               (Math.min(255, ((v >>> 8) & 255) * g) << 8) |
               Math.min(255, (v & 255) * g);
+            if (paper) {
+              const red = out[i] & 255, green = (out[i] >>> 8) & 255, b = (out[i] >>> 16) & 255;
+              out[i] = 0xff000000 | ((255 - .025*red - .068*green - .029*b) << 16) |
+                ((255 - .065*red - .17*green - .075*b) << 8) | (255 - .11*red - .29*green - .13*b);
+            }
           }
           ctx.putImageData(img, 0, 0);
         }
@@ -1339,7 +1343,7 @@ void main() {
         currentW = 0,
         currentH = 0,
         currentDpr = 0,
-        currentMobile;
+        currentMobile, currentLight;
       function recordCount(n) {
         if (!signal.aborted) canvas.dataset.visibleParticles = n;
       }
@@ -1402,13 +1406,14 @@ void main() {
           h = scene.clientHeight,
           dpr = Math.min(devicePixelRatio || 1, 3),
           mobileView = mobile();
-        if (w === currentW && h === currentH && dpr === currentDpr && mobileView === currentMobile) return;
+        if (w === currentW && h === currentH && dpr === currentDpr && mobileView === currentMobile && currentLight === isLight()) return;
+        currentLight = isLight();
         currentW = w;
         currentH = h;
         currentDpr = dpr;
         currentMobile = mobileView;
         invoke('progress', p, false);
-        invoke('resize', w, h, dpr, mobileView);
+        invoke('resize', w, h, dpr, mobileView, currentLight);
       }
       function refresh() {
         invoke('setRunning', active && !reduced.matches);
@@ -1451,7 +1456,7 @@ void main() {
       if (isLight() || scrollHold) return;
       scrollHold = new AbortController();
       const capture = { capture: true, passive: false, signal: scrollHold.signal };
-      const atLimit = () => -track.getBoundingClientRect().top >= travel * collectionTravel - 1;
+      const atLimit = () => scrollY - trackTop >= travel * collectionTravel - 1;
       let touchY = null;
       window.addEventListener('wheel', (event) => {
         if (event.deltaY > 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.cancelable && atLimit()) {
@@ -1505,15 +1510,14 @@ void main() {
     }
     function syncScroll(force = false) {
       if (p === 1 && !force) return;
-      const bounds = track.getBoundingClientRect();
-      const offset = -bounds.top;
+      const offset = scrollY - trackTop;
+      const bounds = { top: -offset, bottom: trackHeight - offset };
       const light = isLight();
-      if (light && !orb && !idle && !entered && window.scrollY >= innerHeight && offset > -innerHeight * 3.9) scheduleWarm(0);
       const limit = travel * (light ? .60 : collectionTravel);
-      const crossed = previousOffset !== null && previousOffset >= -screen.offsetHeight &&
+      const crossed = previousOffset !== null && previousOffset >= -screenHeight &&
         previousOffset < limit && offset >= limit;
       previousOffset = offset;
-      if (!entered && (reduced.matches || shell.getBoundingClientRect().top <= window.innerHeight / 3)) {
+      if (!entered && (reduced.matches || shellTop - scrollY <= window.innerHeight / 3)) {
         entered = true;
         root.setAttribute('data-entered', '');
         refresh();
@@ -1561,7 +1565,11 @@ void main() {
       sceneWidth = scene.clientWidth;
       sceneHeight = scene.clientHeight;
       metricsWidth = metrics.clientWidth;
-      travel = Math.max(1, track.offsetHeight - screen.offsetHeight);
+      trackTop = track.getBoundingClientRect().top + scrollY;
+      shellTop = shell.getBoundingClientRect().top + scrollY;
+      trackHeight = track.offsetHeight;
+      screenHeight = screen.offsetHeight;
+      travel = Math.max(1, trackHeight - screenHeight);
       syncScroll(true);
       orb?.resize();
       dust?.resize();
@@ -1571,7 +1579,6 @@ void main() {
       active = entered && inView && pageActive && !document.hidden && !failed;
       root.toggleAttribute('data-active', active);
       if (active && !orb) prepareVisuals();
-      else if (!orb && !active && !failed && !entered) scheduleWarm(2050);
       orb?.refresh();
       dust?.refresh();
       if (!active && (recommendationFrame || (scrollHold && (!pageActive || document.hidden)))) finishRecommendation();
@@ -1622,7 +1629,13 @@ void main() {
       listen(window, 'scroll', () => syncScroll());
     }
     const sizes = new ResizeObserver(queueMeasure);
+    sizes.observe(document.body);
     sizes.observe(scene);
+    const warm = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) scheduleWarm(0);
+      else cancelWarm();
+    }, { rootMargin: '600px' });
+    warm.observe(track);
     sizes.observe(track);
     sizes.observe(metrics);
     const viewport = new IntersectionObserver(([entry]) => {
@@ -1639,6 +1652,7 @@ void main() {
         cancelAnimationFrame(measureFrame);
         cancelAnimationFrame(recommendationFrame);
         sizes.disconnect();
+        warm.disconnect();
         viewport.disconnect();
         orb?.destroy();
         dust?.destroy();
