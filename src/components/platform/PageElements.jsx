@@ -8,6 +8,9 @@ export function Arrow() {
 
 export function Action({ action: [label, destination], primary = false }) {
   const style = primary || destination === LOGIN_URL ? "primary" : "secondary";
+  if (!destination) {
+    return <span className={"button compact " + style + " is-static"} aria-disabled="true">{label}</span>;
+  }
   if (/^https?:/.test(destination)) {
     return <a className={"button compact " + style}
       href={destination} target="_blank" rel="noopener noreferrer">{label}</a>;
